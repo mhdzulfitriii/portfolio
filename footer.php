@@ -1,23 +1,23 @@
-    <footer class="mt-auto border-t border-slate-200/80 bg-white">
+    <footer class="mt-auto border-t border-slate-200/80 bg-white transition-colors duration-200 dark:border-slate-800/80 dark:bg-slate-950 motion-reduce:transition-none">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                 <div>
-                    <a href="index.php" class="text-base font-bold tracking-tight text-slate-900">
-                        ZulFitri<span class="text-indigo-600">.tech</span>
+                    <a href="index.php" class="text-base font-bold tracking-tight text-slate-900 dark:text-white">
+                        ZulFitri<span class="text-indigo-600 dark:text-indigo-400">.tech</span>
                     </a>
-                    <p class="mt-1 text-sm text-slate-500">
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         &copy; <?= e(date('Y')) ?> Muhammad Zul Fitri bin Mohd Zamri. Software Development &amp; Event Photography.
                     </p>
                 </div>
 
-                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600 print:hidden">
-                    <a href="index.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Home</a>
-                    <a href="projects.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Projects</a>
-                    <a href="experience.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Experience</a>
-                    <a href="education.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Education</a>
-                    <a href="photography.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Photography</a>
-                    <a href="volunteer.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Volunteer</a>
-                    <a href="https://www.linkedin.com/in/mhdzulfitri" target="_blank" rel="noopener noreferrer" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600 dark:text-slate-300 print:hidden">
+                    <a href="index.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Home</a>
+                    <a href="projects.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Projects</a>
+                    <a href="experience.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Experience</a>
+                    <a href="education.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Education</a>
+                    <a href="photography.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Photography</a>
+                    <a href="volunteer.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Volunteer</a>
+                    <a href="https://www.linkedin.com/in/mhdzulfitri" target="_blank" rel="noopener noreferrer" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">
                         LinkedIn<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </nav>
@@ -32,18 +32,18 @@
         aria-modal="true"
         aria-labelledby="lightbox-title"
         class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/85 p-4 backdrop-blur-xs">
-        <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-            <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5">
+        <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-white/10">
+            <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
                 <div class="min-w-0">
-                    <h3 id="lightbox-title" class="truncate text-base font-semibold text-slate-900"></h3>
-                    <p id="lightbox-meta" class="truncate text-xs font-medium text-slate-500"></p>
+                    <h3 id="lightbox-title" class="truncate text-base font-semibold text-slate-900 dark:text-slate-100"></h3>
+                    <p id="lightbox-meta" class="truncate text-xs font-medium text-slate-500 dark:text-slate-400"></p>
                 </div>
                 <div class="flex shrink-0 items-center gap-2">
-                    <span id="lightbox-counter" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"></span>
+                    <span id="lightbox-counter" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"></span>
                     <button
                         id="lightbox-close"
                         type="button"
-                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400"
                         aria-label="Close image showcase">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -82,13 +82,13 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                <p id="lightbox-caption" class="min-w-0 flex-1 text-sm leading-6 text-slate-600"></p>
+                <p id="lightbox-caption" class="min-w-0 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300"></p>
                 <a
                     id="lightbox-link"
                     href="#"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    class="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400">
                     <span>Visit Website</span>
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -101,6 +101,39 @@
 
     <script>
         (function () {
+            // Night Mode (Dark Theme) controller with localStorage persistence
+            const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+            const themeStatus = document.getElementById('theme-status');
+            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+            function syncThemeUI(isDark, announce) {
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                if (themeColorMeta) {
+                    themeColorMeta.setAttribute('content', isDark ? '#0f172a' : '#4f46e5');
+                }
+                themeButtons.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', String(isDark));
+                    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to night mode');
+                    btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to night mode');
+                });
+                if (announce && themeStatus) {
+                    themeStatus.textContent = isDark ? 'Night mode enabled.' : 'Light mode enabled.';
+                }
+            }
+
+            syncThemeUI(document.documentElement.classList.contains('dark'), false);
+
+            themeButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const nextDark = !document.documentElement.classList.contains('dark');
+                    syncThemeUI(nextDark, true);
+                    try {
+                        localStorage.setItem('portfolio-theme', nextDark ? 'dark' : 'light');
+                    } catch {}
+                });
+            });
+
             // Mobile navigation menu
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -186,9 +219,14 @@
                             btn.classList.toggle('bg-indigo-600', active);
                             btn.classList.toggle('text-white', active);
                             btn.classList.toggle('border-indigo-600', active);
+                            btn.classList.toggle('dark:bg-indigo-500', active);
+                            btn.classList.toggle('dark:border-indigo-500', active);
                             btn.classList.toggle('bg-white', !active);
                             btn.classList.toggle('text-slate-700', !active);
                             btn.classList.toggle('border-slate-200', !active);
+                            btn.classList.toggle('dark:bg-slate-900', !active);
+                            btn.classList.toggle('dark:text-slate-300', !active);
+                            btn.classList.toggle('dark:border-slate-700', !active);
                         });
                         applyFilters();
                     });

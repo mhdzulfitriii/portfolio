@@ -18,22 +18,22 @@ include __DIR__ . '/header.php';
 
 <main id="main-content">
     <!-- Page Header -->
-    <section aria-labelledby="projects-page-heading" class="border-b border-slate-200/80 bg-slate-50 py-12 sm:py-16">
+    <section aria-labelledby="projects-page-heading" class="border-b border-slate-200/80 bg-slate-50 py-12 dark:border-slate-800/80 dark:bg-slate-900/60 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-500">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-500 dark:text-slate-400">
                 <ol class="flex items-center gap-2">
-                    <li><a href="index.php" class="hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Home</a></li>
+                    <li><a href="index.php" class="hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Home</a></li>
                     <li aria-hidden="true">/</li>
-                    <li class="text-slate-900" aria-current="page">Projects</li>
+                    <li class="text-slate-900 dark:text-slate-100" aria-current="page">Projects</li>
                 </ol>
             </nav>
 
             <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Engineering Portfolio</p>
-                <h1 id="projects-page-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Engineering Portfolio</p>
+                <h1 id="projects-page-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                     Projects &amp; Technical Showcase
                 </h1>
-                <p class="mt-3 text-base leading-relaxed text-slate-600">
+                <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                     Customer-facing enterprise systems, full-stack smart mobility platforms, and computer vision applications. Click any showcase image to inspect it in full view.
                 </p>
             </div>
@@ -46,7 +46,7 @@ include __DIR__ . '/header.php';
                             type="button"
                             data-filter-value="all"
                             aria-pressed="true"
-                            class="cursor-pointer rounded-full border border-indigo-600 bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                            class="cursor-pointer rounded-full border border-indigo-600 bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-indigo-500 dark:bg-indigo-500 dark:focus-visible:outline-indigo-400">
                             All (<?= e(count($projects)) ?>)
                         </button>
                         <?php foreach ($projectCategories as $cat): ?>
@@ -54,7 +54,7 @@ include __DIR__ . '/header.php';
                                 type="button"
                                 data-filter-value="<?= e($cat) ?>"
                                 aria-pressed="false"
-                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                 <?= e($cat) ?>
                             </button>
                         <?php endforeach; ?>
@@ -67,7 +67,7 @@ include __DIR__ . '/header.php';
                             type="search"
                             data-filter-search="projects"
                             placeholder="Search technologies or titles..."
-                            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-offset-0 focus:outline-indigo-600">
+                            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-offset-0 focus:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:outline-indigo-400">
                     </div>
                 </div>
                 <p class="sr-only" aria-live="polite" data-filter-status="projects"></p>
@@ -76,12 +76,12 @@ include __DIR__ . '/header.php';
     </section>
 
     <!-- Projects Showcase Grid -->
-    <section aria-label="Project list" class="bg-white py-14 sm:py-16">
+    <section aria-label="Project list" class="bg-white py-14 dark:bg-slate-950 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <?php if (empty($projects)): ?>
-                <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-12 text-center">
-                    <p class="text-sm font-medium text-slate-700">No projects added yet.</p>
-                    <p class="mt-1 text-sm text-slate-500">Add entries to <code class="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs text-slate-800">data/project.json</code>.</p>
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-12 text-center dark:border-slate-700 dark:bg-slate-900/60">
+                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No projects added yet.</p>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Add entries to <code class="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">data/project.json</code>.</p>
                 </div>
             <?php else: ?>
                 <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -106,7 +106,7 @@ include __DIR__ . '/header.php';
                             data-filter-item="projects"
                             data-category="<?= e($project['category'] ?? '') ?>"
                             data-search="<?= e($searchBlob) ?>"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
                             <?= render_card_skeleton('card', 'aspect-video', count($gallery) > 1) ?>
                             <div data-lazy-content class="flex flex-1 flex-col">
                                 <?php if ($cover !== null): ?>
@@ -118,7 +118,7 @@ include __DIR__ . '/header.php';
                                         data-gallery-title="<?= e($title) ?>"
                                         data-gallery-meta="<?= e($meta) ?>"
                                         data-gallery-url="<?= e($primaryWebsiteUrl ?? '') ?>"
-                                        class="lazy-media-wrap relative aspect-video w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-video w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <?= render_media_skeleton() ?>
                                         <img
                                             src="<?= e($cover['src']) ?>"
@@ -136,7 +136,7 @@ include __DIR__ . '/header.php';
                                     </button>
 
                                     <?php if (count($gallery) > 1): ?>
-                                        <div class="flex gap-2 overflow-x-auto border-b border-slate-100 bg-slate-50 px-4 py-2.5">
+                                        <div class="flex gap-2 overflow-x-auto border-b border-slate-100 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950/60">
                                             <?php foreach ($gallery as $idx => $slide): ?>
                                                 <button
                                                     type="button"
@@ -146,7 +146,7 @@ include __DIR__ . '/header.php';
                                                     data-gallery-title="<?= e($title) ?>"
                                                     data-gallery-meta="<?= e($meta) ?>"
                                                     data-gallery-url="<?= e($primaryWebsiteUrl ?? '') ?>"
-                                                    class="lazy-media-wrap h-12 w-18 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-200 bg-white transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-12 w-18 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-200 bg-white transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <?= render_media_skeleton('rounded-lg') ?>
                                                     <img src="<?= e($slide['src']) ?>" alt="<?= e($slide['alt']) ?>" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
@@ -157,26 +157,26 @@ include __DIR__ . '/header.php';
 
                                 <div class="flex flex-1 flex-col p-6">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             <?= e($project['category'] ?? 'Project') ?>
                                         </span>
-                                        <span class="font-medium text-slate-500"><?= e($project['year'] ?? '') ?></span>
+                                        <span class="font-medium text-slate-500 dark:text-slate-400"><?= e($project['year'] ?? '') ?></span>
                                     </div>
 
-                                    <h2 class="mt-3 text-xl font-semibold text-slate-900"><?= e($title) ?></h2>
+                                    <h2 class="mt-3 text-xl font-semibold text-slate-900 dark:text-white"><?= e($title) ?></h2>
                                     <?php if (!empty($project['role'])): ?>
-                                        <p class="mt-1 text-xs font-medium text-slate-500"><?= e($project['role']) ?></p>
+                                        <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400"><?= e($project['role']) ?></p>
                                     <?php endif; ?>
 
-                                    <p class="mt-3 text-sm leading-6 text-slate-600">
+                                    <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                         <?= e($project['description'] ?? ($project['tagline'] ?? '')) ?>
                                     </p>
 
                                     <?php if (!empty($highlights)): ?>
-                                        <ul class="mt-4 space-y-1.5 text-sm leading-6 text-slate-600">
+                                        <ul class="mt-4 space-y-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             <?php foreach ($highlights as $point): ?>
                                                 <li class="flex items-start gap-2">
-                                                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" aria-hidden="true"></span>
+                                                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600 dark:bg-indigo-400" aria-hidden="true"></span>
                                                     <span><?= e($point) ?></span>
                                                 </li>
                                             <?php endforeach; ?>
@@ -187,19 +187,19 @@ include __DIR__ . '/header.php';
                                         <?php if (!empty($tags)): ?>
                                             <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
                                                 <?php foreach ($tags as $tag): ?>
-                                                    <li class="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700"><?= e($tag) ?></li>
+                                                    <li class="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"><?= e($tag) ?></li>
                                                 <?php endforeach; ?>
                                             </ul>
                                         <?php endif; ?>
 
                                         <?php if ($primaryWebsiteUrl || $repoUrl || $caseUrl): ?>
-                                            <div class="mt-4 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
+                                            <div class="mt-4 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4 dark:border-slate-800">
                                                 <?php if ($primaryWebsiteUrl): ?>
                                                     <a
                                                         href="<?= e($primaryWebsiteUrl) ?>"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
                                                         <span><?= $websiteUrl !== null ? 'Visit Website' : 'Live Demo' ?></span>
                                                         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -212,7 +212,7 @@ include __DIR__ . '/header.php';
                                                         href="<?= e($liveUrl) ?>"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-400/60 dark:hover:bg-slate-700 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                                         <span>Live Demo</span>
                                                         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -225,7 +225,7 @@ include __DIR__ . '/header.php';
                                                         href="<?= e($repoUrl) ?>"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-400/60 dark:hover:bg-slate-700 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                                         <span>Source Code</span>
                                                         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -238,7 +238,7 @@ include __DIR__ . '/header.php';
                                                         href="<?= e($caseUrl) ?>"
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-400/60 dark:hover:bg-slate-700 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                                         <span>Case Study</span>
                                                         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -255,9 +255,9 @@ include __DIR__ . '/header.php';
                     <?php endforeach; ?>
                 </div>
 
-                <div data-filter-empty="projects" class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-                    <p class="text-sm font-medium text-slate-700">No projects match your current filter.</p>
-                    <p class="mt-1 text-sm text-slate-500">Try clearing the search box or switching back to All categories.</p>
+                <div data-filter-empty="projects" class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center dark:border-slate-700 dark:bg-slate-900">
+                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No projects match your current filter.</p>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try clearing the search box or switching back to All categories.</p>
                 </div>
             <?php endif; ?>
         </div>

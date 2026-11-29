@@ -41,10 +41,25 @@
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mhdzulfitriii.github.io/portfolio/#person","name":"Muhammad Zul Fitri bin Mohd Zamri","alternateName":"ZulFitri","url":"https://mhdzulfitriii.github.io/portfolio/","image":"https://mhdzulfitriii.github.io/portfolio/asset/profile.jpg","jobTitle":"Software Developer & Event Photographer","email":"mailto:zul.ilhae@gmail.com","telephone":"+6018-2560 425","address":{"@type":"PostalAddress","addressLocality":"Bandar Saujana Putra","addressRegion":"Selangor","addressCountry":"MY"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universiti Teknikal Malaysia Melaka (UTeM)"},{"@type":"EducationalOrganization","name":"Politeknik Sultan Mizan Zainal Abidin (PSMZA)"}],"memberOf":[{"@type":"Organization","name":"Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)"}],"knowsAbout":["Software Development",".NET","Blazor","Laravel","Python","OpenCV","Ultralytics","Event Photography","Documentary Photography"],"sameAs":["https://www.linkedin.com/in/mhdzulfitri","https://github.com/mhdzulfitriii"]},{"@type":"WebSite","@id":"https://mhdzulfitriii.github.io/portfolio/#website","url":"https://mhdzulfitriii.github.io/portfolio/","name":"Muhammad Zul Fitri — Portfolio","description":"Event, regional ASEAN, international outreach, and VIP documentary photography showcase by Muhammad Zul Fitri bin Mohd Zamri.","publisher":{"@id":"https://mhdzulfitriii.github.io/portfolio/#person"},"inLanguage":"en-MY"},{"@type":"CollectionPage","@id":"https://mhdzulfitriii.github.io/portfolio/photography.html#webpage","url":"https://mhdzulfitriii.github.io/portfolio/photography.html","name":"Photography Showcase — Muhammad Zul Fitri","description":"Event, regional ASEAN, international outreach, and VIP documentary photography showcase by Muhammad Zul Fitri bin Mohd Zamri.","isPartOf":{"@id":"https://mhdzulfitriii.github.io/portfolio/#website"},"about":{"@id":"https://mhdzulfitriii.github.io/portfolio/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://mhdzulfitriii.github.io/portfolio/asset/og-image.jpg","width":1200,"height":630},"inLanguage":"en-MY"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mhdzulfitriii.github.io/portfolio/"},{"@type":"ListItem","position":2,"name":"Photography","item":"https://mhdzulfitriii.github.io/portfolio/photography.html"}]}]}</script>
 
-    <!-- Enable progressive skeleton lazy-loading before first paint -->
-    <script>document.documentElement.classList.add('js-lazy');</script>
+    <!-- Enable progressive skeleton lazy-loading & saved theme before first paint -->
+    <script>
+        (function () {
+            document.documentElement.classList.add('js-lazy');
+            try {
+                const saved = localStorage.getItem('portfolio-theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const isDark = saved === 'dark' || (saved === null && prefersDark);
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+            } catch (e) {}
+        })();
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+    </style>
 
     <style>
         @keyframes skeleton-shimmer {
@@ -63,6 +78,7 @@
             animation: skeleton-shimmer 1.45s ease-in-out infinite;
         }
 
+        .dark .skeleton-block,
         .skeleton-block-dark {
             background-color: #1e293b;
             background-image: linear-gradient(90deg, #1e293b 0%, #334155 45%, #1e293b 90%);
@@ -105,11 +121,29 @@
             visibility: hidden;
         }
 
-        /* Individual image shimmer + smooth fade-in */
+        /* Individual image shimmer + smooth fade-in + subtle boundary separation for white-background images */
         .lazy-media-wrap {
             position: relative;
             overflow: hidden;
             background-color: #f1f5f9;
+        }
+
+        .lazy-media-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.07);
+            border-radius: inherit;
+        }
+
+        .dark .lazy-media-wrap {
+            background-color: #0f172a;
+        }
+
+        .dark .lazy-media-wrap::after {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
         }
 
         .lazy-media-skeleton {
@@ -165,7 +199,7 @@
     </style>
 </head>
 
-<body class="flex min-h-screen flex-col bg-white text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="flex min-h-screen flex-col bg-white text-slate-900 antialiased transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100 motion-reduce:transition-none">
     <!-- Accessible Skip Navigation Link -->
     <a
         href="#main-content"
@@ -173,131 +207,164 @@
         Skip to main content
     </a>
 
-    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-md print:hidden">
+    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/80 dark:bg-slate-950/85 motion-reduce:transition-none print:hidden">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
             <!-- Brand / Logo -->
             <a
                 href="index.html"
-                class="rounded-md text-xl font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                ZulFitri<span class="text-indigo-600">.tech</span>
+                class="rounded-md text-xl font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-white dark:focus-visible:outline-indigo-400">
+                ZulFitri<span class="text-indigo-600 dark:text-indigo-400">.tech</span>
             </a>
 
             <!-- Desktop Navigation -->
             <nav class="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
                                                         <a
                         href="index.html"
-                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Home                    </a>
                                                         <a
                         href="projects.html"
-                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Projects                    </a>
                                                         <a
                         href="experience.html"
-                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Experience                    </a>
                                                         <a
                         href="education.html"
-                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Education                    </a>
                                                         <a
                         href="photography.html"
-                        aria-current="page"                        class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-indigo-50 font-semibold text-indigo-700">
+                        aria-current="page"                        class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                         Photography                    </a>
                                                         <a
                         href="volunteer.html"
-                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Volunteer                    </a>
                                                         <a
                         href="index.html#contact"
-                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Contact                    </a>
                             </nav>
 
-            <!-- Desktop CTA -->
-            <div class="hidden items-center gap-3 md:flex">
+            <!-- Desktop CTA & Night Mode Toggle -->
+            <div class="hidden items-center gap-2.5 md:flex">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label="Switch to night mode"
+                    title="Toggle night mode"
+                    class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 shadow-xs transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-amber-300 dark:hover:border-indigo-400/60 dark:hover:bg-slate-800 dark:hover:text-amber-200 dark:focus-visible:outline-indigo-400">
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg data-theme-icon-moon class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                    <!-- Sun icon (shown in night mode) -->
+                    <svg data-theme-icon-sun class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                </button>
                                     <a
                         href="asset/resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400">
                         Resume
                         <span class="sr-only">(opens PDF in a new tab)</span>
                     </a>
                                 <a
                     href="index.html#contact"
-                    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
                     Get in Touch
                 </a>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <button
-                id="mobile-menu-btn"
-                type="button"
-                class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:hidden"
-                aria-controls="mobile-menu"
-                aria-expanded="false">
-                <span class="sr-only">Toggle main navigation menu</span>
-                <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                </svg>
-                <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+            <!-- Mobile Theme Toggle & Menu Button -->
+            <div class="flex items-center gap-1.5 md:hidden">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label="Switch to night mode"
+                    title="Toggle night mode"
+                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
+                    <svg data-theme-icon-moon class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                    <svg data-theme-icon-sun class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                </button>
+                <button
+                    id="mobile-menu-btn"
+                    type="button"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400"
+                    aria-controls="mobile-menu"
+                    aria-expanded="false">
+                    <span class="sr-only">Toggle main navigation menu</span>
+                    <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                    <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
         </div>
+        <span id="theme-status" class="sr-only" aria-live="polite"></span>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 md:hidden">
             <nav aria-label="Mobile Navigation" class="space-y-1 px-4 pt-3 pb-4">
                                                         <a
                         href="index.html"
                         data-mobile-nav-link
-                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Home                    </a>
                                                         <a
                         href="projects.html"
                         data-mobile-nav-link
-                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Projects                    </a>
                                                         <a
                         href="experience.html"
                         data-mobile-nav-link
-                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Experience                    </a>
                                                         <a
                         href="education.html"
                         data-mobile-nav-link
-                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Education                    </a>
                                                         <a
                         href="photography.html"
                         data-mobile-nav-link
-                        aria-current="page"                        class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-indigo-50 font-semibold text-indigo-700">
+                        aria-current="page"                        class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                         Photography                    </a>
                                                         <a
                         href="volunteer.html"
                         data-mobile-nav-link
-                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Volunteer                    </a>
                                                         <a
                         href="index.html#contact"
                         data-mobile-nav-link
-                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600">
+                                                class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300">
                         Contact                    </a>
-                                <div class="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
+                                <div class="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
                                             <a
                             href="asset/resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                            class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
                             Resume (PDF)
                         </a>
                                         <a
                         href="index.html#contact"
                         data-mobile-nav-link
-                        class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
                         Get in Touch
                     </a>
                 </div>
@@ -307,22 +374,22 @@
 
 <main id="main-content">
     <!-- Page Header -->
-    <section aria-labelledby="photography-page-heading" class="border-b border-slate-200/80 bg-slate-50 py-12 sm:py-16">
+    <section aria-labelledby="photography-page-heading" class="border-b border-slate-200/80 bg-slate-50 py-12 dark:border-slate-800/80 dark:bg-slate-900/60 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-500">
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-500 dark:text-slate-400">
                 <ol class="flex items-center gap-2">
-                    <li><a href="index.html" class="hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Home</a></li>
+                    <li><a href="index.html" class="hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Home</a></li>
                     <li aria-hidden="true">/</li>
-                    <li class="text-slate-900" aria-current="page">Photography</li>
+                    <li class="text-slate-900 dark:text-slate-100" aria-current="page">Photography</li>
                 </ol>
             </nav>
 
             <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Visual Storytelling</p>
-                <h1 id="photography-page-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Visual Storytelling</p>
+                <h1 id="photography-page-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                     Event &amp; Documentary Photography Showcase
                 </h1>
-                <p class="mt-3 text-base leading-relaxed text-slate-600">
+                <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                     Fast-paced candid and formal protocol coverage spanning national conventions, ASEAN youth dialogues, international outreach in Jakarta, and high-profile leadership forums. Click any image to open the full gallery viewer.
                 </p>
             </div>
@@ -330,10 +397,10 @@
     </section>
 
     <!-- Flagship Coverage Spotlight -->
-                    <section aria-labelledby="spotlight-heading" class="border-b border-slate-200/80 bg-white py-12 sm:py-16">
+                    <section aria-labelledby="spotlight-heading" class="border-b border-slate-200/80 bg-white py-12 dark:border-slate-800/80 dark:bg-slate-950 sm:py-16">
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                <div data-lazy-card class="overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-50/70 shadow-xs">
-                    <div data-lazy-skeleton aria-hidden="true" class="grid grid-cols-1 bg-slate-50/90 lg:grid-cols-12">
+                <div data-lazy-card class="overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-50/70 shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10">
+                    <div data-lazy-skeleton aria-hidden="true" class="grid grid-cols-1 bg-slate-50/90 dark:bg-slate-900 lg:grid-cols-12">
     <div class="lg:col-span-7">
         <div class="skeleton-block aspect-[16/10] h-full w-full"></div>
     </div>
@@ -357,7 +424,7 @@
                                     data-gallery-index="0"
                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                     data-gallery-meta="Regional &amp; VIP · Malaysia · 2025"
-                                    class="lazy-media-wrap group relative block aspect-[16/10] h-full w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                    class="lazy-media-wrap group relative block aspect-[16/10] h-full w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                     <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                    <img
                                         src="asset/photography/makan-malam/M (1).JPEG"
                                         alt="Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP) organized by WADAH Malaysia"
@@ -371,14 +438,14 @@
                                 </button>
                                                     </div>
                         <div class="flex flex-col justify-center p-7 sm:p-9 lg:col-span-5">
-                            <span class="w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                            <span class="w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                 Flagship Coverage Spotlight
                             </span>
-                            <h2 id="spotlight-heading" class="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+                            <h2 id="spotlight-heading" class="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                                 Majlis Makan Malam Apresiasi 3 Generasi                            </h2>
-                            <p class="mt-3 text-sm leading-6 text-slate-600">
+                            <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                 Official event photographer for WADAH Malaysia&#039;s high-level ASEAN programme, covering the Kolokium featuring the Prime Minister of Malaysia and formal dinners with the Minister in the Prime Minister&#039;s Department (Religious Affairs) and the Menteri Besar of Selangor.                            </p>
-                            <p class="mt-5 text-xs font-medium text-slate-500">Regional &amp; VIP · Malaysia · 2025</p>
+                            <p class="mt-5 text-xs font-medium text-slate-500 dark:text-slate-400">Regional &amp; VIP · Malaysia · 2025</p>
                         </div>
                     </div>
                 </div>
@@ -386,7 +453,7 @@
         </section>
     
     <!-- Full Filterable Photography Showcase Grid -->
-    <section aria-label="All photography assignments" class="bg-white py-14 sm:py-16">
+    <section aria-label="All photography assignments" class="bg-white py-14 dark:bg-slate-950 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                             <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
                     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter photography by category" data-filter-group="photography">
@@ -394,32 +461,32 @@
                             type="button"
                             data-filter-value="all"
                             aria-pressed="true"
-                            class="cursor-pointer rounded-full border border-indigo-600 bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                            class="cursor-pointer rounded-full border border-indigo-600 bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-indigo-500 dark:bg-indigo-500 dark:focus-visible:outline-indigo-400">
                             All (10)
                         </button>
                                                     <button
                                 type="button"
                                 data-filter-value="Regional &amp; VIP"
                                 aria-pressed="false"
-                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                 Regional &amp; VIP                            </button>
                                                     <button
                                 type="button"
                                 data-filter-value="National Convention"
                                 aria-pressed="false"
-                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                 National Convention                            </button>
                                                     <button
                                 type="button"
                                 data-filter-value="International"
                                 aria-pressed="false"
-                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                 International                            </button>
                                                     <button
                                 type="button"
                                 data-filter-value="Youth &amp; Community"
                                 aria-pressed="false"
-                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
                                 Youth &amp; Community                            </button>
                                             </div>
 
@@ -430,7 +497,7 @@
                             type="search"
                             data-filter-search="photography"
                             placeholder="Search events or locations..."
-                            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-offset-0 focus:outline-indigo-600">
+                            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-offset-0 focus:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:outline-indigo-400">
                     </div>
                 </div>
                 <p class="sr-only" aria-live="polite" data-filter-status="photography"></p>
@@ -441,10 +508,10 @@
                             data-filter-item="photography"
                             data-category="Regional &amp; VIP"
                             data-search="Majlis Makan Malam Apresiasi 3 Generasi Official event photographer for WADAH Malaysia&#039;s high-level ASEAN programme, covering the Kolokium featuring the Prime Minister of Malaysia and formal dinners with the Minister in the Prime Minister&#039;s Department (Religious Affairs) and the Menteri Besar of Selangor. Regional &amp; VIP Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
-    <div class="flex gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2"><div class="skeleton-block h-10 w-14 shrink-0 rounded-md"></div><div class="skeleton-block h-10 w-14 shrink-0 rounded-md"></div><div class="skeleton-block h-10 w-14 shrink-0 rounded-md"></div></div>
+    <div class="flex gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60"><div class="skeleton-block h-10 w-14 shrink-0 rounded-md"></div><div class="skeleton-block h-10 w-14 shrink-0 rounded-md"></div><div class="skeleton-block h-10 w-14 shrink-0 rounded-md"></div></div>
     <div class="flex flex-1 flex-col p-5 sm:p-6">
         <div class="flex items-center justify-between gap-2">
             <div class="skeleton-block h-5 w-24 rounded-full"></div>
@@ -470,7 +537,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                         data-gallery-meta="Malaysia · 2025"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/makan-malam/M (1).JPEG"
                                             alt="Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP) organized by WADAH Malaysia"
@@ -483,7 +550,7 @@
                                         <span class="sr-only">Open photo showcase for Majlis Makan Malam Apresiasi 3 Generasi</span>
                                     </button>
 
-                                                                            <div class="flex gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50 px-3 py-2">
+                                                                            <div class="flex gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60">
                                                                                             <button
                                                     type="button"
                                                     data-gallery-trigger
@@ -491,7 +558,7 @@
                                                     data-gallery-index="0"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (1).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 1" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -501,7 +568,7 @@
                                                     data-gallery-index="1"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (2).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 2" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -511,7 +578,7 @@
                                                     data-gallery-index="2"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (3).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 3" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -521,7 +588,7 @@
                                                     data-gallery-index="3"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (4).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 4" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -531,7 +598,7 @@
                                                     data-gallery-index="4"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (5).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 5" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -541,7 +608,7 @@
                                                     data-gallery-index="5"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (6).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 6" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -551,7 +618,7 @@
                                                     data-gallery-index="6"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (7).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 7" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -561,7 +628,7 @@
                                                     data-gallery-index="7"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (8).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 8" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -571,7 +638,7 @@
                                                     data-gallery-index="8"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (9).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 9" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -581,7 +648,7 @@
                                                     data-gallery-index="9"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (10).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 10" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -591,7 +658,7 @@
                                                     data-gallery-index="10"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (11).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 11" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -601,7 +668,7 @@
                                                     data-gallery-index="11"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (12).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 12" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -611,7 +678,7 @@
                                                     data-gallery-index="12"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (13).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 13" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                             <button
@@ -621,23 +688,23 @@
                                                     data-gallery-index="13"
                                                     data-gallery-title="Majlis Makan Malam Apresiasi 3 Generasi"
                                                     data-gallery-meta="Malaysia · 2025"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
                                                     <span class="lazy-media-skeleton skeleton-block rounded-md" aria-hidden="true"></span>                                                    <img src="asset/photography/makan-malam/M (14).JPG" alt="Majlis Makan Malam Apresiasi 3 Generasi — Photo 14" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                                                                     </div>
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Regional &amp; VIP                                        </span>
-                                        <span class="text-slate-500">2025</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2025</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Majlis Makan Malam Apresiasi 3 Generasi                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Official event photographer for WADAH Malaysia&#039;s high-level ASEAN programme, covering the Kolokium featuring the Prime Minister of Malaysia and formal dinners with the Minister in the Prime Minister&#039;s Department (Religious Affairs) and the Menteri Besar of Selangor.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Malaysia · 2025                                        </p>
                                                                     </div>
                             </div>
@@ -647,8 +714,8 @@
                             data-filter-item="photography"
                             data-category="Regional &amp; VIP"
                             data-search="MADANI Sea Leadership Programme (MSEALP) Official event photographer for WADAH Malaysia&#039;s high-level ASEAN programme, covering the Kolokium featuring the Prime Minister of Malaysia and formal dinners with the Minister in the Prime Minister&#039;s Department (Religious Affairs) and the Menteri Besar of Selangor. Regional &amp; VIP Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -676,7 +743,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="MADANI Sea Leadership Programme (MSEALP)"
                                         data-gallery-meta="Malaysia · 2025"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/msealp.svg"
                                             alt="Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP) organized by WADAH Malaysia"
@@ -692,16 +759,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Regional &amp; VIP                                        </span>
-                                        <span class="text-slate-500">2025</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2025</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         MADANI Sea Leadership Programme (MSEALP)                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Official event photographer for WADAH Malaysia&#039;s high-level ASEAN programme, covering the Kolokium featuring the Prime Minister of Malaysia and formal dinners with the Minister in the Prime Minister&#039;s Department (Religious Affairs) and the Menteri Besar of Selangor.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Malaysia · 2025                                        </p>
                                                                     </div>
                             </div>
@@ -711,8 +778,8 @@
                             data-filter-item="photography"
                             data-category="National Convention"
                             data-search="Konvensyen Pra-Universiti Generasi MADANI Peringkat Kebangsaan 2025 National-level pre-university convention photography capturing keynote sessions, student engagement, and candid moments. National Convention Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -740,7 +807,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Konvensyen Pra-Universiti Generasi MADANI Peringkat Kebangsaan 2025"
                                         data-gallery-meta="Malaysia · 2025"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/konvensyen-madani-2025.svg"
                                             alt="Photography coverage at Konvensyen Pra-Universiti Generasi MADANI Peringkat Kebangsaan 2025"
@@ -756,16 +823,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             National Convention                                        </span>
-                                        <span class="text-slate-500">2025</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2025</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Konvensyen Pra-Universiti Generasi MADANI Peringkat Kebangsaan 2025                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             National-level pre-university convention photography capturing keynote sessions, student engagement, and candid moments.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Malaysia · 2025                                        </p>
                                                                     </div>
                             </div>
@@ -775,8 +842,8 @@
                             data-filter-item="photography"
                             data-category="Regional &amp; VIP"
                             data-search="ASEAN Muslim Youth Gathering Documenting regional youth delegates, panel dialogues, and cross-cultural moments across ASEAN. Regional &amp; VIP ASEAN"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -804,7 +871,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="ASEAN Muslim Youth Gathering"
                                         data-gallery-meta="ASEAN · 2025"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/asean-youth.svg"
                                             alt="Event photography from the ASEAN Muslim Youth Gathering"
@@ -820,16 +887,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Regional &amp; VIP                                        </span>
-                                        <span class="text-slate-500">2025</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2025</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         ASEAN Muslim Youth Gathering                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Documenting regional youth delegates, panel dialogues, and cross-cultural moments across ASEAN.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             ASEAN · 2025                                        </p>
                                                                     </div>
                             </div>
@@ -839,8 +906,8 @@
                             data-filter-item="photography"
                             data-category="Regional &amp; VIP"
                             data-search="Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi Official dialogue coverage featuring ASEAN university students and the Deputy Minister of Higher Education. Regional &amp; VIP Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -868,7 +935,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi"
                                         data-gallery-meta="Malaysia · 2025"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/dialog-mahasiswa.svg"
                                             alt="Photography coverage for Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi"
@@ -884,16 +951,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Regional &amp; VIP                                        </span>
-                                        <span class="text-slate-500">2025</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2025</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Official dialogue coverage featuring ASEAN university students and the Deputy Minister of Higher Education.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Malaysia · 2025                                        </p>
                                                                     </div>
                             </div>
@@ -903,8 +970,8 @@
                             data-filter-item="photography"
                             data-category="International"
                             data-search="Global MADANI Outreach 2024, Jakarta International outreach photography in Jakarta capturing community engagement, delegation visits, and candid storytelling. International Jakarta, Indonesia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -932,7 +999,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Global MADANI Outreach 2024, Jakarta"
                                         data-gallery-meta="Jakarta, Indonesia · 2024"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/jakarta-2024.svg"
                                             alt="International event photography at Global MADANI Outreach 2024 in Jakarta"
@@ -948,16 +1015,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             International                                        </span>
-                                        <span class="text-slate-500">2024</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2024</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Global MADANI Outreach 2024, Jakarta                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             International outreach photography in Jakarta capturing community engagement, delegation visits, and candid storytelling.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Jakarta, Indonesia · 2024                                        </p>
                                                                     </div>
                             </div>
@@ -967,8 +1034,8 @@
                             data-filter-item="photography"
                             data-category="Youth &amp; Community"
                             data-search="Majlis Perhimpunan Agung Tahunan PKPIM 2024 Annual general assembly photography for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM). Youth &amp; Community Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -996,7 +1063,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Majlis Perhimpunan Agung Tahunan PKPIM 2024"
                                         data-gallery-meta="Malaysia · 2024"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/mpat-pkpim-2024.svg"
                                             alt="Event photography at Majlis Perhimpunan Agung Tahunan PKPIM 2024"
@@ -1012,16 +1079,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Youth &amp; Community                                        </span>
-                                        <span class="text-slate-500">2024</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2024</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Majlis Perhimpunan Agung Tahunan PKPIM 2024                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Annual general assembly photography for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM).                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Malaysia · 2024                                        </p>
                                                                     </div>
                             </div>
@@ -1031,8 +1098,8 @@
                             data-filter-item="photography"
                             data-category="Youth &amp; Community"
                             data-search="Perhimpunan Agung Tahunan, Majlis Belia Selangor Coverage of the annual general assembly for the Selangor Youth Council. Youth &amp; Community Selangor, Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -1060,7 +1127,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Perhimpunan Agung Tahunan, Majlis Belia Selangor"
                                         data-gallery-meta="Selangor, Malaysia · 2024"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/mbs-pat.svg"
                                             alt="Photography coverage for Perhimpunan Agung Tahunan Majlis Belia Selangor"
@@ -1076,16 +1143,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Youth &amp; Community                                        </span>
-                                        <span class="text-slate-500">2024</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2024</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Perhimpunan Agung Tahunan, Majlis Belia Selangor                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Coverage of the annual general assembly for the Selangor Youth Council.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Selangor, Malaysia · 2024                                        </p>
                                                                     </div>
                             </div>
@@ -1095,8 +1162,8 @@
                             data-filter-item="photography"
                             data-category="Youth &amp; Community"
                             data-search="Muktamar Sanawi Persatuan Kebangsaan Pelajar Islam Malaysia Fast-paced documentation of annual conference proceedings, keynote speeches, and delegate interactions. Youth &amp; Community Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -1124,7 +1191,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Muktamar Sanawi Persatuan Kebangsaan Pelajar Islam Malaysia"
                                         data-gallery-meta="Malaysia · 2024"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/muktamar-pkpim.svg"
                                             alt="Conference photography at Muktamar Sanawi PKPIM"
@@ -1140,16 +1207,16 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Youth &amp; Community                                        </span>
-                                        <span class="text-slate-500">2024</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2024</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Muktamar Sanawi Persatuan Kebangsaan Pelajar Islam Malaysia                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Fast-paced documentation of annual conference proceedings, keynote speeches, and delegate interactions.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Malaysia · 2024                                        </p>
                                                                     </div>
                             </div>
@@ -1159,8 +1226,8 @@
                             data-filter-item="photography"
                             data-category="Youth &amp; Community"
                             data-search="Perkampungan Menara Gading Selangor 2023 Candid and documentary photography for Selangor&#039;s student leadership and pre-university programme. Youth &amp; Community Selangor, Malaysia"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white">
+                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            <div data-lazy-skeleton aria-hidden="true" class="flex flex-col bg-white dark:bg-slate-900">
     <div class="skeleton-block aspect-[4/3] w-full shrink-0"></div>
     
     <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -1188,7 +1255,7 @@
                                         data-gallery-index="0"
                                         data-gallery-title="Perkampungan Menara Gading Selangor 2023"
                                         data-gallery-meta="Selangor, Malaysia · 2023"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
                                         <span class="lazy-media-skeleton skeleton-block" aria-hidden="true"></span>                                        <img
                                             src="asset/photography/menara-gading-2023.svg"
                                             alt="Documentary photography at Perkampungan Menara Gading Selangor 2023"
@@ -1204,50 +1271,50 @@
                                                                     
                                 <div class="flex flex-1 flex-col p-5">
                                     <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                             Youth &amp; Community                                        </span>
-                                        <span class="text-slate-500">2023</span>
+                                        <span class="text-slate-500 dark:text-slate-400">2023</span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900">
+                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
                                         Perkampungan Menara Gading Selangor 2023                                    </h2>
-                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                                                            <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                                             Candid and documentary photography for Selangor&#039;s student leadership and pre-university programme.                                        </p>
-                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                                                                                                                <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                             Selangor, Malaysia · 2023                                        </p>
                                                                     </div>
                             </div>
                         </article>
                                     </div>
 
-                <div data-filter-empty="photography" class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-                    <p class="text-sm font-medium text-slate-700">No photography events match your current filter.</p>
-                    <p class="mt-1 text-sm text-slate-500">Try clearing the search box or switching back to All categories.</p>
+                <div data-filter-empty="photography" class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center dark:border-slate-700 dark:bg-slate-900">
+                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No photography events match your current filter.</p>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try clearing the search box or switching back to All categories.</p>
                 </div>
                     </div>
     </section>
 </main>
 
-    <footer class="mt-auto border-t border-slate-200/80 bg-white">
+    <footer class="mt-auto border-t border-slate-200/80 bg-white transition-colors duration-200 dark:border-slate-800/80 dark:bg-slate-950 motion-reduce:transition-none">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                 <div>
-                    <a href="index.html" class="text-base font-bold tracking-tight text-slate-900">
-                        ZulFitri<span class="text-indigo-600">.tech</span>
+                    <a href="index.html" class="text-base font-bold tracking-tight text-slate-900 dark:text-white">
+                        ZulFitri<span class="text-indigo-600 dark:text-indigo-400">.tech</span>
                     </a>
-                    <p class="mt-1 text-sm text-slate-500">
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         &copy; 2026 Muhammad Zul Fitri bin Mohd Zamri. Software Development &amp; Event Photography.
                     </p>
                 </div>
 
-                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600 print:hidden">
-                    <a href="index.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Home</a>
-                    <a href="projects.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Projects</a>
-                    <a href="experience.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Experience</a>
-                    <a href="education.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Education</a>
-                    <a href="photography.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Photography</a>
-                    <a href="volunteer.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Volunteer</a>
-                    <a href="https://www.linkedin.com/in/mhdzulfitri" target="_blank" rel="noopener noreferrer" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600 dark:text-slate-300 print:hidden">
+                    <a href="index.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Home</a>
+                    <a href="projects.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Projects</a>
+                    <a href="experience.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Experience</a>
+                    <a href="education.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Education</a>
+                    <a href="photography.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Photography</a>
+                    <a href="volunteer.html" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Volunteer</a>
+                    <a href="https://www.linkedin.com/in/mhdzulfitri" target="_blank" rel="noopener noreferrer" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">
                         LinkedIn<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </nav>
@@ -1262,18 +1329,18 @@
         aria-modal="true"
         aria-labelledby="lightbox-title"
         class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/85 p-4 backdrop-blur-xs">
-        <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-            <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5">
+        <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-white/10">
+            <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
                 <div class="min-w-0">
-                    <h3 id="lightbox-title" class="truncate text-base font-semibold text-slate-900"></h3>
-                    <p id="lightbox-meta" class="truncate text-xs font-medium text-slate-500"></p>
+                    <h3 id="lightbox-title" class="truncate text-base font-semibold text-slate-900 dark:text-slate-100"></h3>
+                    <p id="lightbox-meta" class="truncate text-xs font-medium text-slate-500 dark:text-slate-400"></p>
                 </div>
                 <div class="flex shrink-0 items-center gap-2">
-                    <span id="lightbox-counter" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700"></span>
+                    <span id="lightbox-counter" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"></span>
                     <button
                         id="lightbox-close"
                         type="button"
-                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400"
                         aria-label="Close image showcase">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1312,13 +1379,13 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                <p id="lightbox-caption" class="min-w-0 flex-1 text-sm leading-6 text-slate-600"></p>
+                <p id="lightbox-caption" class="min-w-0 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300"></p>
                 <a
                     id="lightbox-link"
                     href="#"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    class="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400">
                     <span>Visit Website</span>
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -1331,6 +1398,39 @@
 
     <script>
         (function () {
+            // Night Mode (Dark Theme) controller with localStorage persistence
+            const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+            const themeStatus = document.getElementById('theme-status');
+            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+            function syncThemeUI(isDark, announce) {
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                if (themeColorMeta) {
+                    themeColorMeta.setAttribute('content', isDark ? '#0f172a' : '#4f46e5');
+                }
+                themeButtons.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', String(isDark));
+                    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to night mode');
+                    btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to night mode');
+                });
+                if (announce && themeStatus) {
+                    themeStatus.textContent = isDark ? 'Night mode enabled.' : 'Light mode enabled.';
+                }
+            }
+
+            syncThemeUI(document.documentElement.classList.contains('dark'), false);
+
+            themeButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const nextDark = !document.documentElement.classList.contains('dark');
+                    syncThemeUI(nextDark, true);
+                    try {
+                        localStorage.setItem('portfolio-theme', nextDark ? 'dark' : 'light');
+                    } catch {}
+                });
+            });
+
             // Mobile navigation menu
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -1416,9 +1516,14 @@
                             btn.classList.toggle('bg-indigo-600', active);
                             btn.classList.toggle('text-white', active);
                             btn.classList.toggle('border-indigo-600', active);
+                            btn.classList.toggle('dark:bg-indigo-500', active);
+                            btn.classList.toggle('dark:border-indigo-500', active);
                             btn.classList.toggle('bg-white', !active);
                             btn.classList.toggle('text-slate-700', !active);
                             btn.classList.toggle('border-slate-200', !active);
+                            btn.classList.toggle('dark:bg-slate-900', !active);
+                            btn.classList.toggle('dark:text-slate-300', !active);
+                            btn.classList.toggle('dark:border-slate-700', !active);
                         });
                         applyFilters();
                     });

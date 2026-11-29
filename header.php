@@ -188,10 +188,25 @@ $jsonLdPayload = json_encode(
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json"><?= $jsonLdPayload ?></script>
 
-    <!-- Enable progressive skeleton lazy-loading before first paint -->
-    <script>document.documentElement.classList.add('js-lazy');</script>
+    <!-- Enable progressive skeleton lazy-loading & saved theme before first paint -->
+    <script>
+        (function () {
+            document.documentElement.classList.add('js-lazy');
+            try {
+                const saved = localStorage.getItem('portfolio-theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const isDark = saved === 'dark' || (saved === null && prefersDark);
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+            } catch (e) {}
+        })();
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+    </style>
 
     <style>
         @keyframes skeleton-shimmer {
@@ -210,6 +225,7 @@ $jsonLdPayload = json_encode(
             animation: skeleton-shimmer 1.45s ease-in-out infinite;
         }
 
+        .dark .skeleton-block,
         .skeleton-block-dark {
             background-color: #1e293b;
             background-image: linear-gradient(90deg, #1e293b 0%, #334155 45%, #1e293b 90%);
@@ -252,11 +268,29 @@ $jsonLdPayload = json_encode(
             visibility: hidden;
         }
 
-        /* Individual image shimmer + smooth fade-in */
+        /* Individual image shimmer + smooth fade-in + subtle boundary separation for white-background images */
         .lazy-media-wrap {
             position: relative;
             overflow: hidden;
             background-color: #f1f5f9;
+        }
+
+        .lazy-media-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.07);
+            border-radius: inherit;
+        }
+
+        .dark .lazy-media-wrap {
+            background-color: #0f172a;
+        }
+
+        .dark .lazy-media-wrap::after {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
         }
 
         .lazy-media-skeleton {
@@ -312,7 +346,7 @@ $jsonLdPayload = json_encode(
     </style>
 </head>
 
-<body class="flex min-h-screen flex-col bg-white text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="flex min-h-screen flex-col bg-white text-slate-900 antialiased transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100 motion-reduce:transition-none">
     <!-- Accessible Skip Navigation Link -->
     <a
         href="#main-content"
@@ -320,13 +354,13 @@ $jsonLdPayload = json_encode(
         Skip to main content
     </a>
 
-    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-md print:hidden">
+    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/80 dark:bg-slate-950/85 motion-reduce:transition-none print:hidden">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
             <!-- Brand / Logo -->
             <a
                 href="index.php"
-                class="rounded-md text-xl font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                ZulFitri<span class="text-indigo-600">.tech</span>
+                class="rounded-md text-xl font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-white dark:focus-visible:outline-indigo-400">
+                ZulFitri<span class="text-indigo-600 dark:text-indigo-400">.tech</span>
             </a>
 
             <!-- Desktop Navigation -->
@@ -336,20 +370,36 @@ $jsonLdPayload = json_encode(
                     <a
                         href="<?= e($nav['href']) ?>"
                         <?= $isCurrent ? 'aria-current="page"' : '' ?>
-                        class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 <?= $isCurrent ? 'bg-indigo-50 font-semibold text-indigo-700' : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600' ?>">
+                        class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 <?= $isCurrent ? 'bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300' : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300' ?>">
                         <?= e($nav['label']) ?>
                     </a>
                 <?php endforeach; ?>
             </nav>
 
-            <!-- Desktop CTA -->
-            <div class="hidden items-center gap-3 md:flex">
+            <!-- Desktop CTA & Night Mode Toggle -->
+            <div class="hidden items-center gap-2.5 md:flex">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label="Switch to night mode"
+                    title="Toggle night mode"
+                    class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 shadow-xs transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-amber-300 dark:hover:border-indigo-400/60 dark:hover:bg-slate-800 dark:hover:text-amber-200 dark:focus-visible:outline-indigo-400">
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg data-theme-icon-moon class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                    <!-- Sun icon (shown in night mode) -->
+                    <svg data-theme-icon-sun class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                </button>
                 <?php if ($hasResumePdf): ?>
                     <a
                         href="asset/resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400">
                         Resume
                         <span class="sr-only">(opens PDF in a new tab)</span>
                     </a>
@@ -357,36 +407,53 @@ $jsonLdPayload = json_encode(
                     <button
                         type="button"
                         data-print-cv
-                        class="cursor-pointer rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        class="cursor-pointer rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400">
                         Print Page
                     </button>
                 <?php endif; ?>
                 <a
                     href="index.php#contact"
-                    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
                     Get in Touch
                 </a>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <button
-                id="mobile-menu-btn"
-                type="button"
-                class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:hidden"
-                aria-controls="mobile-menu"
-                aria-expanded="false">
-                <span class="sr-only">Toggle main navigation menu</span>
-                <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                </svg>
-                <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+            <!-- Mobile Theme Toggle & Menu Button -->
+            <div class="flex items-center gap-1.5 md:hidden">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label="Switch to night mode"
+                    title="Toggle night mode"
+                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
+                    <svg data-theme-icon-moon class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                    <svg data-theme-icon-sun class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                </button>
+                <button
+                    id="mobile-menu-btn"
+                    type="button"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400"
+                    aria-controls="mobile-menu"
+                    aria-expanded="false">
+                    <span class="sr-only">Toggle main navigation menu</span>
+                    <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                    <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
         </div>
+        <span id="theme-status" class="sr-only" aria-live="polite"></span>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 md:hidden">
             <nav aria-label="Mobile Navigation" class="space-y-1 px-4 pt-3 pb-4">
                 <?php foreach ($navItems as $nav): ?>
                     <?php $isCurrent = ($activePage === $nav['id']); ?>
@@ -394,31 +461,31 @@ $jsonLdPayload = json_encode(
                         href="<?= e($nav['href']) ?>"
                         data-mobile-nav-link
                         <?= $isCurrent ? 'aria-current="page"' : '' ?>
-                        class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 <?= $isCurrent ? 'bg-indigo-50 font-semibold text-indigo-700' : 'font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600' ?>">
+                        class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 <?= $isCurrent ? 'bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300' : 'font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300' ?>">
                         <?= e($nav['label']) ?>
                     </a>
                 <?php endforeach; ?>
-                <div class="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
+                <div class="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
                     <?php if ($hasResumePdf): ?>
                         <a
                             href="asset/resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                            class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
                             Resume (PDF)
                         </a>
                     <?php else: ?>
                         <button
                             type="button"
                             data-print-cv
-                            class="w-full cursor-pointer rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                            class="w-full cursor-pointer rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
                             Print Page
                         </button>
                     <?php endif; ?>
                     <a
                         href="index.php#contact"
                         data-mobile-nav-link
-                        class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
                         Get in Touch
                     </a>
                 </div>
