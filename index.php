@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/data.php';
@@ -14,8 +15,10 @@ $photos = query_items(load_dataset('photography'), ['sort_by' => 'date', 'direct
 $volunteerPrograms = query_items(load_dataset('volunteer'), ['sort_by' => 'program_date', 'direction' => 'desc']);
 $organizations = query_items(load_dataset('organization'), ['sort_by' => 'start_date', 'direction' => 'desc']);
 
-$featuredProjects = array_slice($projects, 0, 3);
-$featuredPhotos = query_items($photos, ['featured' => true, 'limit' => 3]);
+$featuredProjects = query_items($projects, ['featured' => true, 'limit' => 3]);
+if (empty($featuredProjects)) {
+    $featuredProjects = array_slice($projects, 0, 3);
+}
 
 $profileImage = null;
 foreach (['asset/profile.webp', 'asset/profile.jpg', 'asset/profile.jpeg', 'asset/profile.png'] as $candidate) {
@@ -95,7 +98,9 @@ include __DIR__ . '/header.php';
                     </h1>
 
                     <p class="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-                        Motivated and detail-oriented Photographer with a strong technical foundation in software development, bringing a unique analytical approach to visual storytelling. Proven experience in event and fast-paced photography, with a sharp eye for capturing candid moments under pressure, paired with industry engineering in .NET, Blazor, Laravel, and computer vision.
+                        Bachelor in Computer Science (Software development) student at Universiti Teknikal Malaysia Melaka (UTeM) with a passion for Web Development, particularly adept in the Laravel Framework. Recognized as a dedicated and enthusiastic learner, always eager to explore new horizons in the realm of technology.
+
+                        My expertise extends to various technologies, and I have a strong foundation in software development practices, continually seeking opportunities to enhance my skills and knowledge.
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -103,11 +108,6 @@ include __DIR__ . '/header.php';
                             href="projects.php"
                             class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                             Projects Showcase
-                        </a>
-                        <a
-                            href="photography.php"
-                            class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                            Photography Showcase
                         </a>
                         <a
                             href="<?= e($contact['linkedin_url']) ?>"
@@ -239,68 +239,113 @@ include __DIR__ . '/header.php';
         </div>
     </section>
 
-    <!-- Featured Photography & Projects Teaser -->
-    <section aria-labelledby="featured-heading" class="border-t border-slate-200/80 bg-white py-16 sm:py-20">
+    <!-- Featured Projects Highlights -->
+    <section id="projects" aria-labelledby="featured-heading" class="scroll-mt-20 border-t border-slate-200/80 bg-white py-16 sm:py-20">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
                     <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Highlights</p>
                     <h2 id="featured-heading" class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                        Featured Photography Coverage
+                        Featured Projects
                     </h2>
                 </div>
                 <a
-                    href="photography.php"
-                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                    View all <?= e(count($photos)) ?> events &rarr;
+                    href="projects.php"
+                    class="inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    View all <?= e(count($projects)) ?> <?= count($projects) === 1 ? 'project' : 'projects' ?> &rarr;
                 </a>
             </div>
 
-            <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-                <?php foreach ($featuredPhotos as $photo): ?>
-                    <?php
-                    $cover = resolve_cover_image($photo, (string) ($photo['title'] ?? ''));
-                    $gallery = resolve_item_gallery($photo, (string) ($photo['title'] ?? ''));
-                    $metaString = implode(' · ', array_filter([
-                        $photo['location'] ?? '',
-                        format_date_label(isset($photo['date']) ? (string) $photo['date'] : null),
-                    ]));
-                    ?>
-                    <article data-lazy-card class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
-                        <?= render_card_skeleton('card', 'aspect-[4/3]') ?>
-                        <div data-lazy-content class="flex flex-1 flex-col">
-                            <?php if ($cover !== null): ?>
-                                <button
-                                    type="button"
-                                    data-gallery-trigger
-                                    data-gallery="<?= e(json_encode($gallery, JSON_UNESCAPED_SLASHES)) ?>"
-                                    data-gallery-index="0"
-                                    data-gallery-title="<?= e($photo['title'] ?? '') ?>"
-                                    data-gallery-meta="<?= e($metaString) ?>"
-                                    class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                                    <?= render_media_skeleton() ?>
-                                    <img
-                                        src="<?= e($cover['src']) ?>"
-                                        alt="<?= e($cover['alt']) ?>"
-                                        data-lazy-img
-                                        loading="lazy"
-                                        decoding="async"
-                                        class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
-                                    <span class="sr-only">Preview image for <?= e($photo['title'] ?? '') ?></span>
-                                </button>
-                            <?php endif; ?>
-                            <div class="flex flex-1 flex-col p-5">
-                                <div class="flex items-center justify-between gap-2 text-xs">
-                                    <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700"><?= e($photo['category'] ?? '') ?></span>
-                                    <span class="text-slate-500"><?= e(format_date_label(isset($photo['date']) ? (string) $photo['date'] : null)) ?></span>
+            <?php if (empty($featuredProjects)): ?>
+                <div class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-10 text-center">
+                    <p class="text-sm font-medium text-slate-700">No featured projects available yet.</p>
+                    <p class="mt-1 text-sm text-slate-500">Add entries to <code class="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs text-slate-800">data/project.json</code>.</p>
+                </div>
+            <?php else: ?>
+                <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+                    <?php foreach ($featuredProjects as $project): ?>
+                        <?php
+                        $title = (string) ($project['title'] ?? 'Untitled Project');
+                        $cover = resolve_cover_image($project, $title);
+                        $gallery = resolve_item_gallery($project, $title);
+                        $tags = is_array($project['tags'] ?? null) ? array_slice($project['tags'], 0, 4) : [];
+                        $websiteUrl = safe_url(isset($project['website_url']) ? (string) $project['website_url'] : null);
+                        $liveUrl = safe_url(isset($project['live_url']) ? (string) $project['live_url'] : null);
+                        $primaryWebsiteUrl = $websiteUrl ?? $liveUrl;
+                        $metaString = implode(' · ', array_filter([
+                            $project['category'] ?? '',
+                            $project['role'] ?? '',
+                            $project['year'] ?? '',
+                        ]));
+                        ?>
+                        <article data-lazy-card class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-shadow hover:shadow-md">
+                            <?= render_card_skeleton('card', 'aspect-[16/10]') ?>
+                            <div data-lazy-content class="flex flex-1 flex-col">
+                                <?php if ($cover !== null): ?>
+                                    <button
+                                        type="button"
+                                        data-gallery-trigger
+                                        data-gallery="<?= e(json_encode($gallery, JSON_UNESCAPED_SLASHES)) ?>"
+                                        data-gallery-index="0"
+                                        data-gallery-title="<?= e($title) ?>"
+                                        data-gallery-meta="<?= e($metaString) ?>"
+                                        data-gallery-url="<?= e($primaryWebsiteUrl ?? '') ?>"
+                                        class="lazy-media-wrap relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                        <?= render_media_skeleton() ?>
+                                        <img
+                                            src="<?= e($cover['src']) ?>"
+                                            alt="<?= e($cover['alt']) ?>"
+                                            data-lazy-img
+                                            loading="lazy"
+                                            decoding="async"
+                                            class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
+                                        <span class="sr-only">Preview showcase for <?= e($title) ?></span>
+                                    </button>
+                                <?php endif; ?>
+                                <div class="flex flex-1 flex-col p-5">
+                                    <div class="flex items-center justify-between gap-2 text-xs">
+                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700"><?= e($project['category'] ?? 'Project') ?></span>
+                                        <span class="text-slate-500"><?= e($project['year'] ?? '') ?></span>
+                                    </div>
+                                    <h3 class="mt-3 text-base font-semibold text-slate-900"><?= e($title) ?></h3>
+                                    <?php if (!empty($project['role'])): ?>
+                                        <p class="mt-1 text-xs font-medium text-slate-500"><?= e($project['role']) ?></p>
+                                    <?php endif; ?>
+                                    <p class="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                                        <?= e($project['description'] ?? ($project['tagline'] ?? '')) ?>
+                                    </p>
+
+                                    <?php if (!empty($tags) || $primaryWebsiteUrl !== null): ?>
+                                        <div class="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+                                            <?php if (!empty($tags)): ?>
+                                                <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+                                                    <?php foreach ($tags as $tag): ?>
+                                                        <li class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"><?= e($tag) ?></li>
+                                                    <?php endforeach; ?>
+                                                </ul>
+                                            <?php endif; ?>
+
+                                            <?php if ($primaryWebsiteUrl !== null): ?>
+                                                <a
+                                                    href="<?= e($primaryWebsiteUrl) ?>"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="inline-flex items-center gap-1.5 rounded-md text-xs font-semibold text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                    <span><?= $websiteUrl !== null ? 'Visit Website' : 'Live Demo' ?></span>
+                                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                                    </svg>
+                                                    <span class="sr-only">for <?= e($title) ?> (opens in a new tab)</span>
+                                                </a>
+                                            <?php endif; ?>
+                                        </div>
+                                    <?php endif; ?>
                                 </div>
-                                <h3 class="mt-3 text-base font-semibold text-slate-900"><?= e($photo['title'] ?? '') ?></h3>
-                                <p class="mt-2 flex-1 text-sm leading-6 text-slate-600"><?= e($photo['caption'] ?? '') ?></p>
                             </div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
     </section>
 

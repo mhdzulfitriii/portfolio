@@ -29,12 +29,12 @@ include __DIR__ . '/header.php';
             </nav>
 
             <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Career &amp; Leadership</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Career</p>
                 <h1 id="experience-page-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                    Work &amp; Volunteer Experience Showcase
+                    Work Experience Showcase
                 </h1>
                 <p class="mt-3 text-base leading-relaxed text-slate-600">
-                    Combining industry software development experience at HeiTech Padu Berhad with high-profile regional event photography for WADAH Malaysia.
+                    Combining industry software development experience at HeiTech Padu Berhad.
                 </p>
             </div>
 

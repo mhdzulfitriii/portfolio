@@ -28,6 +28,7 @@ Represents software, UI/UX, or HCI projects and case studies.
 | `image` | `string` | No | Relative path under `asset/` |
 | `image_alt` | `string` | If `image` set | Accessible description of the project visual |
 | `highlights` | `string[]` | No | 2–4 measurable outcomes or HCI findings |
+| `website_url` | `string \| null` | No | Primary project website URL |
 | `live_url` | `string \| null` | No | Live demo or prototype URL |
 | `repo_url` | `string \| null` | No | Source repository URL |
 | `case_study_url` | `string \| null` | No | Link to detailed HCI report / Figma / PDF |

@@ -81,8 +81,20 @@
                 </button>
             </div>
 
-            <div class="px-5 py-4">
-                <p id="lightbox-caption" class="text-sm leading-6 text-slate-600"></p>
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+                <p id="lightbox-caption" class="min-w-0 flex-1 text-sm leading-6 text-slate-600"></p>
+                <a
+                    id="lightbox-link"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    <span>Visit Website</span>
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                    <span class="sr-only">(opens in a new tab)</span>
+                </a>
             </div>
         </div>
     </div>
@@ -220,6 +232,7 @@
             const lightboxTitle = document.getElementById('lightbox-title');
             const lightboxCaption = document.getElementById('lightbox-caption');
             const lightboxMeta = document.getElementById('lightbox-meta');
+            const lightboxLink = document.getElementById('lightbox-link');
 
             let slides = [];
             let currentIndex = 0;
@@ -317,6 +330,19 @@
 
                         if (lightboxTitle) lightboxTitle.textContent = trigger.getAttribute('data-gallery-title') || '';
                         if (lightboxMeta) lightboxMeta.textContent = trigger.getAttribute('data-gallery-meta') || '';
+                        if (lightboxLink) {
+                            const rawUrl = (trigger.getAttribute('data-gallery-url') || '').trim();
+                            const isSafeHttp = rawUrl.startsWith('https://') || rawUrl.startsWith('http://');
+                            if (isSafeHttp) {
+                                lightboxLink.setAttribute('href', rawUrl);
+                                lightboxLink.classList.remove('hidden');
+                                lightboxLink.classList.add('inline-flex');
+                            } else {
+                                lightboxLink.setAttribute('href', '#');
+                                lightboxLink.classList.add('hidden');
+                                lightboxLink.classList.remove('inline-flex');
+                            }
+                        }
 
                         renderSlide();
                         lightbox.classList.remove('hidden');

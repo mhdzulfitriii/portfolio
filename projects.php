@@ -92,9 +92,12 @@ include __DIR__ . '/header.php';
                         $gallery = resolve_item_gallery($project, $title);
                         $tags = is_array($project['tags'] ?? null) ? $project['tags'] : [];
                         $highlights = is_array($project['highlights'] ?? null) ? $project['highlights'] : [];
+                        $websiteUrl = safe_url(isset($project['website_url']) ? (string) $project['website_url'] : null);
                         $liveUrl = safe_url(isset($project['live_url']) ? (string) $project['live_url'] : null);
                         $repoUrl = safe_url(isset($project['repo_url']) ? (string) $project['repo_url'] : null);
                         $caseUrl = safe_url(isset($project['case_study_url']) ? (string) $project['case_study_url'] : null);
+                        $primaryWebsiteUrl = $websiteUrl ?? $liveUrl;
+                        $showSeparateLiveUrl = $liveUrl !== null && $websiteUrl !== null && $liveUrl !== $websiteUrl;
                         $meta = implode(' · ', array_filter([$project['category'] ?? '', $project['role'] ?? '', $project['year'] ?? '']));
                         $searchBlob = implode(' ', array_merge([$title, (string) ($project['description'] ?? ''), (string) ($project['category'] ?? '')], $tags));
                         ?>
@@ -114,6 +117,7 @@ include __DIR__ . '/header.php';
                                         data-gallery-index="0"
                                         data-gallery-title="<?= e($title) ?>"
                                         data-gallery-meta="<?= e($meta) ?>"
+                                        data-gallery-url="<?= e($primaryWebsiteUrl ?? '') ?>"
                                         class="lazy-media-wrap relative aspect-video w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                                         <?= render_media_skeleton() ?>
                                         <img
@@ -141,6 +145,7 @@ include __DIR__ . '/header.php';
                                                     data-gallery-index="<?= e($idx) ?>"
                                                     data-gallery-title="<?= e($title) ?>"
                                                     data-gallery-meta="<?= e($meta) ?>"
+                                                    data-gallery-url="<?= e($primaryWebsiteUrl ?? '') ?>"
                                                     class="lazy-media-wrap h-12 w-18 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-200 bg-white transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                                                     <?= render_media_skeleton('rounded-lg') ?>
                                                     <img src="<?= e($slide['src']) ?>" alt="<?= e($slide['alt']) ?>" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
@@ -187,16 +192,59 @@ include __DIR__ . '/header.php';
                                             </ul>
                                         <?php endif; ?>
 
-                                        <?php if ($liveUrl || $repoUrl || $caseUrl): ?>
-                                            <div class="mt-4 flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-xs font-semibold">
-                                                <?php if ($liveUrl): ?>
-                                                    <a href="<?= e($liveUrl) ?>" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Live Demo &rarr;</a>
+                                        <?php if ($primaryWebsiteUrl || $repoUrl || $caseUrl): ?>
+                                            <div class="mt-4 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
+                                                <?php if ($primaryWebsiteUrl): ?>
+                                                    <a
+                                                        href="<?= e($primaryWebsiteUrl) ?>"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        <span><?= $websiteUrl !== null ? 'Visit Website' : 'Live Demo' ?></span>
+                                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                                        </svg>
+                                                        <span class="sr-only">for <?= e($title) ?> (opens in a new tab)</span>
+                                                    </a>
+                                                <?php endif; ?>
+                                                <?php if ($showSeparateLiveUrl): ?>
+                                                    <a
+                                                        href="<?= e($liveUrl) ?>"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        <span>Live Demo</span>
+                                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                                        </svg>
+                                                        <span class="sr-only">for <?= e($title) ?> (opens in a new tab)</span>
+                                                    </a>
                                                 <?php endif; ?>
                                                 <?php if ($repoUrl): ?>
-                                                    <a href="<?= e($repoUrl) ?>" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Source Code &rarr;</a>
+                                                    <a
+                                                        href="<?= e($repoUrl) ?>"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        <span>Source Code</span>
+                                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                                        </svg>
+                                                        <span class="sr-only">for <?= e($title) ?> (opens in a new tab)</span>
+                                                    </a>
                                                 <?php endif; ?>
                                                 <?php if ($caseUrl): ?>
-                                                    <a href="<?= e($caseUrl) ?>" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Case Study &rarr;</a>
+                                                    <a
+                                                        href="<?= e($caseUrl) ?>"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                                                        <span>Case Study</span>
+                                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                                        </svg>
+                                                        <span class="sr-only">for <?= e($title) ?> (opens in a new tab)</span>
+                                                    </a>
                                                 <?php endif; ?>
                                             </div>
                                         <?php endif; ?>
