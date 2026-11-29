@@ -19,6 +19,7 @@ $pages = @(
 )
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[Console]::OutputEncoding = $utf8NoBom
 
 # Ensure .nojekyll exists at repository root for GitHub Pages
 $noJekyllPath = Join-Path $repoRoot '.nojekyll'
@@ -33,9 +34,28 @@ try {
         $srcPath = Join-Path $repoRoot $p.Source
         $outPath = Join-Path $repoRoot $p.Target
 
-        $rendered = & $phpCmd.Source -d display_errors=1 -d error_reporting=E_ALL -f $srcPath 2>&1 | Out-String
-        if ($LASTEXITCODE -ne 0 -or $rendered -match 'Warning:|Notice:|Fatal error:|Parse error:') {
-            throw "PHP rendering error while building $($p.Source):`n$rendered"
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = $phpCmd.Source
+        $psi.Arguments = "-d display_errors=1 -d error_reporting=E_ALL -f `"$srcPath`""
+        $psi.WorkingDirectory = $repoRoot
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
+        $psi.StandardOutputEncoding = $utf8NoBom
+        $psi.StandardErrorEncoding = $utf8NoBom
+
+        $proc = New-Object System.Diagnostics.Process
+        $proc.StartInfo = $psi
+        [void]$proc.Start()
+        $stdoutTask = $proc.StandardOutput.ReadToEndAsync()
+        $stderrTask = $proc.StandardError.ReadToEndAsync()
+        $proc.WaitForExit()
+
+        $rendered = $stdoutTask.Result
+        $stderr = $stderrTask.Result
+
+        if ($proc.ExitCode -ne 0 -or $stderr -match 'Warning:|Notice:|Fatal error:|Parse error:' -or $rendered -match 'Warning:|Notice:|Fatal error:|Parse error:') {
+            throw "PHP rendering error while building $($p.Source):`n$stderr`n$rendered"
         }
 
         # Rewrite internal .php page links to .html for static GitHub Pages routing
