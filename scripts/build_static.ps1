@@ -1,13 +1,31 @@
 <#
 .SYNOPSIS
-    Builds static HTML files (index.html, projects.html, experience.html, education.html,
-    photography.html, volunteer.html) from the PHP templates for GitHub Pages deployment.
+    Compiles oversized images (max 10 MB each) and builds static HTML files
+    (index.html, projects.html, experience.html, education.html, photography.html,
+    volunteer.html) from the PHP templates for GitHub Pages deployment.
 #>
+
+param(
+    [switch]$SkipImageCompile,
+    [double]$MaxImageMB = 10
+)
 
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $phpCmd = Get-Command php -ErrorAction Stop
+
+if (-not $SkipImageCompile) {
+    $compileScript = Join-Path $PSScriptRoot 'compile_images.ps1'
+    if (Test-Path $compileScript) {
+        Write-Host "Running Image Compiler Service (max $MaxImageMB MB per image)..." -ForegroundColor Cyan
+        & $compileScript -Target 'asset' -MaxMB $MaxImageMB
+        if ($LASTEXITCODE -ne 0) {
+            throw "Image Compiler Service failed with exit code $LASTEXITCODE."
+        }
+        Write-Host ""
+    }
+}
 
 $pages = @(
     @{ Source = 'index.php';       Target = 'index.html' },

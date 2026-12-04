@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/data.php';
 
 $activePage = 'photography';
-$pageTitle = 'Photography Showcase — Muhammad Zul Fitri';
+$pageTitle = 'Photography — Muhammad Zul Fitri';
 $pageDescription = 'Event, regional ASEAN, international outreach, and VIP documentary photography showcase by Muhammad Zul Fitri bin Mohd Zamri.';
 
 $photos = query_items(load_dataset('photography'), [
@@ -18,30 +18,34 @@ include __DIR__ . '/header.php';
 ?>
 
 <main id="main-content">
-    <!-- Page Header -->
-    <section aria-labelledby="photography-page-heading" class="border-b border-slate-200/80 bg-slate-50 py-12 dark:border-slate-800/80 dark:bg-slate-900/60 sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-500 dark:text-slate-400">
+    <!-- Page Masthead -->
+    <section aria-labelledby="photography-page-heading" class="border-b border-rule py-12 dark:border-rule-dark sm:py-16">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
                 <ol class="flex items-center gap-2">
-                    <li><a href="index.php" class="hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Home</a></li>
+                    <li><a href="index.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Overview</a></li>
                     <li aria-hidden="true">/</li>
-                    <li class="text-slate-900 dark:text-slate-100" aria-current="page">Photography</li>
+                    <li class="text-ink dark:text-chalk" aria-current="page">Photography</li>
                 </ol>
             </nav>
 
-            <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Visual Storytelling</p>
-                <h1 id="photography-page-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                    Event &amp; Documentary Photography Showcase
-                </h1>
-                <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                    Fast-paced candid and formal protocol coverage spanning national conventions, ASEAN youth dialogues, international outreach in Jakarta, and high-profile leadership forums. Click any image to open the full gallery viewer.
-                </p>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+                <div class="lg:col-span-8">
+                    <h1 id="photography-page-heading" class="font-serif text-4xl font-medium tracking-tight text-ink dark:text-chalk sm:text-5xl">
+                        Event &amp; Documentary Photography
+                    </h1>
+                    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-soft dark:text-chalk-soft">
+                        Candid and formal protocol coverage spanning national conventions, ASEAN youth dialogues, international outreach in Jakarta, and institutional forums. Select any frame to inspect in darkroom view.
+                    </p>
+                </div>
+                <div class="font-mono text-xs uppercase tracking-wider text-ink-muted dark:text-chalk-muted lg:col-span-4 lg:text-right">
+                    Contact Sheet &middot; <?= e(count($photos)) ?> Series
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Flagship Coverage Spotlight -->
+    <!-- Featured Series Spread -->
     <?php if ($spotlight !== null): ?>
         <?php
         $spotTitle = (string) ($spotlight['title'] ?? '');
@@ -53,11 +57,11 @@ include __DIR__ . '/header.php';
             format_date_label(isset($spotlight['date']) ? (string) $spotlight['date'] : null),
         ]));
         ?>
-        <section aria-labelledby="spotlight-heading" class="border-b border-slate-200/80 bg-white py-12 dark:border-slate-800/80 dark:bg-slate-950 sm:py-16">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                <div data-lazy-card class="overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-50/70 shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10">
+        <section aria-labelledby="spotlight-heading" class="border-b border-rule bg-paper-band/55 py-14 dark:border-rule-dark dark:bg-obsidian-band sm:py-16">
+            <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+                <div data-lazy-card>
                     <?= render_card_skeleton('spotlight') ?>
-                    <div data-lazy-content class="grid grid-cols-1 lg:grid-cols-12">
+                    <div data-lazy-content class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
                         <div class="lg:col-span-7">
                             <?php if ($spotCover !== null): ?>
                                 <button
@@ -67,7 +71,7 @@ include __DIR__ . '/header.php';
                                     data-gallery-index="0"
                                     data-gallery-title="<?= e($spotTitle) ?>"
                                     data-gallery-meta="<?= e($spotMeta) ?>"
-                                    class="lazy-media-wrap group relative block aspect-[16/10] h-full w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
+                                    class="lazy-media-wrap group relative block aspect-[16/10] w-full cursor-pointer border border-rule bg-paper-band text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-band dark:focus-visible:outline-coral">
                                     <?= render_media_skeleton() ?>
                                     <img
                                         src="<?= e($spotCover['src']) ?>"
@@ -75,24 +79,26 @@ include __DIR__ . '/header.php';
                                         data-lazy-img
                                         decoding="async"
                                         fetchpriority="high"
-                                        class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
-                                    <span class="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-slate-900/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
-                                        Open Gallery Viewer
+                                        class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
+                                    <span class="absolute right-3 bottom-3 bg-ink/85 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-paper backdrop-blur-xs">
+                                        Open Series (<?= e(count($spotGallery)) ?>)
                                     </span>
                                 </button>
                             <?php endif; ?>
                         </div>
-                        <div class="flex flex-col justify-center p-7 sm:p-9 lg:col-span-5">
-                            <span class="w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                                Flagship Coverage Spotlight
-                            </span>
-                            <h2 id="spotlight-heading" class="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        <div class="flex flex-col lg:col-span-5">
+                            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-rust dark:text-coral">
+                                Featured Series
+                            </p>
+                            <h2 id="spotlight-heading" class="mt-3 font-serif text-3xl leading-snug font-medium tracking-tight text-ink dark:text-chalk">
                                 <?= e($spotTitle) ?>
                             </h2>
-                            <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                            <p class="mt-4 text-sm leading-6 text-ink-soft dark:text-chalk-soft">
                                 <?= e($spotlight['caption'] ?? '') ?>
                             </p>
-                            <p class="mt-5 text-xs font-medium text-slate-500 dark:text-slate-400"><?= e($spotMeta) ?></p>
+                            <p class="mt-6 border-t border-rule pt-4 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:border-rule-dark dark:text-chalk-muted">
+                                <?= e($spotMeta) ?>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -100,17 +106,17 @@ include __DIR__ . '/header.php';
         </section>
     <?php endif; ?>
 
-    <!-- Full Filterable Photography Showcase Grid -->
-    <section aria-label="All photography assignments" class="bg-white py-14 dark:bg-slate-950 sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Contact Sheet Archive -->
+    <section aria-label="All photography assignments" class="py-14 sm:py-18">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
             <?php if (!empty($photos)): ?>
-                <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
-                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter photography by category" data-filter-group="photography">
+                <div class="mb-10 flex flex-col gap-5 border-b border-rule pb-5 dark:border-rule-dark sm:flex-row sm:items-end sm:justify-between print:hidden">
+                    <div class="flex flex-wrap items-center gap-6" role="group" aria-label="Filter photography by category" data-filter-group="photography">
                         <button
                             type="button"
                             data-filter-value="all"
                             aria-pressed="true"
-                            class="cursor-pointer rounded-full border border-indigo-600 bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-indigo-500 dark:bg-indigo-500 dark:focus-visible:outline-indigo-400">
+                            class="cursor-pointer border-b-2 border-rust pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:border-coral dark:text-chalk dark:focus-visible:outline-coral">
                             All (<?= e(count($photos)) ?>)
                         </button>
                         <?php foreach ($photoCategories as $cat): ?>
@@ -118,7 +124,7 @@ include __DIR__ . '/header.php';
                                 type="button"
                                 data-filter-value="<?= e($cat) ?>"
                                 aria-pressed="false"
-                                class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
+                                class="cursor-pointer border-b-2 border-transparent pb-2 font-mono text-xs font-normal uppercase tracking-wider text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk-muted dark:hover:text-chalk dark:focus-visible:outline-coral">
                                 <?= e($cat) ?>
                             </button>
                         <?php endforeach; ?>
@@ -130,15 +136,16 @@ include __DIR__ . '/header.php';
                             id="photography-search"
                             type="search"
                             data-filter-search="photography"
-                            placeholder="Search events or locations..."
-                            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-offset-0 focus:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:outline-indigo-400">
+                            placeholder="Search events or places..."
+                            class="w-full border-b border-rule bg-transparent px-1 py-2 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none dark:border-rule-dark dark:text-chalk dark:placeholder:text-chalk-muted dark:focus:border-chalk">
                     </div>
                 </div>
                 <p class="sr-only" aria-live="polite" data-filter-status="photography"></p>
 
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <?php foreach ($photos as $photo): ?>
+                <div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                    <?php foreach ($photos as $index => $photo): ?>
                         <?php
+                        $seriesNum = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
                         $title = (string) ($photo['title'] ?? '');
                         $cover = resolve_cover_image($photo, $title);
                         $gallery = resolve_item_gallery($photo, $title);
@@ -158,7 +165,7 @@ include __DIR__ . '/header.php';
                             data-filter-item="photography"
                             data-category="<?= e($photo['category'] ?? '') ?>"
                             data-search="<?= e($searchBlob) ?>"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            class="group flex flex-col">
                             <?= render_card_skeleton('card', 'aspect-[4/3]', count($gallery) > 1) ?>
                             <div data-lazy-content class="flex flex-1 flex-col">
                                 <?php if ($cover !== null): ?>
@@ -169,7 +176,7 @@ include __DIR__ . '/header.php';
                                         data-gallery-index="0"
                                         data-gallery-title="<?= e($title) ?>"
                                         data-gallery-meta="<?= e($metaString) ?>"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer border border-rule bg-paper-band text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-band dark:focus-visible:outline-coral">
                                         <?= render_media_skeleton() ?>
                                         <img
                                             src="<?= e($cover['src']) ?>"
@@ -177,15 +184,15 @@ include __DIR__ . '/header.php';
                                             data-lazy-img
                                             loading="lazy"
                                             decoding="async"
-                                            class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
-                                        <span class="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
-                                            <?= count($gallery) > 1 ? e(count($gallery)) . ' Photos' : 'Zoom' ?>
+                                            class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
+                                        <span class="absolute right-2.5 bottom-2.5 bg-ink/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-paper backdrop-blur-xs">
+                                            <?= count($gallery) > 1 ? e(count($gallery)) . ' frames' : 'Inspect' ?>
                                         </span>
                                         <span class="sr-only">Open photo showcase for <?= e($title) ?></span>
                                     </button>
 
                                     <?php if (count($gallery) > 1): ?>
-                                        <div class="flex gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60">
+                                        <div class="mt-2 flex gap-1.5 overflow-x-auto pb-1">
                                             <?php foreach ($gallery as $idx => $slide): ?>
                                                 <button
                                                     type="button"
@@ -194,8 +201,8 @@ include __DIR__ . '/header.php';
                                                     data-gallery-index="<?= e($idx) ?>"
                                                     data-gallery-title="<?= e($title) ?>"
                                                     data-gallery-meta="<?= e($metaString) ?>"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
-                                                    <?= render_media_skeleton('rounded-md') ?>
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer border border-rule transition-colors hover:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:hover:border-coral dark:focus-visible:outline-coral">
+                                                    <?= render_media_skeleton() ?>
                                                     <img src="<?= e($slide['src']) ?>" alt="<?= e($slide['alt']) ?>" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                             <?php endforeach; ?>
@@ -203,24 +210,22 @@ include __DIR__ . '/header.php';
                                     <?php endif; ?>
                                 <?php endif; ?>
 
-                                <div class="flex flex-1 flex-col p-5">
-                                    <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                                            <?= e($photo['category'] ?? 'Event') ?>
-                                        </span>
-                                        <span class="text-slate-500 dark:text-slate-400"><?= e(format_date_label(isset($photo['date']) ? (string) $photo['date'] : null)) ?></span>
+                                <div class="mt-4 flex flex-1 flex-col">
+                                    <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
+                                        <span><?= e($seriesNum) ?> &middot; <?= e($photo['category'] ?? 'Event') ?></span>
+                                        <span><?= e(format_date_label(isset($photo['date']) ? (string) $photo['date'] : null)) ?></span>
                                     </div>
 
-                                    <h2 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                                    <h2 class="mt-2 font-serif text-xl leading-snug font-medium text-ink dark:text-chalk">
                                         <?= e($title) ?>
                                     </h2>
                                     <?php if (!empty($photo['caption'])): ?>
-                                        <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                                        <p class="mt-2 flex-1 text-sm leading-6 text-ink-soft dark:text-chalk-soft">
                                             <?= e($photo['caption']) ?>
                                         </p>
                                     <?php endif; ?>
                                     <?php if ($metaString !== ''): ?>
-                                        <p class="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                                        <p class="mt-4 border-t border-rule pt-3 font-mono text-[11px] text-ink-muted dark:border-rule-dark dark:text-chalk-muted">
                                             <?= e($metaString) ?>
                                         </p>
                                     <?php endif; ?>
@@ -230,13 +235,13 @@ include __DIR__ . '/header.php';
                     <?php endforeach; ?>
                 </div>
 
-                <div data-filter-empty="photography" class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No photography events match your current filter.</p>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try clearing the search box or switching back to All categories.</p>
+                <div data-filter-empty="photography" class="hidden border border-dashed border-rule p-10 text-center dark:border-rule-dark">
+                    <p class="text-sm font-medium text-ink dark:text-chalk">No photography events match your current filter.</p>
+                    <p class="mt-1 font-mono text-xs text-ink-muted dark:text-chalk-muted">Clear the search field or switch back to All.</p>
                 </div>
             <?php else: ?>
-                <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-12 text-center dark:border-slate-700 dark:bg-slate-900/60">
-                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No photography items added yet.</p>
+                <div class="border border-dashed border-rule p-12 text-center dark:border-rule-dark">
+                    <p class="text-sm font-medium text-ink dark:text-chalk">No photography items added yet.</p>
                 </div>
             <?php endif; ?>
         </div>

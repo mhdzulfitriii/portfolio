@@ -22,51 +22,53 @@ include __DIR__ . '/header.php';
 ?>
 
 <main id="main-content">
-    <!-- Page Header -->
-    <section aria-labelledby="volunteer-page-heading" class="border-b border-slate-200/80 bg-slate-50 py-12 dark:border-slate-800/80 dark:bg-slate-900/60 sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-500 dark:text-slate-400">
+    <!-- Page Masthead -->
+    <section aria-labelledby="volunteer-page-heading" class="border-b border-rule py-12 dark:border-rule-dark sm:py-16">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" class="mb-6 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
                 <ol class="flex items-center gap-2">
-                    <li><a href="index.php" class="hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Home</a></li>
+                    <li><a href="index.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Overview</a></li>
                     <li aria-hidden="true">/</li>
-                    <li class="text-slate-900 dark:text-slate-100" aria-current="page">Volunteer &amp; Organizations</li>
+                    <li class="text-ink dark:text-chalk" aria-current="page">Volunteer &amp; NGO</li>
                 </ol>
             </nav>
 
-            <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Community &amp; Leadership</p>
-                <h1 id="volunteer-page-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                    Volunteer Programmes &amp; NGO Involvement
-                </h1>
-                <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                    Active participation in student organizations (NGO / Persatuan) and volunteer programmes across Malaysia, ASEAN, and international outreach initiatives.
-                </p>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+                <div class="lg:col-span-8">
+                    <h1 id="volunteer-page-heading" class="font-serif text-4xl font-medium tracking-tight text-ink dark:text-chalk sm:text-5xl">
+                        Volunteer &amp; Civil Society
+                    </h1>
+                    <p class="mt-4 max-w-2xl text-base leading-7 text-ink-soft dark:text-chalk-soft">
+                        Secretariat leadership, media stewardship, and volunteer documentation across Malaysian student movements, NGOs, and ASEAN outreach programmes.
+                    </p>
+                </div>
+                <div class="font-mono text-xs uppercase tracking-wider text-ink-muted dark:text-chalk-muted lg:col-span-4 lg:text-right">
+                    <?= e(count($organizations)) ?> Organizations &middot; <?= e(count($programs)) ?> Programmes
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Organizations Joined (NGO / Persatuan) Section -->
-    <section id="organizations" aria-labelledby="organizations-heading" class="scroll-mt-20 border-b border-slate-200/80 bg-white py-14 dark:border-slate-800/80 dark:bg-slate-950 sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">NGO &amp; Persatuan</p>
-                <h2 id="organizations-heading" class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    Organizations Joined
+    <!-- Organizations Joined (NGO / Persatuan) -->
+    <section id="organizations" aria-labelledby="organizations-heading" class="scroll-mt-20 border-b border-rule py-14 dark:border-rule-dark sm:py-18">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div class="border-b border-rule pb-6 dark:border-rule-dark">
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-rust dark:text-coral">NGO &amp; Persatuan</p>
+                <h2 id="organizations-heading" class="mt-1.5 font-serif text-3xl font-medium tracking-tight text-ink dark:text-chalk">
+                    Organizations &amp; Leadership
                 </h2>
-                <p class="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                    Leadership positions and membership held in student movements and non-governmental organizations.
-                </p>
             </div>
 
             <?php if (empty($organizations)): ?>
-                <div class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-10 text-center dark:border-slate-700 dark:bg-slate-900/60">
-                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No organizations added yet.</p>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Add records to <code class="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">data/organization.json</code>.</p>
+                <div class="mt-8 border border-dashed border-rule p-10 text-center dark:border-rule-dark">
+                    <p class="text-sm font-medium text-ink dark:text-chalk">No organizations added yet.</p>
+                    <p class="mt-1 font-mono text-xs text-ink-muted dark:text-chalk-muted">Add records to data/organization.json.</p>
                 </div>
             <?php else: ?>
-                <div class="mt-8 space-y-6">
-                    <?php foreach ($organizations as $org): ?>
+                <div class="divide-y divide-rule dark:divide-rule-dark">
+                    <?php foreach ($organizations as $index => $org): ?>
                         <?php
+                        $rowNum = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
                         $orgName = (string) ($org['organization'] ?? '');
                         $position = (string) ($org['position'] ?? '');
                         $period = format_date_range(
@@ -78,11 +80,11 @@ include __DIR__ . '/header.php';
                         $gallery = resolve_item_gallery($org, $orgName);
                         $meta = implode(' · ', array_filter([$position, $period, $org['place'] ?? '']));
                         ?>
-                        <article data-lazy-card class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                        <article data-lazy-card class="py-10 first:pt-8 last:pb-2">
                             <?= render_card_skeleton('horizontal', 'aspect-[16/10]', count($gallery) > 1) ?>
-                            <div data-lazy-content class="grid grid-cols-1 lg:grid-cols-12">
-                                <!-- Visual Showcase Media -->
-                                <div class="flex flex-col border-b border-slate-200/80 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/60 lg:col-span-5 lg:border-r lg:border-b-0">
+                            <div data-lazy-content class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+                                <!-- Visual Plate -->
+                                <div class="lg:col-span-5">
                                     <?php if ($cover !== null): ?>
                                         <button
                                             type="button"
@@ -91,7 +93,7 @@ include __DIR__ . '/header.php';
                                             data-gallery-index="0"
                                             data-gallery-title="<?= e($orgName) ?>"
                                             data-gallery-meta="<?= e($meta) ?>"
-                                            class="lazy-media-wrap group relative aspect-[16/10] w-full flex-1 cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-slate-950 dark:focus-visible:outline-indigo-400 lg:aspect-auto lg:min-h-[220px]">
+                                            class="lazy-media-wrap group relative block aspect-[16/10] w-full cursor-pointer border border-rule bg-paper-band text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-band dark:focus-visible:outline-coral">
                                             <?= render_media_skeleton() ?>
                                             <img
                                                 src="<?= e($cover['src']) ?>"
@@ -99,14 +101,14 @@ include __DIR__ . '/header.php';
                                                 data-lazy-img
                                                 loading="lazy"
                                                 decoding="async"
-                                                class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
-                                            <span class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-slate-900/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
-                                                <?= count($gallery) > 1 ? e(count($gallery)) . ' Photos' : 'View Showcase' ?>
+                                                class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
+                                            <span class="absolute right-2.5 bottom-2.5 bg-ink/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-paper backdrop-blur-xs">
+                                                <?= count($gallery) > 1 ? e(count($gallery)) . ' photos' : 'Inspect' ?>
                                             </span>
                                         </button>
 
                                         <?php if (count($gallery) > 1): ?>
-                                            <div class="flex gap-2 overflow-x-auto border-t border-slate-200/80 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
+                                            <div class="mt-2 flex gap-2 overflow-x-auto pb-1">
                                                 <?php foreach ($gallery as $idx => $slide): ?>
                                                     <button
                                                         type="button"
@@ -115,8 +117,8 @@ include __DIR__ . '/header.php';
                                                         data-gallery-index="<?= e($idx) ?>"
                                                         data-gallery-title="<?= e($orgName) ?>"
                                                         data-gallery-meta="<?= e($meta) ?>"
-                                                        class="lazy-media-wrap h-12 w-18 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
-                                                        <?= render_media_skeleton('rounded-lg') ?>
+                                                        class="lazy-media-wrap h-11 w-16 shrink-0 cursor-pointer border border-rule transition-colors hover:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:hover:border-coral dark:focus-visible:outline-coral">
+                                                        <?= render_media_skeleton() ?>
                                                         <img src="<?= e($slide['src']) ?>" alt="<?= e($slide['alt']) ?>" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                     </button>
                                                 <?php endforeach; ?>
@@ -126,29 +128,22 @@ include __DIR__ . '/header.php';
                                 </div>
 
                                 <!-- Organization Details -->
-                                <div class="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7">
-                                    <div class="flex flex-wrap items-center gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                                            <?= e($org['type'] ?? 'NGO / Persatuan') ?>
-                                        </span>
-                                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                                            <?= e($period) ?>
-                                        </span>
-                                        <?php if (!empty($org['place'])): ?>
-                                            <span class="text-slate-500 dark:text-slate-400"><?= e($org['place']) ?></span>
-                                        <?php endif; ?>
+                                <div class="flex flex-col lg:col-span-7">
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
+                                        <span><?= e($rowNum) ?> &middot; <?= e($org['type'] ?? 'NGO / Persatuan') ?></span>
+                                        <span class="text-ink dark:text-chalk"><?= e($period) ?><?php if (!empty($org['place'])): ?> &middot; <?= e($org['place']) ?><?php endif; ?></span>
                                     </div>
 
-                                    <h3 class="mt-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                                    <h3 class="mt-3 font-serif text-2xl font-medium tracking-tight text-ink dark:text-chalk sm:text-3xl">
                                         <?= e($orgName) ?>
                                     </h3>
 
-                                    <p class="mt-1.5 text-base font-semibold text-indigo-600 dark:text-indigo-400">
+                                    <p class="mt-1.5 font-mono text-xs font-medium uppercase tracking-wider text-rust dark:text-coral">
                                         <?= e($position) ?>
                                     </p>
 
                                     <?php if (!empty($org['summary'])): ?>
-                                        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                                        <p class="mt-4 text-sm leading-6 text-ink-soft dark:text-chalk-soft sm:text-base sm:leading-7">
                                             <?= e($org['summary']) ?>
                                         </p>
                                     <?php endif; ?>
@@ -161,17 +156,17 @@ include __DIR__ . '/header.php';
         </div>
     </section>
 
-    <!-- Volunteer Programmes Showcase Section -->
-    <section id="programs" aria-labelledby="programs-heading" class="scroll-mt-20 bg-slate-50 py-14 dark:bg-slate-900/60 sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <!-- Volunteer Programmes Archive -->
+    <section id="programs" aria-labelledby="programs-heading" class="scroll-mt-20 bg-paper-band/55 py-14 dark:bg-obsidian-band sm:py-18">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-5 border-b border-rule pb-6 dark:border-rule-dark md:flex-row md:items-end md:justify-between">
                 <div class="max-w-2xl">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Programmes &amp; Contributions</p>
-                    <h2 id="programs-heading" class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        Volunteer Programmes Showcase
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-chalk-muted">Field Contributions</p>
+                    <h2 id="programs-heading" class="mt-1.5 font-serif text-3xl font-medium tracking-tight text-ink dark:text-chalk">
+                        Volunteer Programmes
                     </h2>
-                    <p class="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                        Programme name, role held, date, venue, and visual gallery for each volunteer contribution.
+                    <p class="mt-2 text-sm leading-6 text-ink-soft dark:text-chalk-soft">
+                        Programme name, role, date, venue, and documentation archive for each contribution.
                     </p>
                 </div>
 
@@ -182,19 +177,19 @@ include __DIR__ . '/header.php';
                             id="volunteer-search"
                             type="search"
                             data-filter-search="volunteer"
-                            placeholder="Search programme, role, or place..."
-                            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-offset-0 focus:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:outline-indigo-400">
+                            placeholder="Search programme or place..."
+                            class="w-full border-b border-rule bg-transparent px-1 py-2 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none dark:border-rule-dark dark:text-chalk dark:placeholder:text-chalk-muted dark:focus:border-chalk">
                     </div>
                 <?php endif; ?>
             </div>
 
             <?php if (count($programCategories) > 1): ?>
-                <div class="mt-6 flex flex-wrap items-center gap-2 print:hidden" role="group" aria-label="Filter volunteer programmes by category" data-filter-group="volunteer">
+                <div class="mt-5 flex flex-wrap items-center gap-6 print:hidden" role="group" aria-label="Filter volunteer programmes by category" data-filter-group="volunteer">
                     <button
                         type="button"
                         data-filter-value="all"
                         aria-pressed="true"
-                        class="cursor-pointer rounded-full border border-indigo-600 bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-indigo-500 dark:bg-indigo-500 dark:focus-visible:outline-indigo-400">
+                        class="cursor-pointer border-b-2 border-rust pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:border-coral dark:text-chalk dark:focus-visible:outline-coral">
                         All (<?= e(count($programs)) ?>)
                     </button>
                     <?php foreach ($programCategories as $cat): ?>
@@ -202,7 +197,7 @@ include __DIR__ . '/header.php';
                             type="button"
                             data-filter-value="<?= e($cat) ?>"
                             aria-pressed="false"
-                            class="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
+                            class="cursor-pointer border-b-2 border-transparent pb-2 font-mono text-xs font-normal uppercase tracking-wider text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk-muted dark:hover:text-chalk dark:focus-visible:outline-coral">
                             <?= e($cat) ?>
                         </button>
                     <?php endforeach; ?>
@@ -211,14 +206,15 @@ include __DIR__ . '/header.php';
             <?php endif; ?>
 
             <?php if (empty($programs)): ?>
-                <div class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
-                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No volunteer programmes added yet.</p>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Add records to <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">data/volunteer.json</code>.</p>
+                <div class="mt-8 border border-dashed border-rule p-12 text-center dark:border-rule-dark">
+                    <p class="text-sm font-medium text-ink dark:text-chalk">No volunteer programmes added yet.</p>
+                    <p class="mt-1 font-mono text-xs text-ink-muted dark:text-chalk-muted">Add records to data/volunteer.json.</p>
                 </div>
             <?php else: ?>
-                <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <?php foreach ($programs as $prog): ?>
+                <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                    <?php foreach ($programs as $index => $prog): ?>
                         <?php
+                        $progNum = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
                         $progName = (string) ($prog['program_name'] ?? '');
                         $position = (string) ($prog['position'] ?? '');
                         $progDate = format_date_label(isset($prog['program_date']) ? (string) $prog['program_date'] : null);
@@ -234,7 +230,7 @@ include __DIR__ . '/header.php';
                             data-filter-item="volunteer"
                             data-category="<?= e($prog['category'] ?? '') ?>"
                             data-search="<?= e($searchBlob) ?>"
-                            class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                            class="group flex flex-col">
                             <?= render_card_skeleton('card', 'aspect-[4/3]', count($gallery) > 1) ?>
                             <div data-lazy-content class="flex flex-1 flex-col">
                                 <?php if ($cover !== null): ?>
@@ -245,7 +241,7 @@ include __DIR__ . '/header.php';
                                         data-gallery-index="0"
                                         data-gallery-title="<?= e($progName) ?>"
                                         data-gallery-meta="<?= e($meta) ?>"
-                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
+                                        class="lazy-media-wrap relative aspect-[4/3] w-full cursor-pointer border border-rule bg-paper-raised text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-raised dark:focus-visible:outline-coral">
                                         <?= render_media_skeleton() ?>
                                         <img
                                             src="<?= e($cover['src']) ?>"
@@ -253,15 +249,15 @@ include __DIR__ . '/header.php';
                                             data-lazy-img
                                             loading="lazy"
                                             decoding="async"
-                                            class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
-                                        <span class="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
-                                            <?= count($gallery) > 1 ? e(count($gallery)) . ' Photos' : 'View Image' ?>
+                                            class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
+                                        <span class="absolute right-2.5 bottom-2.5 bg-ink/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-paper backdrop-blur-xs">
+                                            <?= count($gallery) > 1 ? e(count($gallery)) . ' photos' : 'Inspect' ?>
                                         </span>
                                         <span class="sr-only">Open image showcase for <?= e($progName) ?></span>
                                     </button>
 
                                     <?php if (count($gallery) > 1): ?>
-                                        <div class="flex gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60">
+                                        <div class="mt-2 flex gap-1.5 overflow-x-auto pb-1">
                                             <?php foreach ($gallery as $idx => $slide): ?>
                                                 <button
                                                     type="button"
@@ -270,8 +266,8 @@ include __DIR__ . '/header.php';
                                                     data-gallery-index="<?= e($idx) ?>"
                                                     data-gallery-title="<?= e($progName) ?>"
                                                     data-gallery-meta="<?= e($meta) ?>"
-                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border border-slate-200 transition-all hover:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-400">
-                                                    <?= render_media_skeleton('rounded-md') ?>
+                                                    class="lazy-media-wrap h-10 w-14 shrink-0 cursor-pointer border border-rule transition-colors hover:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:hover:border-coral dark:focus-visible:outline-coral">
+                                                    <?= render_media_skeleton() ?>
                                                     <img src="<?= e($slide['src']) ?>" alt="<?= e($slide['alt']) ?>" data-lazy-img loading="lazy" decoding="async" class="h-full w-full object-cover">
                                                 </button>
                                             <?php endforeach; ?>
@@ -279,45 +275,39 @@ include __DIR__ . '/header.php';
                                     <?php endif; ?>
                                 <?php endif; ?>
 
-                                <div class="flex flex-1 flex-col p-5">
-                                    <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                                            <?= e($prog['category'] ?? 'Volunteer') ?>
-                                        </span>
-                                        <span class="font-medium text-slate-500 dark:text-slate-400"><?= e($progDate) ?></span>
+                                <div class="mt-4 flex flex-1 flex-col">
+                                    <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
+                                        <span><?= e($progNum) ?> &middot; <?= e($prog['category'] ?? 'Volunteer') ?></span>
+                                        <span><?= e($progDate) ?></span>
                                     </div>
 
-                                    <h3 class="mt-3 text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                                    <h3 class="mt-2 font-serif text-xl leading-snug font-medium text-ink dark:text-chalk">
                                         <?= e($progName) ?>
                                     </h3>
 
-                                    <!-- Structured Programme Info (Position, Date, Place) -->
-                                    <dl class="mt-3 space-y-1.5 rounded-xl bg-slate-50/80 p-3 text-xs dark:bg-slate-800/70">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <dt class="font-medium text-slate-500 dark:text-slate-400">Position</dt>
-                                            <dd class="font-semibold text-indigo-700 dark:text-indigo-300"><?= e($position) ?></dd>
+                                    <!-- Hairline Metadata Ledger -->
+                                    <dl class="mt-3 divide-y divide-rule border-y border-rule text-xs dark:divide-rule-dark dark:border-rule-dark">
+                                        <div class="flex items-baseline justify-between gap-3 py-1.5">
+                                            <dt class="font-mono text-[10px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">Role</dt>
+                                            <dd class="font-medium text-rust dark:text-coral"><?= e($position) ?></dd>
                                         </div>
-                                        <div class="flex items-center justify-between gap-2">
-                                            <dt class="font-medium text-slate-500 dark:text-slate-400">Date</dt>
-                                            <dd class="font-medium text-slate-800 dark:text-slate-200"><?= e($progDate) ?></dd>
-                                        </div>
-                                        <div class="flex items-center justify-between gap-2">
-                                            <dt class="font-medium text-slate-500 dark:text-slate-400">Place</dt>
-                                            <dd class="text-right font-medium text-slate-800 dark:text-slate-200"><?= e($place) ?></dd>
+                                        <div class="flex items-baseline justify-between gap-3 py-1.5">
+                                            <dt class="font-mono text-[10px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">Venue</dt>
+                                            <dd class="text-right text-ink dark:text-chalk"><?= e($place) ?></dd>
                                         </div>
                                     </dl>
 
                                     <?php if (!empty($prog['summary'])): ?>
-                                        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                                        <p class="mt-3 text-sm leading-6 text-ink-soft dark:text-chalk-soft">
                                             <?= e($prog['summary']) ?>
                                         </p>
                                     <?php endif; ?>
 
                                     <?php if (!empty($highlights)): ?>
-                                        <ul class="mt-3 space-y-1.5 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                                        <ul class="mt-3 space-y-1.5 border-t border-rule pt-3 text-xs leading-5 text-ink-soft dark:border-rule-dark dark:text-chalk-soft">
                                             <?php foreach ($highlights as $point): ?>
                                                 <li class="flex items-start gap-2">
-                                                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500 dark:bg-indigo-400" aria-hidden="true"></span>
+                                                    <span class="font-mono text-[11px] text-rust dark:text-coral" aria-hidden="true">&mdash;</span>
                                                     <span><?= e($point) ?></span>
                                                 </li>
                                             <?php endforeach; ?>
@@ -329,9 +319,9 @@ include __DIR__ . '/header.php';
                     <?php endforeach; ?>
                 </div>
 
-                <div data-filter-empty="volunteer" class="mt-8 hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No volunteer programmes match your current filter.</p>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try clearing the search input or selecting All categories.</p>
+                <div data-filter-empty="volunteer" class="mt-8 hidden border border-dashed border-rule p-10 text-center dark:border-rule-dark">
+                    <p class="text-sm font-medium text-ink dark:text-chalk">No volunteer programmes match your current filter.</p>
+                    <p class="mt-1 font-mono text-xs text-ink-muted dark:text-chalk-muted">Clear the search field or switch back to All.</p>
                 </div>
             <?php endif; ?>
         </div>

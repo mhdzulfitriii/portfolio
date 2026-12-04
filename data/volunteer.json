@@ -2,25 +2,46 @@
   {
     "id": "vol-msealp",
     "program_name": "MADANI Sea Leadership Programme (MSEALP)",
-    "position": "Photographer",
+    "position": "Photographer & Media",
     "program_date": "2025",
     "place": "Malaysia",
     "organizer": "WADAH Malaysia",
     "category": "Regional & ASEAN",
-    "summary": "Served as the official photographer for a high-level regional programme organized by WADAH Malaysia, covering delegates from across ASEAN and formal events attended by national leadership.",
+    "summary": "Served as the official photographer and media crew for a high-level regional programme organized by WADAH Malaysia, covering delegates from across ASEAN and formal events attended by national leadership.",
     "highlights": [
       "Captured key moments for delegates representing Muslim NGOs from across ASEAN countries.",
       "Provided official photography for high-profile dinner events attended by the Minister in the Prime Minister's Department (Religious Affairs) and the Menteri Besar of Selangor.",
       "Provided professional photography coverage for the Kolokium featuring the Prime Minister of Malaysia.",
       "Managed photography workflows in fast-paced, formal environments with government officials and international dignitaries."
     ],
-    "image": "asset/volunteer/msealp.svg",
-    "image_alt": "Showcase cover for MADANI Sea Leadership Programme (MSEALP)",
+    "image": "asset/volunteer/banner-msealp.png",
+    "image_alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for MADANI Sea Leadership Programme (MSEALP)",
     "gallery": [
       {
-        "src": "asset/volunteer/msealp.svg",
-        "alt": "Showcase cover for MADANI Sea Leadership Programme (MSEALP)",
+        "src": "asset/volunteer/banner-msealp.png",
+        "alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for MADANI Sea Leadership Programme (MSEALP)",
         "caption": "Official volunteer photography for the MADANI Sea Leadership Programme (MSEALP), organized by WADAH Malaysia."
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "vol-pmg-madani-2025",
+    "program_name": "Perkampungan Menara Gading MADANI 2025",
+    "position": "Setiausaha",
+    "program_date": "2025",
+    "place": "Malaysia",
+    "organizer": "PKPIM",
+    "category": "Youth & NGO",
+    "summary": "Served as Secretary (Setiausaha) for Perkampungan Menara Gading MADANI 2025, overseeing secretariat administration, programme documentation, and national committee coordination.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-pmg-madani-2025.png",
+    "image_alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for Perkampungan Menara Gading MADANI 2025",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-pmg-madani-2025.png",
+        "alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for Perkampungan Menara Gading MADANI 2025",
+        "caption": "Setiausaha, Perkampungan Menara Gading MADANI 2025."
       }
     ],
     "featured": true
@@ -35,12 +56,12 @@
     "category": "National",
     "summary": "Documented national-level pre-university convention sessions, keynote speeches, and youth engagement activities.",
     "highlights": [],
-    "image": "asset/volunteer/konvensyen-madani-2025.svg",
-    "image_alt": "Showcase cover for Konvensyen Pra-Universiti Generasi MADANI Peringkat Kebangsaan 2025",
+    "image": "asset/volunteer/banner-konvensyen-madani-2025.png",
+    "image_alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for Konvensyen Pra-Universiti Generasi MADANI 2025",
     "gallery": [
       {
-        "src": "asset/volunteer/konvensyen-madani-2025.svg",
-        "alt": "Showcase cover for Konvensyen Pra-Universiti Generasi MADANI Peringkat Kebangsaan 2025",
+        "src": "asset/volunteer/banner-konvensyen-madani-2025.png",
+        "alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for Konvensyen Pra-Universiti Generasi MADANI 2025",
         "caption": "Volunteer photographer at Konvensyen Pra-Universiti Generasi MADANI Peringkat Kebangsaan 2025."
       }
     ],
@@ -49,19 +70,19 @@
   {
     "id": "vol-asean-muslim-youth-gathering",
     "program_name": "ASEAN Muslim Youth Gathering",
-    "position": "Photographer",
+    "position": "Photographer & Media",
     "program_date": "2025",
     "place": "Malaysia",
     "organizer": "Regional Youth Programme",
     "category": "Regional & ASEAN",
-    "summary": "Provided event photography coverage for regional youth delegates participating in dialogues and collaborative workshops.",
+    "summary": "Provided event photography and media coverage for regional youth delegates participating in dialogues and collaborative workshops.",
     "highlights": [],
-    "image": "asset/volunteer/asean-youth.svg",
-    "image_alt": "Showcase cover for ASEAN Muslim Youth Gathering",
+    "image": "asset/volunteer/banner-asean-youth.png",
+    "image_alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for ASEAN Muslim Youth Gathering",
     "gallery": [
       {
-        "src": "asset/volunteer/asean-youth.svg",
-        "alt": "Showcase cover for ASEAN Muslim Youth Gathering",
+        "src": "asset/volunteer/banner-asean-youth.png",
+        "alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for ASEAN Muslim Youth Gathering",
         "caption": "Event photography coverage at the ASEAN Muslim Youth Gathering."
       }
     ],
@@ -70,20 +91,62 @@
   {
     "id": "vol-dialog-mahasiswa-asean",
     "program_name": "Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi",
-    "position": "Photographer",
+    "position": "Photographer & Media",
     "program_date": "2025",
     "place": "Malaysia",
     "organizer": "ASEAN Student Dialogue",
     "category": "Regional & ASEAN",
     "summary": "Captured official moments during the ASEAN student dialogue session with the Deputy Minister of Higher Education.",
     "highlights": [],
-    "image": "asset/volunteer/dialog-mahasiswa.svg",
-    "image_alt": "Showcase cover for Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi",
+    "image": "asset/volunteer/banner-dialog-mahasiswa.png",
+    "image_alt": "Editorial volunteer banner with PKPIM crest for Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi",
     "gallery": [
       {
-        "src": "asset/volunteer/dialog-mahasiswa.svg",
-        "alt": "Showcase cover for Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi",
-        "caption": "Volunteer photography for Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi."
+        "src": "asset/volunteer/banner-dialog-mahasiswa.png",
+        "alt": "Editorial volunteer banner with PKPIM crest for Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi",
+        "caption": "Volunteer media & photography for Dialog Mahasiswa ASEAN bersama Timbalan Menteri Pendidikan Tinggi."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-pmgk-2024",
+    "program_name": "Perkampungan Menara Gading Kebangsaan 2024",
+    "position": "Penolong Setiausaha",
+    "program_date": "2024",
+    "place": "Malaysia",
+    "organizer": "PKPIM",
+    "category": "Youth & NGO",
+    "summary": "Served as Assistant Secretary (Penolong Setiausaha) supporting national pre-university student leadership administration and secretariat operations.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-pmgk-2024.png",
+    "image_alt": "Editorial volunteer banner with PKPIM crest for Perkampungan Menara Gading Kebangsaan 2024",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-pmgk-2024.png",
+        "alt": "Editorial volunteer banner with PKPIM crest for Perkampungan Menara Gading Kebangsaan 2024",
+        "caption": "Penolong Setiausaha, Perkampungan Menara Gading Kebangsaan 2024."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-pmgs-2024",
+    "program_name": "Perkampungan Menara Gading Selangor 2024",
+    "position": "Bendahari",
+    "program_date": "2024",
+    "place": "Selangor, Malaysia",
+    "organizer": "PEPIAS / ABIM Selangor",
+    "category": "Youth & NGO",
+    "summary": "Served as Treasurer (Bendahari) managing programme budgeting, financial documentation, and resource coordination for Selangor delegates.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-pmgs-2024.png",
+    "image_alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for Perkampungan Menara Gading Selangor 2024",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-pmgs-2024.png",
+        "alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for Perkampungan Menara Gading Selangor 2024",
+        "caption": "Bendahari, Perkampungan Menara Gading Selangor 2024."
       }
     ],
     "featured": false
@@ -91,23 +154,44 @@
   {
     "id": "vol-global-madani-outreach-jakarta-2024",
     "program_name": "Global MADANI Outreach 2024, Jakarta",
-    "position": "Photographer",
+    "position": "Photographer & Media",
     "program_date": "2024",
     "place": "Jakarta, Indonesia",
     "organizer": "International Outreach",
     "category": "International",
-    "summary": "Volunteered as programme photographer in Jakarta, documenting international community outreach and youth delegations.",
+    "summary": "Volunteered as programme photographer and media crew in Jakarta, documenting international community outreach and youth delegations.",
     "highlights": [],
-    "image": "asset/volunteer/jakarta-2024.svg",
-    "image_alt": "Showcase cover for Global MADANI Outreach 2024 in Jakarta",
+    "image": "asset/volunteer/banner-jakarta-2024.png",
+    "image_alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for Global MADANI Outreach 2024 in Jakarta",
     "gallery": [
       {
-        "src": "asset/volunteer/jakarta-2024.svg",
-        "alt": "Showcase cover for Global MADANI Outreach 2024 in Jakarta",
+        "src": "asset/volunteer/banner-jakarta-2024.png",
+        "alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for Global MADANI Outreach 2024 in Jakarta",
         "caption": "International volunteer photography for Global MADANI Outreach 2024 in Jakarta, Indonesia."
       }
     ],
     "featured": true
+  },
+  {
+    "id": "vol-global-bridge-padang-2024",
+    "program_name": "Global Bridge Project 2024, Padang, Indonesia",
+    "position": "Media",
+    "program_date": "2024",
+    "place": "Padang, Indonesia",
+    "organizer": "International Outreach",
+    "category": "International",
+    "summary": "Served on the media team documenting international student collaboration and cross-border outreach initiatives in Padang, Indonesia.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-global-bridge-padang-2024.png",
+    "image_alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for Global Bridge Project 2024 in Padang, Indonesia",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-global-bridge-padang-2024.png",
+        "alt": "Editorial volunteer banner with PKPIM and ABIM Selangor logos for Global Bridge Project 2024 in Padang, Indonesia",
+        "caption": "Media coverage for Global Bridge Project 2024 in Padang, Indonesia."
+      }
+    ],
+    "featured": false
   },
   {
     "id": "vol-mpat-pkpim-2024",
@@ -119,12 +203,12 @@
     "category": "Youth & NGO",
     "summary": "Official photography coverage for PKPIM's 2024 Annual General Assembly.",
     "highlights": [],
-    "image": "asset/volunteer/mpat-pkpim-2024.svg",
-    "image_alt": "Showcase cover for Majlis Perhimpunan Agung Tahunan PKPIM 2024",
+    "image": "asset/volunteer/banner-mpat-pkpim-2024.png",
+    "image_alt": "Editorial volunteer banner with PKPIM crest for Majlis Perhimpunan Agung Tahunan PKPIM 2024",
     "gallery": [
       {
-        "src": "asset/volunteer/mpat-pkpim-2024.svg",
-        "alt": "Showcase cover for Majlis Perhimpunan Agung Tahunan PKPIM 2024",
+        "src": "asset/volunteer/banner-mpat-pkpim-2024.png",
+        "alt": "Editorial volunteer banner with PKPIM crest for Majlis Perhimpunan Agung Tahunan PKPIM 2024",
         "caption": "Photography coverage at Majlis Perhimpunan Agung Tahunan PKPIM 2024."
       }
     ],
@@ -140,12 +224,12 @@
     "category": "Youth & NGO",
     "summary": "Documented the annual general assembly proceedings and delegate activities for the Selangor Youth Council.",
     "highlights": [],
-    "image": "asset/volunteer/mbs-pat.svg",
-    "image_alt": "Showcase cover for Perhimpunan Agung Tahunan Majlis Belia Selangor",
+    "image": "asset/volunteer/banner-mbs-pat.png",
+    "image_alt": "Editorial volunteer banner with ABIM Selangor logo for Perhimpunan Agung Tahunan Majlis Belia Selangor",
     "gallery": [
       {
-        "src": "asset/volunteer/mbs-pat.svg",
-        "alt": "Showcase cover for Perhimpunan Agung Tahunan Majlis Belia Selangor",
+        "src": "asset/volunteer/banner-mbs-pat.png",
+        "alt": "Editorial volunteer banner with ABIM Selangor logo for Perhimpunan Agung Tahunan Majlis Belia Selangor",
         "caption": "Volunteer photographer for Perhimpunan Agung Tahunan, Majlis Belia Selangor."
       }
     ],
@@ -161,12 +245,12 @@
     "category": "Youth & NGO",
     "summary": "Covered keynote sessions, leadership transitions, and delegate moments during PKPIM's annual Muktamar Sanawi.",
     "highlights": [],
-    "image": "asset/volunteer/muktamar-pkpim.svg",
-    "image_alt": "Showcase cover for Muktamar Sanawi PKPIM",
+    "image": "asset/volunteer/banner-muktamar-pkpim.png",
+    "image_alt": "Editorial volunteer banner with PKPIM crest for Muktamar Sanawi PKPIM",
     "gallery": [
       {
-        "src": "asset/volunteer/muktamar-pkpim.svg",
-        "alt": "Showcase cover for Muktamar Sanawi PKPIM",
+        "src": "asset/volunteer/banner-muktamar-pkpim.png",
+        "alt": "Editorial volunteer banner with PKPIM crest for Muktamar Sanawi PKPIM",
         "caption": "Event photography at Muktamar Sanawi Persatuan Kebangsaan Pelajar Islam Malaysia."
       }
     ],
@@ -182,13 +266,370 @@
     "category": "Youth & NGO",
     "summary": "Volunteered as programme photographer capturing student workshops, mentorship sessions, and candid moments.",
     "highlights": [],
-    "image": "asset/volunteer/menara-gading-2023.svg",
-    "image_alt": "Showcase cover for Perkampungan Menara Gading Selangor 2023",
+    "image": "asset/volunteer/banner-menara-gading-2023.png",
+    "image_alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for Perkampungan Menara Gading Selangor 2023",
     "gallery": [
       {
-        "src": "asset/volunteer/menara-gading-2023.svg",
-        "alt": "Showcase cover for Perkampungan Menara Gading Selangor 2023",
+        "src": "asset/volunteer/banner-menara-gading-2023.png",
+        "alt": "Editorial volunteer banner with ABIM Selangor and PKPIM logos for Perkampungan Menara Gading Selangor 2023",
         "caption": "Volunteer photography for Perkampungan Menara Gading Selangor 2023."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-tvet-skill-exchange",
+    "program_name": "International TVET Skill Exchange Programme",
+    "position": "Bendahari",
+    "program_date": "2023",
+    "place": "International",
+    "organizer": "PSMZA / International Collaboration",
+    "category": "International",
+    "summary": "Served as Treasurer (Bendahari) supporting financial coordination and budgeting for the International TVET Skill Exchange Programme.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-tvet-skill-exchange.png",
+    "image_alt": "Editorial banner for International TVET Skill Exchange Programme",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-tvet-skill-exchange.png",
+        "alt": "Editorial banner for International TVET Skill Exchange Programme",
+        "caption": "Bendahari, International TVET Skill Exchange Programme."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-aceh-exchange-2023",
+    "program_name": "International Exchanging Knowledge: Education Without Boundaries",
+    "position": "Peserta",
+    "program_date": "2023",
+    "place": "Politeknik Aceh, Indonesia",
+    "organizer": "PSMZA & Politeknik Aceh",
+    "category": "International",
+    "summary": "Participated in the international knowledge-exchange collaboration programme hosted with Politeknik Aceh, Indonesia.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-aceh-exchange-2023.png",
+    "image_alt": "Editorial banner for International Exchanging Knowledge: Education Without Boundaries at Politeknik Aceh, Indonesia",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-aceh-exchange-2023.png",
+        "alt": "Editorial banner for International Exchanging Knowledge: Education Without Boundaries at Politeknik Aceh, Indonesia",
+        "caption": "International Exchanging Knowledge: Education Without Boundaries, Politeknik Aceh, Indonesia (2023)."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-kolokium-integriti-sarawak-2023",
+    "program_name": "Kolokium Integriti Belia Sarawak 2023 (Kolaborasi bersama SPRM)",
+    "position": "Media",
+    "program_date": "2023",
+    "place": "Sarawak, Malaysia",
+    "organizer": "Kolaborasi bersama Suruhanjaya Pencegahan Rasuah Malaysia (SPRM)",
+    "category": "National",
+    "summary": "Provided media coverage for the Sarawak Youth Integrity Colloquium organized in collaboration with the Malaysian Anti-Corruption Commission (SPRM).",
+    "highlights": [],
+    "image": "asset/volunteer/banner-kolokium-integriti-sarawak-2023.png",
+    "image_alt": "Editorial banner with PKPIM crest for Kolokium Integriti Belia Sarawak 2023 in collaboration with SPRM",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-kolokium-integriti-sarawak-2023.png",
+        "alt": "Editorial banner with PKPIM crest for Kolokium Integriti Belia Sarawak 2023 in collaboration with SPRM",
+        "caption": "Media crew for Kolokium Integriti Belia Sarawak 2023 (Kolaborasi bersama SPRM)."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-akpk-mbor-2023",
+    "program_name": "Program Literasi Kewangan AKPK & JPPKK : Malaysia Book of Records (MBOR)",
+    "position": "Urusetia",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "AKPK & JPPKK",
+    "category": "National",
+    "summary": "Served on the secretariat committee (Urusetia) supporting the national AKPK & JPPKK Financial Literacy programme recognized by the Malaysia Book of Records.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-akpk-mbor-2023.png",
+    "image_alt": "Editorial banner for Program Literasi Kewangan AKPK & JPPKK (Malaysia Book of Records)",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-akpk-mbor-2023.png",
+        "alt": "Editorial banner for Program Literasi Kewangan AKPK & JPPKK (Malaysia Book of Records)",
+        "caption": "Urusetia, Program Literasi Kewangan AKPK & JPPKK : Malaysia Book of Records (MBOR)."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-imarah-ramadhan-2023",
+    "program_name": "Program Imarah Ramadhan 1444H | 2023M",
+    "position": "Urusetia",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "PSMZA",
+    "category": "Campus & Community",
+    "summary": "Served on the secretariat committee (Urusetia) organizing Ramadhan community and spiritual enrichment activities at PSMZA.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-imarah-ramadhan-2023.png",
+    "image_alt": "Editorial banner for Program Imarah Ramadhan 1444H | 2023M at PSMZA",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-imarah-ramadhan-2023.png",
+        "alt": "Editorial banner for Program Imarah Ramadhan 1444H | 2023M at PSMZA",
+        "caption": "Urusetia, Program Imarah Ramadhan 1444H | 2023M."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-mahabbah-psmza-2023",
+    "program_name": "Program Mahabbah PSMZA 2023",
+    "position": "Urusetia",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "PSMZA",
+    "category": "Campus & Community",
+    "summary": "Secretariat committee member (Urusetia) supporting student fellowship and campus community engagement during Program Mahabbah PSMZA 2023.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-mahabbah-psmza-2023.png",
+    "image_alt": "Editorial banner for Program Mahabbah PSMZA 2023",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-mahabbah-psmza-2023.png",
+        "alt": "Editorial banner for Program Mahabbah PSMZA 2023",
+        "caption": "Urusetia, Program Mahabbah PSMZA 2023."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-mts-psmza",
+    "program_name": "Minggu Transformasi Siswa (MTS) Sesi 1:2022 & Sesi 1:2023",
+    "position": "Urusetia",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "PSMZA",
+    "category": "Campus & Community",
+    "summary": "Facilitated student orientation and campus transition activities across two consecutive intakes (Sesi 1:2022 and Sesi 1:2023) at PSMZA.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-mts-psmza.png",
+    "image_alt": "Editorial banner for Minggu Transformasi Siswa (MTS) Sesi 1:2022 and Sesi 1:2023 at PSMZA",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-mts-psmza.png",
+        "alt": "Editorial banner for Minggu Transformasi Siswa (MTS) Sesi 1:2022 and Sesi 1:2023 at PSMZA",
+        "caption": "Minggu Transformasi Siswa (MTS) Sesi 1:2022 dan Sesi 1:2023, PSMZA."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-merdeka-csr-tvet-2023",
+    "program_name": "Program Perarakan Sempena Hari Kemerdekaan dan Hari Malaysia & CSR TVET Kelestarian Alam Bersama Komuniti 2023",
+    "position": "Media",
+    "program_date": "2023",
+    "place": "Terengganu, Malaysia",
+    "organizer": "PSMZA / TVET Community",
+    "category": "Campus & Community",
+    "summary": "Served on the media crew documenting National Day & Malaysia Day parade celebrations and environmental sustainability TVET CSR community outreach.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-merdeka-csr-tvet-2023.png",
+    "image_alt": "Editorial banner for Hari Kemerdekaan, Hari Malaysia & CSR TVET Kelestarian Alam Bersama Komuniti 2023",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-merdeka-csr-tvet-2023.png",
+        "alt": "Editorial banner for Hari Kemerdekaan, Hari Malaysia & CSR TVET Kelestarian Alam Bersama Komuniti 2023",
+        "caption": "Media coverage for Hari Kemerdekaan, Hari Malaysia & CSR TVET Kelestarian Alam Bersama Komuniti 2023."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-csr-jam-matahari-2023",
+    "program_name": "CSR Jam Matahari dan Arca We Love PSMZA 2023",
+    "position": "Peserta CSR",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "PSMZA",
+    "category": "Campus & Community",
+    "summary": "Volunteered in the campus corporate social responsibility project building and beautifying the Sundial and We Love PSMZA landmark.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-csr-jam-matahari-2023.png",
+    "image_alt": "Editorial banner for CSR Jam Matahari dan Arca We Love PSMZA 2023",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-csr-jam-matahari-2023.png",
+        "alt": "Editorial banner for CSR Jam Matahari dan Arca We Love PSMZA 2023",
+        "caption": "CSR Jam Matahari dan Arca We Love PSMZA 2023."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-emcee-victex-2023",
+    "program_name": "Majlis Pembukaan E-Sport VICTEX '23",
+    "position": "Juruacara",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "JTMK PSMZA",
+    "category": "Media & Emcee",
+    "summary": "Hosted as Master of Ceremonies (Juruacara) for the opening ceremony of the VICTEX '23 E-Sport tournament.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-emcee-victex-2023.png",
+    "image_alt": "Editorial banner for Majlis Pembukaan E-Sport VICTEX '23",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-emcee-victex-2023.png",
+        "alt": "Editorial banner for Majlis Pembukaan E-Sport VICTEX '23",
+        "caption": "Juruacara, Majlis Pembukaan E-Sport VICTEX '23."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-emcee-jtmk-pelajar-baru",
+    "program_name": "Majlis Bersama Jabatan JTMK bagi Pelajar Baru",
+    "position": "Juruacara",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "JTMK PSMZA",
+    "category": "Media & Emcee",
+    "summary": "Served as Master of Ceremonies (Juruacara) welcoming new students during the JTMK departmental orientation assembly.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-emcee-jtmk-pelajar-baru.png",
+    "image_alt": "Editorial banner for Majlis Bersama Jabatan JTMK bagi Pelajar Baru",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-emcee-jtmk-pelajar-baru.png",
+        "alt": "Editorial banner for Majlis Bersama Jabatan JTMK bagi Pelajar Baru",
+        "caption": "Juruacara, Majlis Bersama Jabatan JTMK bagi Pelajar Baru."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-emcee-alumni-jtmk",
+    "program_name": "Majlis Perkongsian Ilmu Bersama Alumni JTMK, PSMZA",
+    "position": "Juruacara",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "JTMK PSMZA",
+    "category": "Media & Emcee",
+    "summary": "Served as Master of Ceremonies (Juruacara) facilitating the industry knowledge-sharing forum with JTMK PSMZA alumni.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-emcee-alumni-jtmk.png",
+    "image_alt": "Editorial banner for Majlis Perkongsian Ilmu Bersama Alumni JTMK, PSMZA",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-emcee-alumni-jtmk.png",
+        "alt": "Editorial banner for Majlis Perkongsian Ilmu Bersama Alumni JTMK, PSMZA",
+        "caption": "Juruacara, Majlis Perkongsian Ilmu Bersama Alumni JTMK, PSMZA."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-konvo-psmza-20",
+    "program_name": "Majlis Konvokesyen PSMZA Ke-20",
+    "position": "Media",
+    "program_date": "2023",
+    "place": "PSMZA, Terengganu",
+    "organizer": "PSMZA",
+    "category": "Media & Emcee",
+    "summary": "Served on the official media team documenting the 20th Convocation Ceremony of Politeknik Sultan Mizan Zainal Abidin.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-konvo-psmza-20.png",
+    "image_alt": "Editorial banner for Majlis Konvokesyen PSMZA Ke-20",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-konvo-psmza-20.png",
+        "alt": "Editorial banner for Majlis Konvokesyen PSMZA Ke-20",
+        "caption": "Media crew, Majlis Konvokesyen PSMZA Ke-20."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-sedetik-dikenang-2022",
+    "program_name": "Program Sedetik Untuk Dikenang Bersama Pelajar Semester Akhir Sesi 1:2022/2023",
+    "position": "Media",
+    "program_date": "2022",
+    "place": "PSMZA, Terengganu",
+    "organizer": "PSMZA",
+    "category": "Media & Emcee",
+    "summary": "Media documentation for the final-semester student farewell celebration (Sesi 1:2022/2023) at PSMZA.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-sedetik-dikenang-2022.png",
+    "image_alt": "Editorial banner for Program Sedetik Untuk Dikenang Bersama Pelajar Semester Akhir Sesi 1:2022/2023",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-sedetik-dikenang-2022.png",
+        "alt": "Editorial banner for Program Sedetik Untuk Dikenang Bersama Pelajar Semester Akhir Sesi 1:2022/2023",
+        "caption": "Media crew, Program Sedetik Untuk Dikenang Bersama Pelajar Semester Akhir Sesi 1:2022/2023."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-kursus-kptm-2022",
+    "program_name": "Kursus Kepemimpinan dan Jati Diri KPTM 2022",
+    "position": "Media",
+    "program_date": "2022",
+    "place": "Malaysia",
+    "organizer": "KPTM",
+    "category": "Media & Emcee",
+    "summary": "Served on the media crew documenting student leadership and personal identity workshops for KPTM in 2022.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-kursus-kptm-2022.png",
+    "image_alt": "Editorial banner for Kursus Kepemimpinan dan Jati Diri KPTM 2022",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-kursus-kptm-2022.png",
+        "alt": "Editorial banner for Kursus Kepemimpinan dan Jati Diri KPTM 2022",
+        "caption": "Media crew, Kursus Kepemimpinan dan Jati Diri KPTM 2022."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "vol-apresiasi-akj-2022",
+    "program_name": "Majlis Apresiasi Anugerah Kecemerlangan Pelajar Sesi 2:2021/2022",
+    "position": "Media",
+    "program_date": "2022",
+    "place": "PSMZA, Terengganu",
+    "organizer": "PSMZA",
+    "category": "Media & Emcee",
+    "summary": "Provided event media documentation for the Student Excellence Awards Appreciation Ceremony (Sesi 2:2021/2022) at PSMZA.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-apresiasi-akj-2022.png",
+    "image_alt": "Editorial banner for Majlis Apresiasi Anugerah Kecemerlangan Pelajar Sesi 2:2021/2022",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-apresiasi-akj-2022.png",
+        "alt": "Editorial banner for Majlis Apresiasi Anugerah Kecemerlangan Pelajar Sesi 2:2021/2022",
+        "caption": "Media crew, Majlis Apresiasi Anugerah Kecemerlangan Pelajar Sesi 2:2021/2022."
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "pesko",
+    "program_name": "Pesta Konvokesyen Universiti Teknikal Malaysia Melaka Ke-22",
+    "position": "Secretary 3",
+    "program_date": "2026",
+    "place": "UTeM, Melaka",
+    "organizer": "UTeM",
+    "category": "Campus & Community",
+    "summary": "Provided event media documentation for the Student Excellence Awards Appreciation Ceremony (Sesi 2:2021/2022) at PSMZA.",
+    "highlights": [],
+    "image": "asset/volunteer/banner-apresiasi-akj-2022.png",
+    "image_alt": "Editorial banner for Majlis Apresiasi Anugerah Kecemerlangan Pelajar Sesi 2:2021/2022",
+    "gallery": [
+      {
+        "src": "asset/volunteer/banner-apresiasi-akj-2022.png",
+        "alt": "Editorial banner for Majlis Apresiasi Anugerah Kecemerlangan Pelajar Sesi 2:2021/2022",
+        "caption": "Media crew, Majlis Apresiasi Anugerah Kecemerlangan Pelajar Sesi 2:2021/2022."
       }
     ],
     "featured": false

@@ -75,10 +75,30 @@
         "title": "MADANI Sea Leadership Programme (MSEALP)",
         "caption": "Official event photographer for WADAH Malaysia's high-level ASEAN programme, covering the Kolokium featuring the Prime Minister of Malaysia and formal dinners with the Minister in the Prime Minister's Department (Religious Affairs) and the Menteri Besar of Selangor.",
         "alt": "Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP) organized by WADAH Malaysia",
-        "src": "asset/photography/msealp.svg",
+        "src": "asset/photography/msealp/m3.JPEG",
         "gallery": [
             {
-                "src": "asset/photography/msealp.svg",
+                "src": "asset/photography/msealp/m3.JPEG",
+                "alt": "Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP)",
+                "caption": "High-level regional ASEAN programme organized by WADAH Malaysia, including the Kolokium featuring the Prime Minister of Malaysia."
+            },
+            {
+                "src": "asset/photography/msealp/m1.JPEG",
+                "alt": "Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP)",
+                "caption": "High-level regional ASEAN programme organized by WADAH Malaysia, including the Kolokium featuring the Prime Minister of Malaysia."
+            },
+            {
+                "src": "asset/photography/msealp/m2.JPEG",
+                "alt": "Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP)",
+                "caption": "High-level regional ASEAN programme organized by WADAH Malaysia, including the Kolokium featuring the Prime Minister of Malaysia."
+            },
+            {
+                "src": "asset/photography/msealp/m5.JPEG",
+                "alt": "Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP)",
+                "caption": "High-level regional ASEAN programme organized by WADAH Malaysia, including the Kolokium featuring the Prime Minister of Malaysia."
+            },
+            {
+                "src": "asset/photography/msealp/m4.JPEG",
                 "alt": "Official event photography coverage at the MADANI Sea Leadership Programme (MSEALP)",
                 "caption": "High-level regional ASEAN programme organized by WADAH Malaysia, including the Kolokium featuring the Prime Minister of Malaysia."
             }
@@ -115,10 +135,30 @@
         "title": "ASEAN Muslim Youth Gathering",
         "caption": "Documenting regional youth delegates, panel dialogues, and cross-cultural moments across ASEAN.",
         "alt": "Event photography from the ASEAN Muslim Youth Gathering",
-        "src": "asset/photography/asean-youth.svg",
+        "src": "asset/photography/amyg/a1.jpg",
         "gallery": [
             {
-                "src": "asset/photography/asean-youth.svg",
+                "src": "asset/photography/amyg/a1.jpg",
+                "alt": "Event photography from the ASEAN Muslim Youth Gathering",
+                "caption": "Documenting regional youth delegates and cross-cultural moments across ASEAN."
+            },
+            {
+                "src": "asset/photography/amyg/a4.JPEG",
+                "alt": "Event photography from the ASEAN Muslim Youth Gathering",
+                "caption": "Documenting regional youth delegates and cross-cultural moments across ASEAN."
+            },
+            {
+                "src": "asset/photography/amyg/a6.JPEG",
+                "alt": "Event photography from the ASEAN Muslim Youth Gathering",
+                "caption": "Documenting regional youth delegates and cross-cultural moments across ASEAN."
+            },
+            {
+                "src": "asset/photography/amyg/a5.JPEG",
+                "alt": "Event photography from the ASEAN Muslim Youth Gathering",
+                "caption": "Documenting regional youth delegates and cross-cultural moments across ASEAN."
+            },
+            {
+                "src": "asset/photography/amyg/a7.JPEG",
                 "alt": "Event photography from the ASEAN Muslim Youth Gathering",
                 "caption": "Documenting regional youth delegates and cross-cultural moments across ASEAN."
             }
@@ -149,10 +189,25 @@
         "title": "Global MADANI Outreach 2024, Jakarta",
         "caption": "International outreach photography in Jakarta capturing community engagement, delegation visits, and candid storytelling.",
         "alt": "International event photography at Global MADANI Outreach 2024 in Jakarta",
-        "src": "asset/photography/jakarta-2024.svg",
+        "src": "asset/photography/global-madani/gm4.JPG",
         "gallery": [
             {
-                "src": "asset/photography/jakarta-2024.svg",
+                "src": "asset/photography/global-madani/gm4.JPG",
+                "alt": "International event photography at Global MADANI Outreach 2024 in Jakarta",
+                "caption": "International outreach photography in Jakarta capturing community engagement and delegation visits."
+            },
+            {
+                "src": "asset/photography/global-madani/gm1.JPG",
+                "alt": "International event photography at Global MADANI Outreach 2024 in Jakarta",
+                "caption": "International outreach photography in Jakarta capturing community engagement and delegation visits."
+            },
+            {
+                "src": "asset/photography/global-madani/gm2.JPG",
+                "alt": "International event photography at Global MADANI Outreach 2024 in Jakarta",
+                "caption": "International outreach photography in Jakarta capturing community engagement and delegation visits."
+            },
+            {
+                "src": "asset/photography/global-madani/gm3.JPG",
                 "alt": "International event photography at Global MADANI Outreach 2024 in Jakarta",
                 "caption": "International outreach photography in Jakarta capturing community engagement and delegation visits."
             }

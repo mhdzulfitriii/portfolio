@@ -33,7 +33,7 @@ $ogType = $activePage === 'home' ? 'profile' : 'website';
 $hasResumePdf = local_asset_exists('asset/resume.pdf');
 
 $navItems = [
-    ['id' => 'home', 'href' => 'index.php', 'label' => 'Home'],
+    ['id' => 'home', 'href' => 'index.php', 'label' => 'Overview'],
     ['id' => 'projects', 'href' => 'projects.php', 'label' => 'Projects'],
     ['id' => 'experience', 'href' => 'experience.php', 'label' => 'Experience'],
     ['id' => 'education', 'href' => 'education.php', 'label' => 'Education'],
@@ -156,7 +156,7 @@ $jsonLdPayload = json_encode(
     <meta name="keywords" content="<?= e($pageKeywords) ?>">
     <meta name="author" content="Muhammad Zul Fitri bin Mohd Zamri">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#f6f4ef">
     <link rel="canonical" href="<?= e($canonicalUrl) ?>">
 
     <!-- Icons -->
@@ -185,6 +185,11 @@ $jsonLdPayload = json_encode(
     <meta name="twitter:image" content="<?= e($ogImageUrl) ?>">
     <meta name="twitter:image:alt" content="<?= e($ogImageAlt) ?>">
 
+    <!-- Curated Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json"><?= $jsonLdPayload ?></script>
 
@@ -206,9 +211,60 @@ $jsonLdPayload = json_encode(
 
     <style type="text/tailwindcss">
         @custom-variant dark (&:where(.dark, .dark *));
+
+        @theme {
+            --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+            --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+            --color-paper: #f6f4ef;
+            --color-paper-raised: #fdfcf9;
+            --color-paper-band: #ede9df;
+            --color-ink: #161614;
+            --color-ink-soft: #4a4842;
+            --color-ink-muted: #68655d;
+            --color-rule: #dad5c8;
+            --color-rust: #b53d20;
+            --color-rust-dark: #8f2d15;
+            --color-rust-tint: #f5e6e1;
+
+            --color-obsidian: #121210;
+            --color-obsidian-raised: #1a1916;
+            --color-obsidian-band: #161512;
+            --color-chalk: #f2efe9;
+            --color-chalk-soft: #b8b3a8;
+            --color-chalk-muted: #938e83;
+            --color-rule-dark: #2c2a25;
+            --color-coral: #e46c4e;
+            --color-coral-light: #ef856a;
+        }
     </style>
 
     <style>
+        :root {
+            --bg-canvas: #f6f4ef;
+            --bg-surface: #fdfcf9;
+            --bg-band: #ede9df;
+            --ink-primary: #161614;
+            --ink-secondary: #4a4842;
+            --ink-muted: #68655d;
+            --border-rule: #dad5c8;
+            --accent: #b53d20;
+            --accent-hover: #8f2d15;
+        }
+
+        .dark {
+            --bg-canvas: #121210;
+            --bg-surface: #1a1916;
+            --bg-band: #161512;
+            --ink-primary: #f2efe9;
+            --ink-secondary: #b8b3a8;
+            --ink-muted: #938e83;
+            --border-rule: #2c2a25;
+            --accent: #e46c4e;
+            --accent-hover: #ef856a;
+        }
+
         @keyframes skeleton-shimmer {
             0% {
                 background-position: 200% 0;
@@ -219,18 +275,18 @@ $jsonLdPayload = json_encode(
         }
 
         .skeleton-block {
-            background-color: #e2e8f0;
-            background-image: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 45%, #e2e8f0 90%);
+            background-color: #e6e1d6;
+            background-image: linear-gradient(90deg, #e6e1d6 0%, #f1ede4 45%, #e6e1d6 90%);
             background-size: 200% 100%;
-            animation: skeleton-shimmer 1.45s ease-in-out infinite;
+            animation: skeleton-shimmer 1.55s ease-in-out infinite;
         }
 
         .dark .skeleton-block,
         .skeleton-block-dark {
-            background-color: #1e293b;
-            background-image: linear-gradient(90deg, #1e293b 0%, #334155 45%, #1e293b 90%);
+            background-color: #21201c;
+            background-image: linear-gradient(90deg, #21201c 0%, #2d2b26 45%, #21201c 90%);
             background-size: 200% 100%;
-            animation: skeleton-shimmer 1.45s ease-in-out infinite;
+            animation: skeleton-shimmer 1.55s ease-in-out infinite;
         }
 
         /* Progressive enhancement: hide skeletons when JS is unavailable */
@@ -251,7 +307,7 @@ $jsonLdPayload = json_encode(
 
         .js-lazy [data-lazy-card][data-lazy-loaded="true"] > [data-lazy-content] {
             opacity: 1;
-            transition: opacity 380ms ease-out;
+            transition: opacity 360ms ease-out;
         }
 
         .js-lazy [data-lazy-card] > [data-lazy-skeleton] {
@@ -260,7 +316,7 @@ $jsonLdPayload = json_encode(
             z-index: 20;
             pointer-events: none;
             opacity: 1;
-            transition: opacity 320ms ease-out, visibility 320ms ease-out;
+            transition: opacity 300ms ease-out, visibility 300ms ease-out;
         }
 
         .js-lazy [data-lazy-card][data-lazy-loaded="true"] > [data-lazy-skeleton] {
@@ -268,11 +324,11 @@ $jsonLdPayload = json_encode(
             visibility: hidden;
         }
 
-        /* Individual image shimmer + smooth fade-in + subtle boundary separation for white-background images */
+        /* Individual image shimmer + quiet fade-in + subtle plate boundary */
         .lazy-media-wrap {
             position: relative;
             overflow: hidden;
-            background-color: #f1f5f9;
+            background-color: #ebe7dc;
         }
 
         .lazy-media-wrap::after {
@@ -281,16 +337,16 @@ $jsonLdPayload = json_encode(
             inset: 0;
             pointer-events: none;
             z-index: 5;
-            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.07);
+            box-shadow: inset 0 0 0 1px rgba(22, 22, 20, 0.09);
             border-radius: inherit;
         }
 
         .dark .lazy-media-wrap {
-            background-color: #0f172a;
+            background-color: #161512;
         }
 
         .dark .lazy-media-wrap::after {
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 0 0 1px rgba(242, 239, 233, 0.08);
         }
 
         .lazy-media-skeleton {
@@ -299,7 +355,7 @@ $jsonLdPayload = json_encode(
             z-index: 10;
             pointer-events: none;
             opacity: 1;
-            transition: opacity 300ms ease-out, visibility 300ms ease-out;
+            transition: opacity 280ms ease-out, visibility 280ms ease-out;
         }
 
         .lazy-media-wrap[data-img-loaded="true"] > .lazy-media-skeleton {
@@ -313,7 +369,7 @@ $jsonLdPayload = json_encode(
 
         .js-lazy img[data-lazy-img][data-img-ready="true"] {
             opacity: 1;
-            transition: opacity 360ms ease-out;
+            transition: opacity 340ms ease-out;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -346,105 +402,103 @@ $jsonLdPayload = json_encode(
     </style>
 </head>
 
-<body class="flex min-h-screen flex-col bg-white text-slate-900 antialiased transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100 motion-reduce:transition-none">
+<body class="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased transition-colors duration-200 selection:bg-rust-tint selection:text-ink dark:bg-obsidian dark:text-chalk dark:selection:bg-coral/25 dark:selection:text-chalk motion-reduce:transition-none">
     <!-- Accessible Skip Navigation Link -->
     <a
         href="#main-content"
-        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600">
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:border focus:border-ink focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-paper focus:outline-2 focus:outline-offset-2 focus:outline-rust dark:focus:border-chalk dark:focus:bg-chalk dark:focus:text-obsidian dark:focus:outline-coral">
         Skip to main content
     </a>
 
-    <header class="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/80 dark:bg-slate-950/85 motion-reduce:transition-none print:hidden">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-            <!-- Brand / Logo -->
+    <header class="sticky top-0 z-50 w-full border-b border-rule bg-paper/95 backdrop-blur-sm transition-colors duration-200 dark:border-rule-dark dark:bg-obsidian/95 motion-reduce:transition-none print:hidden">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-6 lg:px-8">
+            <!-- Editorial Wordmark -->
             <a
                 href="index.php"
-                class="rounded-md text-xl font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-white dark:focus-visible:outline-indigo-400">
-                ZulFitri<span class="text-indigo-600 dark:text-indigo-400">.tech</span>
+                class="group inline-flex items-baseline gap-1 font-serif text-xl font-medium tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk dark:focus-visible:outline-coral">
+                <span>Zul Fitri</span>
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-rust transition-transform duration-200 motion-safe:group-hover:scale-125 dark:bg-coral" aria-hidden="true"></span>
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
+            <nav class="hidden items-center gap-6 md:flex" aria-label="Main Navigation">
                 <?php foreach ($navItems as $nav): ?>
                     <?php $isCurrent = ($activePage === $nav['id']); ?>
                     <a
                         href="<?= e($nav['href']) ?>"
                         <?= $isCurrent ? 'aria-current="page"' : '' ?>
-                        class="rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 <?= $isCurrent ? 'bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300' : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300' ?>">
+                        class="relative py-1 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:focus-visible:outline-coral <?= $isCurrent ? 'font-semibold text-ink after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1.5px] after:bg-rust dark:text-chalk dark:after:bg-coral' : 'font-normal text-ink-soft hover:text-ink dark:text-chalk-soft dark:hover:text-chalk' ?>">
                         <?= e($nav['label']) ?>
                     </a>
                 <?php endforeach; ?>
             </nav>
 
-            <!-- Desktop CTA & Night Mode Toggle -->
-            <div class="hidden items-center gap-2.5 md:flex">
-                <button
-                    type="button"
-                    data-theme-toggle
-                    aria-pressed="false"
-                    aria-label="Switch to night mode"
-                    title="Toggle night mode"
-                    class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 shadow-xs transition-colors hover:border-indigo-300 hover:bg-slate-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-amber-300 dark:hover:border-indigo-400/60 dark:hover:bg-slate-800 dark:hover:text-amber-200 dark:focus-visible:outline-indigo-400">
-                    <!-- Moon icon (shown in light mode) -->
-                    <svg data-theme-icon-moon class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-                    </svg>
-                    <!-- Sun icon (shown in night mode) -->
-                    <svg data-theme-icon-sun class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-                    </svg>
-                </button>
+            <!-- Desktop Utility Controls -->
+            <div class="hidden items-center gap-4 md:flex">
                 <?php if ($hasResumePdf): ?>
                     <a
                         href="asset/resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400">
-                        Resume
+                        class="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk-soft dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                        <span>CV / PDF</span>
+                        <span aria-hidden="true">&nearr;</span>
                         <span class="sr-only">(opens PDF in a new tab)</span>
                     </a>
                 <?php else: ?>
                     <button
                         type="button"
                         data-print-cv
-                        class="cursor-pointer rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400">
-                        Print Page
+                        class="cursor-pointer font-mono text-xs font-medium uppercase tracking-wider text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk-soft dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                        Print CV
                     </button>
                 <?php endif; ?>
-                <a
-                    href="index.php#contact"
-                    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
-                    Get in Touch
-                </a>
-            </div>
 
-            <!-- Mobile Theme Toggle & Menu Button -->
-            <div class="flex items-center gap-1.5 md:hidden">
                 <button
                     type="button"
                     data-theme-toggle
                     aria-pressed="false"
                     aria-label="Switch to night mode"
-                    title="Toggle night mode"
-                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
-                    <svg data-theme-icon-moon class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                    title="Toggle darkroom mode"
+                    class="inline-flex h-9 cursor-pointer items-center gap-1.5 border border-rule bg-paper-raised px-2.5 font-mono text-[11px] uppercase tracking-wider text-ink-soft transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-raised dark:text-chalk-soft dark:hover:border-chalk dark:hover:text-chalk dark:focus-visible:outline-coral">
+                    <svg data-theme-icon-moon class="h-3.5 w-3.5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                     </svg>
-                    <svg data-theme-icon-sun class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                    <svg data-theme-icon-sun class="hidden h-3.5 w-3.5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                    <span class="dark:hidden">Dark</span>
+                    <span class="hidden dark:inline">Light</span>
+                </button>
+            </div>
+
+            <!-- Mobile Theme Toggle & Menu Button -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label="Switch to night mode"
+                    title="Toggle darkroom mode"
+                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-rule bg-paper-raised text-ink-soft transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-raised dark:text-chalk-soft dark:hover:border-chalk dark:hover:text-chalk dark:focus-visible:outline-coral">
+                    <svg data-theme-icon-moon class="h-4.5 w-4.5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                    <svg data-theme-icon-sun class="hidden h-4.5 w-4.5 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
                     </svg>
                 </button>
                 <button
                     id="mobile-menu-btn"
                     type="button"
-                    class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400"
+                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-rule bg-paper-raised text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-raised dark:text-chalk dark:hover:border-chalk dark:focus-visible:outline-coral"
                     aria-controls="mobile-menu"
                     aria-expanded="false">
                     <span class="sr-only">Toggle main navigation menu</span>
-                    <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    <svg id="icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
                     </svg>
-                    <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <svg id="icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
@@ -452,42 +506,37 @@ $jsonLdPayload = json_encode(
         </div>
         <span id="theme-status" class="sr-only" aria-live="polite"></span>
 
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 md:hidden">
-            <nav aria-label="Mobile Navigation" class="space-y-1 px-4 pt-3 pb-4">
-                <?php foreach ($navItems as $nav): ?>
+        <!-- Mobile Navigation Sheet -->
+        <div id="mobile-menu" class="hidden border-t border-rule bg-paper dark:border-rule-dark dark:bg-obsidian md:hidden">
+            <nav aria-label="Mobile Navigation" class="divide-y divide-rule px-5 py-2 dark:divide-rule-dark">
+                <?php foreach ($navItems as $idx => $nav): ?>
                     <?php $isCurrent = ($activePage === $nav['id']); ?>
                     <a
                         href="<?= e($nav['href']) ?>"
                         data-mobile-nav-link
                         <?= $isCurrent ? 'aria-current="page"' : '' ?>
-                        class="block rounded-lg px-3 py-2.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 <?= $isCurrent ? 'bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300' : 'font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-indigo-300' ?>">
-                        <?= e($nav['label']) ?>
+                        class="flex items-center justify-between py-3.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:focus-visible:outline-coral <?= $isCurrent ? 'font-semibold text-rust dark:text-coral' : 'text-ink hover:text-rust dark:text-chalk dark:hover:text-coral' ?>">
+                        <span><?= e($nav['label']) ?></span>
+                        <span class="font-mono text-xs text-ink-muted dark:text-chalk-muted"><?= e(str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT)) ?></span>
                     </a>
                 <?php endforeach; ?>
-                <div class="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+                <div class="flex items-center gap-3 py-4">
                     <?php if ($hasResumePdf): ?>
                         <a
                             href="asset/resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
-                            Resume (PDF)
+                            class="flex-1 border border-ink bg-ink px-4 py-2.5 text-center font-mono text-xs font-medium uppercase tracking-wider text-paper transition-colors hover:bg-rust hover:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-chalk dark:bg-chalk dark:text-obsidian dark:hover:border-coral dark:hover:bg-coral dark:focus-visible:outline-coral">
+                            Resume PDF &nearr;
                         </a>
                     <?php else: ?>
                         <button
                             type="button"
                             data-print-cv
-                            class="w-full cursor-pointer rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-indigo-400">
+                            class="flex-1 cursor-pointer border border-ink bg-ink px-4 py-2.5 text-center font-mono text-xs font-medium uppercase tracking-wider text-paper transition-colors hover:bg-rust hover:border-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-chalk dark:bg-chalk dark:text-obsidian dark:hover:border-coral dark:hover:bg-coral dark:focus-visible:outline-coral">
                             Print Page
                         </button>
                     <?php endif; ?>
-                    <a
-                        href="index.php#contact"
-                        data-mobile-nav-link
-                        class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
-                        Get in Touch
-                    </a>
                 </div>
             </nav>
         </div>

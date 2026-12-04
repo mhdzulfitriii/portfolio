@@ -9,11 +9,11 @@
     "end_date": "2025",
     "is_current": false,
     "image": "asset/experience/heitech.png",
-    "image_alt": "Showcase cover for Junior Software Developer role at HeiTech Padu Berhad",
+    "image_alt": "HeiTech Padu Berhad logo — Junior Software Developer role",
     "gallery": [
       {
-        "src": "asset/experience/heitech-junior-dev.svg",
-        "alt": "Showcase cover for Junior Software Developer role at HeiTech Padu Berhad",
+        "src": "asset/experience/heitech.png",
+        "alt": "HeiTech Padu Berhad logo — Junior Software Developer role",
         "caption": "Developing customer-facing .NET and Blazor systems at HeiTech Padu Berhad (2024–2025)."
       }
     ],
@@ -42,11 +42,11 @@
     "end_date": "2024",
     "is_current": false,
     "image": "asset/experience/heitech.png",
-    "image_alt": "Showcase cover for Software Developer Trainee internship at HeiTech Padu Berhad",
+    "image_alt": "HeiTech Padu Berhad logo — Software Developer Trainee internship",
     "gallery": [
       {
-        "src": "asset/experience/heitech-intern.svg",
-        "alt": "Showcase cover for Software Developer Trainee internship at HeiTech Padu Berhad",
+        "src": "asset/experience/heitech.png",
+        "alt": "HeiTech Padu Berhad logo — Software Developer Trainee internship",
         "caption": "Engineering smart parking web and computer vision solutions during internship at HeiTech Padu Berhad (2024)."
       }
     ],

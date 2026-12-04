@@ -1,49 +1,49 @@
-    <footer class="mt-auto border-t border-slate-200/80 bg-white transition-colors duration-200 dark:border-slate-800/80 dark:bg-slate-950 motion-reduce:transition-none">
-        <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+    <footer class="mt-auto border-t border-rule bg-paper transition-colors duration-200 dark:border-rule-dark dark:bg-obsidian motion-reduce:transition-none">
+        <div class="mx-auto max-w-6xl px-5 py-10 sm:px-6 lg:px-8">
+            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
-                    <a href="index.php" class="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-                        ZulFitri<span class="text-indigo-600 dark:text-indigo-400">.tech</span>
+                    <a href="index.php" class="font-serif text-lg font-medium tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk dark:focus-visible:outline-coral">
+                        Muhammad Zul Fitri<span class="text-rust dark:text-coral">.</span>
                     </a>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        &copy; <?= e(date('Y')) ?> Muhammad Zul Fitri bin Mohd Zamri. Software Development &amp; Event Photography.
+                    <p class="mt-1.5 font-mono text-xs text-ink-muted dark:text-chalk-muted">
+                        &copy; <?= e(date('Y')) ?> &middot; Bandar Saujana Putra, Selangor &middot; Software &amp; Documentary
                     </p>
                 </div>
 
-                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600 dark:text-slate-300 print:hidden">
-                    <a href="index.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Home</a>
-                    <a href="projects.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Projects</a>
-                    <a href="experience.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Experience</a>
-                    <a href="education.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Education</a>
-                    <a href="photography.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Photography</a>
-                    <a href="volunteer.php" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">Volunteer</a>
-                    <a href="https://www.linkedin.com/in/mhdzulfitri" target="_blank" rel="noopener noreferrer" class="rounded-md transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">
-                        LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-soft dark:text-chalk-soft print:hidden">
+                    <a href="index.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Overview</a>
+                    <a href="projects.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Projects</a>
+                    <a href="experience.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Experience</a>
+                    <a href="education.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Education</a>
+                    <a href="photography.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Photography</a>
+                    <a href="volunteer.php" class="transition-colors hover:text-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:hover:text-coral dark:focus-visible:outline-coral">Volunteer</a>
+                    <a href="https://www.linkedin.com/in/mhdzulfitri" target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                        LinkedIn &nearr;<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </nav>
             </div>
         </div>
     </footer>
 
-    <!-- Accessible Multi-Image Showcase Lightbox Modal -->
+    <!-- Accessible Darkroom Lightbox Modal -->
     <div
         id="showcase-lightbox"
         role="dialog"
         aria-modal="true"
         aria-labelledby="lightbox-title"
-        class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/85 p-4 backdrop-blur-xs">
-        <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900 dark:ring-1 dark:ring-white/10">
-            <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+        class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#0c0c0a]/92 p-4 backdrop-blur-xs">
+        <div class="relative w-full max-w-5xl overflow-hidden border border-rule-dark bg-obsidian-raised text-chalk shadow-2xl">
+            <div class="flex items-center justify-between gap-4 border-b border-rule-dark px-5 py-3.5">
                 <div class="min-w-0">
-                    <h3 id="lightbox-title" class="truncate text-base font-semibold text-slate-900 dark:text-slate-100"></h3>
-                    <p id="lightbox-meta" class="truncate text-xs font-medium text-slate-500 dark:text-slate-400"></p>
+                    <h3 id="lightbox-title" class="truncate font-serif text-lg font-medium text-chalk"></h3>
+                    <p id="lightbox-meta" class="truncate font-mono text-[11px] uppercase tracking-wider text-chalk-muted"></p>
                 </div>
-                <div class="flex shrink-0 items-center gap-2">
-                    <span id="lightbox-counter" class="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"></span>
+                <div class="flex shrink-0 items-center gap-3">
+                    <span id="lightbox-counter" class="hidden font-mono text-xs text-chalk-soft"></span>
                     <button
                         id="lightbox-close"
                         type="button"
-                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:outline-indigo-400"
+                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-rule-dark text-chalk-soft transition-colors hover:border-chalk hover:text-chalk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
                         aria-label="Close image showcase">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -52,7 +52,7 @@
                 </div>
             </div>
 
-            <div id="lightbox-stage" class="relative flex min-h-[260px] items-center justify-center bg-slate-950 sm:min-h-[380px]">
+            <div id="lightbox-stage" class="relative flex min-h-[260px] items-center justify-center bg-[#090908] sm:min-h-[420px]">
                 <div
                     id="lightbox-skeleton"
                     aria-hidden="true"
@@ -61,38 +61,36 @@
                 <button
                     id="lightbox-prev"
                     type="button"
-                    class="absolute left-3 z-10 hidden h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                    class="absolute left-3 z-10 hidden h-11 w-11 cursor-pointer items-center justify-center border border-chalk/25 bg-[#0c0c0a]/80 text-chalk transition-colors hover:border-chalk hover:bg-[#0c0c0a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
                     aria-label="Previous image">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                     </svg>
                 </button>
 
-                <img id="lightbox-img" src="" alt="" decoding="async" class="relative z-[6] max-h-[68vh] w-full object-contain opacity-0 transition-opacity duration-300 motion-reduce:transition-none">
+                <img id="lightbox-img" src="" alt="" decoding="async" class="relative z-[6] max-h-[70vh] w-full object-contain opacity-0 transition-opacity duration-300 motion-reduce:transition-none">
 
                 <button
                     id="lightbox-next"
                     type="button"
-                    class="absolute right-3 z-10 hidden h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                    class="absolute right-3 z-10 hidden h-11 w-11 cursor-pointer items-center justify-center border border-chalk/25 bg-[#0c0c0a]/80 text-chalk transition-colors hover:border-chalk hover:bg-[#0c0c0a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
                     aria-label="Next image">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                     </svg>
                 </button>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                <p id="lightbox-caption" class="min-w-0 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300"></p>
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-rule-dark px-5 py-4">
+                <p id="lightbox-caption" class="min-w-0 flex-1 text-sm leading-6 text-chalk-soft"></p>
                 <a
                     id="lightbox-link"
                     href="#"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400">
+                    class="hidden min-h-10 shrink-0 items-center gap-1.5 border border-chalk bg-chalk px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-obsidian transition-colors hover:border-coral hover:bg-coral hover:text-chalk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral">
                     <span>Visit Website</span>
-                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                    </svg>
+                    <span aria-hidden="true">&nearr;</span>
                     <span class="sr-only">(opens in a new tab)</span>
                 </a>
             </div>
@@ -101,7 +99,7 @@
 
     <script>
         (function () {
-            // Night Mode (Dark Theme) controller with localStorage persistence
+            // Night Mode (Darkroom Theme) controller with localStorage persistence
             const themeButtons = document.querySelectorAll('[data-theme-toggle]');
             const themeStatus = document.getElementById('theme-status');
             const themeColorMeta = document.querySelector('meta[name="theme-color"]');
@@ -110,15 +108,15 @@
                 document.documentElement.classList.toggle('dark', isDark);
                 document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
                 if (themeColorMeta) {
-                    themeColorMeta.setAttribute('content', isDark ? '#0f172a' : '#4f46e5');
+                    themeColorMeta.setAttribute('content', isDark ? '#121210' : '#f6f4ef');
                 }
                 themeButtons.forEach((btn) => {
                     btn.setAttribute('aria-pressed', String(isDark));
-                    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to night mode');
-                    btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to night mode');
+                    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+                    btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
                 });
                 if (announce && themeStatus) {
-                    themeStatus.textContent = isDark ? 'Night mode enabled.' : 'Light mode enabled.';
+                    themeStatus.textContent = isDark ? 'Dark mode enabled.' : 'Light mode enabled.';
                 }
             }
 
@@ -174,7 +172,7 @@
                 });
             });
 
-            // Reusable accessible filter + optional search controller
+            // Reusable accessible filter + optional search controller (editorial tab style)
             document.querySelectorAll('[data-filter-group]').forEach((group) => {
                 const groupName = group.getAttribute('data-filter-group');
                 const buttons = group.querySelectorAll('[data-filter-value]');
@@ -216,17 +214,15 @@
                         buttons.forEach((btn) => {
                             const active = btn === button;
                             btn.setAttribute('aria-pressed', String(active));
-                            btn.classList.toggle('bg-indigo-600', active);
-                            btn.classList.toggle('text-white', active);
-                            btn.classList.toggle('border-indigo-600', active);
-                            btn.classList.toggle('dark:bg-indigo-500', active);
-                            btn.classList.toggle('dark:border-indigo-500', active);
-                            btn.classList.toggle('bg-white', !active);
-                            btn.classList.toggle('text-slate-700', !active);
-                            btn.classList.toggle('border-slate-200', !active);
-                            btn.classList.toggle('dark:bg-slate-900', !active);
-                            btn.classList.toggle('dark:text-slate-300', !active);
-                            btn.classList.toggle('dark:border-slate-700', !active);
+                            btn.classList.toggle('border-rust', active);
+                            btn.classList.toggle('text-ink', active);
+                            btn.classList.toggle('font-semibold', active);
+                            btn.classList.toggle('dark:border-coral', active);
+                            btn.classList.toggle('dark:text-chalk', active);
+                            btn.classList.toggle('border-transparent', !active);
+                            btn.classList.toggle('text-ink-muted', !active);
+                            btn.classList.toggle('font-normal', !active);
+                            btn.classList.toggle('dark:text-chalk-muted', !active);
                         });
                         applyFilters();
                     });
@@ -247,7 +243,7 @@
                         await navigator.clipboard.writeText(email);
                         if (copyEmailStatus) copyEmailStatus.textContent = 'Email copied to clipboard.';
                         const original = copyEmailBtn.textContent;
-                        copyEmailBtn.textContent = 'Copied!';
+                        copyEmailBtn.textContent = 'Copied';
                         setTimeout(() => {
                             copyEmailBtn.textContent = original;
                             if (copyEmailStatus) copyEmailStatus.textContent = '';
@@ -337,7 +333,9 @@
                 }
                 if (lightboxCounter) {
                     lightboxCounter.classList.toggle('hidden', !multi);
-                    lightboxCounter.textContent = `${currentIndex + 1} / ${slides.length}`;
+                    const curr = String(currentIndex + 1).padStart(2, '0');
+                    const tot = String(slides.length).padStart(2, '0');
+                    lightboxCounter.textContent = `${curr} / ${tot}`;
                 }
             }
 
@@ -439,7 +437,7 @@
                     if (skeleton) {
                         window.setTimeout(() => {
                             skeleton.style.display = 'none';
-                        }, prefersReducedMotion ? 0 : 340);
+                        }, prefersReducedMotion ? 0 : 320);
                     }
                 }
             }
@@ -493,19 +491,19 @@
                 }
                 card.dataset.lazyRevealing = 'true';
 
-                const minSkeletonMs = prefersReducedMotion ? 0 : 280 + staggerMs;
+                const minSkeletonMs = prefersReducedMotion ? 0 : 200 + staggerMs;
                 const delayPromise = minSkeletonMs > 0
                     ? new Promise((resolve) => window.setTimeout(resolve, minSkeletonMs))
                     : Promise.resolve();
 
-                Promise.all([waitForPrimaryImage(card, 1400), delayPromise]).then(() => {
+                Promise.all([waitForPrimaryImage(card, 1200), delayPromise]).then(() => {
                     card.setAttribute('data-lazy-loaded', 'true');
                     card.setAttribute('aria-busy', 'false');
                     const skeleton = card.querySelector(':scope > [data-lazy-skeleton]');
                     if (skeleton) {
                         window.setTimeout(() => {
                             skeleton.style.display = 'none';
-                        }, prefersReducedMotion ? 0 : 360);
+                        }, prefersReducedMotion ? 0 : 320);
                     }
                 });
             }
@@ -523,7 +521,7 @@
                                 if (!entry.isIntersecting) return;
                                 const card = entry.target;
                                 cardObserver.unobserve(card);
-                                const stagger = Math.min(batchIndex * 70, 280);
+                                const stagger = Math.min(batchIndex * 55, 220);
                                 batchIndex++;
                                 revealLazyCard(card, stagger);
                             });

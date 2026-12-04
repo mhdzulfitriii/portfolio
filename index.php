@@ -28,6 +28,8 @@ foreach (['asset/profile.webp', 'asset/profile.jpg', 'asset/profile.jpeg', 'asse
     }
 }
 
+$hasResumePdf = local_asset_exists('asset/resume.pdf');
+
 $contact = [
     'name' => 'Muhammad Zul Fitri bin Mohd Zamri',
     'location' => 'Bandar Saujana Putra, Selangor',
@@ -38,40 +40,45 @@ $contact = [
     'linkedin_url' => 'https://www.linkedin.com/in/mhdzulfitri',
 ];
 
-$showcasePages = [
+$directoryEntries = [
     [
-        'title' => 'Projects Showcase',
+        'num' => '01',
+        'title' => 'Projects',
         'href' => 'projects.php',
-        'count' => count($projects) . ' Systems',
-        'description' => 'Enterprise .NET/Blazor apps, Laravel smart parking platform, and Python OpenCV computer vision.',
+        'count' => count($projects) . ' systems',
+        'description' => 'Enterprise .NET & Blazor web platforms, Laravel systems, and Python OpenCV computer vision.',
         'cover' => !empty($projects) ? resolve_cover_image($projects[0], 'Projects') : null,
     ],
     [
-        'title' => 'Work Experience',
+        'num' => '02',
+        'title' => 'Experience',
         'href' => 'experience.php',
-        'count' => count($experiences) . ' Roles',
-        'description' => 'Industry software development at HeiTech Padu Berhad and official ASEAN volunteer photography.',
+        'count' => count($experiences) . ' roles',
+        'description' => 'Software engineering and internship work at HeiTech Padu Berhad.',
         'cover' => !empty($experiences) ? resolve_cover_image($experiences[0], 'Experience') : null,
     ],
     [
-        'title' => 'Education & Honors',
+        'num' => '03',
+        'title' => 'Education',
         'href' => 'education.php',
-        'count' => count($educationList) . ' Qualifications',
-        'description' => 'Bachelor of CS at UTeM (YBTM KPT – PCP Scholar) and Diploma in IT at PSMZA (CGPA 3.62).',
+        'count' => count($educationList) . ' qualifications',
+        'description' => 'B.Sc. Computer Science at UTeM (YBTM KPT – PCP Scholar) and Diploma in IT at PSMZA (CGPA 3.62).',
         'cover' => !empty($educationList) ? resolve_cover_image($educationList[0], 'Education') : null,
     ],
     [
-        'title' => 'Photography Showcase',
+        'num' => '04',
+        'title' => 'Photography',
         'href' => 'photography.php',
-        'count' => count($photos) . ' Events',
-        'description' => 'Fast-paced event, regional ASEAN, international, and VIP protocol photography coverage.',
+        'count' => count($photos) . ' series',
+        'description' => 'Event, national convention, ASEAN youth dialogue, and VIP protocol documentation.',
         'cover' => !empty($photos) ? resolve_cover_image($photos[0], 'Photography') : null,
     ],
     [
+        'num' => '05',
         'title' => 'Volunteer & NGO',
         'href' => 'volunteer.php',
-        'count' => count($volunteerPrograms) . ' Programmes · ' . count($organizations) . ' NGO',
-        'description' => 'PKPIM leadership (Penolong Setiausaha 1) and volunteer programmes across Malaysia & ASEAN.',
+        'count' => count($volunteerPrograms) . ' programmes · ' . count($organizations) . ' orgs',
+        'description' => 'Secretariat & media roles across ABIM, PKPIM, PEPIAS, and regional Malaysian / ASEAN programmes.',
         'cover' => !empty($organizations) ? resolve_cover_image($organizations[0], 'Volunteer') : (!empty($volunteerPrograms) ? resolve_cover_image($volunteerPrograms[0], 'Volunteer') : null),
     ],
 ];
@@ -80,191 +87,204 @@ include __DIR__ . '/header.php';
 ?>
 
 <main id="main-content">
-    <!-- Hero / About Section -->
-    <section id="about" aria-labelledby="hero-heading" class="scroll-mt-20 bg-white py-16 dark:bg-slate-950 sm:py-20 lg:py-24">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
-                        <span class="h-1.5 w-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400" aria-hidden="true"></span>
-                        <span>Software Developer</span>
-                    </div>
+    <!-- Editorial Hero / Masthead -->
+    <section id="about" aria-labelledby="hero-heading" class="scroll-mt-20 py-14 sm:py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+                <div class="lg:col-span-7 lg:pt-4">
+                    <p class="font-mono text-xs uppercase tracking-[0.14em] text-rust dark:text-coral">
+                        Software Developer &amp; Event Photographer &mdash; Malaysia
+                    </p>
 
-                    <h1 id="hero-heading" class="mt-5 text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+                    <h1 id="hero-heading" class="mt-6 font-serif text-4xl leading-[1.08] font-medium tracking-[-0.02em] text-ink dark:text-chalk sm:text-6xl">
                         Muhammad Zul Fitri
-                        <span class="mt-1 block text-2xl font-semibold text-indigo-600 dark:text-indigo-400 sm:text-3xl">
+                        <span class="mt-1.5 block font-normal italic text-ink-soft dark:text-chalk-soft sm:text-5xl">
                             bin Mohd Zamri
                         </span>
                     </h1>
 
-                    <p class="mt-5 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg sm:leading-8">
-                        Bachelor in Computer Science (Software development) student at Universiti Teknikal Malaysia Melaka (UTeM) with a passion for Web Development, particularly adept in the Laravel Framework. Recognized as a dedicated and enthusiastic learner, always eager to explore new horizons in the realm of technology.
+                    <div class="mt-8 max-w-xl space-y-4 border-l-2 border-rule pl-5 text-base leading-7 text-ink-soft dark:border-rule-dark dark:text-chalk-soft sm:text-[17px] sm:leading-8">
+                        <p>
+                            Bachelor in Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM) with a focus on Web Development, particularly with the Laravel framework and enterprise .NET / Blazor systems.
+                        </p>
+                        <p>
+                            Outside engineering, I document formal institutional gatherings, national youth conventions, and ASEAN leadership forums behind the lens.
+                        </p>
+                    </div>
 
-                        My expertise extends to various technologies, and I have a strong foundation in software development practices, continually seeking opportunities to enhance my skills and knowledge.
-                    </p>
-
-                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
                         <a
                             href="projects.php"
-                            class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
-                            Projects Showcase
+                            class="inline-flex min-h-11 items-center gap-2 border border-ink bg-ink px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-paper transition-colors hover:border-rust hover:bg-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:border-chalk dark:bg-chalk dark:text-obsidian dark:hover:border-coral dark:hover:bg-coral dark:hover:text-chalk dark:focus-visible:outline-coral">
+                            <span>Selected Projects</span>
+                            <span aria-hidden="true">&rarr;</span>
                         </a>
+
+                        <?php if ($hasResumePdf): ?>
+                            <a
+                                href="asset/resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                                <span>Resume PDF</span>
+                                <span aria-hidden="true">&nearr;</span>
+                                <span class="sr-only">(opens in a new tab)</span>
+                            </a>
+                        <?php endif; ?>
+
                         <a
                             href="<?= e($contact['linkedin_url']) ?>"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">
+                            class="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk-soft dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
                             <span>LinkedIn</span>
-                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                            </svg>
+                            <span aria-hidden="true">&nearr;</span>
                             <span class="sr-only">(opens in a new tab)</span>
                         </a>
                     </div>
+
+                    <!-- Core Stack Ledger -->
+                    <dl class="mt-12 grid grid-cols-2 gap-6 border-t border-rule pt-6 dark:border-rule-dark sm:grid-cols-3">
+                        <div>
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-ink-muted dark:text-chalk-muted">Based in</dt>
+                            <dd class="mt-1 text-sm font-medium text-ink dark:text-chalk">Selangor &amp; Melaka</dd>
+                        </div>
+                        <div>
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-ink-muted dark:text-chalk-muted">Primary Stack</dt>
+                            <dd class="mt-1 font-mono text-xs leading-5 text-ink dark:text-chalk">Laravel &middot; .NET &middot; Blazor</dd>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-ink-muted dark:text-chalk-muted">Vision &amp; Tools</dt>
+                            <dd class="mt-1 font-mono text-xs leading-5 text-ink dark:text-chalk">Python &middot; OpenCV &middot; Ultralytics</dd>
+                        </div>
+                    </dl>
                 </div>
 
-                <!-- Profile Card -->
-                <div class="lg:col-span-5">
-                    <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 sm:p-7">
-                        <div class="flex items-center gap-4">
-                            <?php if ($profileImage !== null): ?>
-                                <div class="lazy-media-wrap h-20 w-20 shrink-0 rounded-2xl border border-slate-200 shadow-sm dark:border-slate-700">
-                                    <?= render_media_skeleton('rounded-2xl') ?>
-                                    <img
-                                        src="<?= e($profileImage) ?>"
-                                        alt="Portrait of Muhammad Zul Fitri bin Mohd Zamri"
-                                        data-lazy-img
-                                        decoding="async"
-                                        fetchpriority="high"
-                                        class="h-full w-full object-cover">
-                                </div>
-                            <?php else: ?>
-                                <div
-                                    class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-2xl font-bold tracking-tight text-white shadow-sm"
-                                    aria-hidden="true">
-                                    ZF
-                                </div>
-                            <?php endif; ?>
-                            <div>
-                                <p class="text-base font-semibold text-slate-900 dark:text-white">Muhammad Zul Fitri</p>
-                                <p class="text-sm text-slate-600 dark:text-slate-300"><?= e($contact['location']) ?></p>
-                                <p class="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
-                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-                                    Open to collaborations &amp; opportunities
-                                </p>
-                            </div>
+                <!-- Framed Portrait Plate -->
+                <figure class="lg:col-span-5">
+                    <?php if ($profileImage !== null): ?>
+                        <div class="lazy-media-wrap aspect-[4/5] w-full border border-rule bg-paper-band dark:border-rule-dark dark:bg-obsidian-band">
+                            <?= render_media_skeleton() ?>
+                            <img
+                                src="<?= e($profileImage) ?>"
+                                alt="Portrait of Muhammad Zul Fitri bin Mohd Zamri"
+                                data-lazy-img
+                                decoding="async"
+                                fetchpriority="high"
+                                class="h-full w-full object-cover">
                         </div>
-
-                        <div class="mt-6 space-y-4 border-t border-slate-200/80 pt-5 dark:border-slate-800">
-                            <div class="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-950/70 dark:shadow-black/30">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Software Development</p>
-                                <p class="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                                    Customer-facing enterprise systems, smart web platforms, and real-time computer vision.
-                                </p>
-                                <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Software development skills">
-                                    <?php foreach (['.NET', 'Blazor', 'Laravel', 'Python', 'OpenCV', 'Ultralytics'] as $skill): ?>
-                                        <li class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"><?= e($skill) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-
-                            <!-- <div class="rounded-xl border border-slate-200/80 bg-white p-4">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Event Photography</p>
-                                <p class="mt-1 text-sm leading-6 text-slate-600">
-                                    Fast-paced documentary and VIP protocol coverage across Malaysia and ASEAN.
-                                </p>
-                                <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Photography strengths">
-                                    <?php foreach (['VIP & Protocol', 'Candid Storytelling', 'Digital Editing', 'ASEAN Events'] as $skill): ?>
-                                        <li class="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700"><?= e($skill) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div> -->
+                    <?php else: ?>
+                        <div
+                            class="flex aspect-[4/5] w-full items-center justify-center border border-rule bg-paper-band font-serif text-5xl italic text-ink-muted dark:border-rule-dark dark:bg-obsidian-band dark:text-chalk-muted"
+                            aria-hidden="true">
+                            ZF
                         </div>
-                    </div>
-                </div>
+                    <?php endif; ?>
+                    <figcaption class="mt-3 flex items-baseline justify-between gap-4 border-b border-rule pb-3 dark:border-rule-dark">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
+                            Fig. 01 &mdash; Portrait
+                        </span>
+                        <span class="text-right font-mono text-[11px] text-ink-soft dark:text-chalk-soft">
+                            <?= e($contact['location']) ?>
+                        </span>
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </section>
 
-    <!-- Multi-Page Portfolio Showcase Directory -->
-    <section aria-labelledby="directory-heading" class="border-t border-slate-200/80 bg-slate-50 py-16 dark:border-slate-800/80 dark:bg-slate-900/60 sm:py-20">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl">
-                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Explore Portfolio</p>
-                <h2 id="directory-heading" class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                    Dedicated Visual Showcases
-                </h2>
-                <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                    Browse dedicated pages for projects, work experience, education, and event photography — each with interactive image galleries.
+    <!-- Portfolio Index (Table of Contents) -->
+    <section aria-labelledby="directory-heading" class="border-t border-rule bg-paper-band/55 py-16 dark:border-rule-dark dark:bg-obsidian-band sm:py-20">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-chalk-muted">Index</p>
+                    <h2 id="directory-heading" class="mt-1.5 font-serif text-3xl font-medium tracking-tight text-ink dark:text-chalk sm:text-4xl">
+                        Archive &amp; Chapters
+                    </h2>
+                </div>
+                <p class="max-w-md text-sm leading-6 text-ink-soft dark:text-chalk-soft">
+                    Each section opens a dedicated page with full project write-ups, timelines, and multi-image galleries.
                 </p>
             </div>
 
-            <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <?php foreach ($showcasePages as $card): ?>
-                    <a
-                        href="<?= e($card['href']) ?>"
-                        data-lazy-card
-                        class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-xl hover:shadow-slate-900/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:border-indigo-500/50 dark:hover:shadow-xl dark:hover:shadow-black/50 dark:focus-visible:outline-indigo-400">
-                        <?= render_card_skeleton('card', 'aspect-[16/10]') ?>
-                        <div data-lazy-content class="flex flex-1 flex-col">
-                            <?php if ($card['cover'] !== null): ?>
-                                <div class="lazy-media-wrap aspect-[16/10] w-full overflow-hidden border-b border-slate-200/80 bg-slate-100 dark:border-slate-800 dark:bg-slate-950">
-                                    <?= render_media_skeleton() ?>
-                                    <img
-                                        src="<?= e($card['cover']['src']) ?>"
-                                        alt="<?= e($card['cover']['alt']) ?>"
-                                        data-lazy-img
-                                        loading="lazy"
-                                        decoding="async"
-                                        class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
-                                </div>
-                            <?php endif; ?>
-                            <div class="flex flex-1 flex-col p-5">
-                                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400"><?= e($card['count']) ?></span>
-                                <h3 class="mt-1 text-base font-semibold text-slate-900 group-hover:text-indigo-700 dark:text-slate-100 dark:group-hover:text-indigo-300">
-                                    <?= e($card['title']) ?>
+            <ol class="mt-10 divide-y divide-rule border-y border-rule dark:divide-rule-dark dark:border-rule-dark">
+                <?php foreach ($directoryEntries as $entry): ?>
+                    <li>
+                        <a
+                            href="<?= e($entry['href']) ?>"
+                            class="group grid grid-cols-1 items-center gap-4 py-6 transition-colors hover:bg-paper-raised/70 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rust dark:hover:bg-obsidian-raised/80 dark:focus-visible:outline-coral sm:grid-cols-12 sm:gap-6 sm:px-3">
+                            <span class="font-mono text-xs text-rust dark:text-coral sm:col-span-1">
+                                <?= e($entry['num']) ?>
+                            </span>
+
+                            <div class="sm:col-span-4 lg:col-span-3">
+                                <h3 class="font-serif text-2xl font-medium tracking-tight text-ink transition-colors group-hover:text-rust dark:text-chalk dark:group-hover:text-coral">
+                                    <?= e($entry['title']) ?>
                                 </h3>
-                                <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                                    <?= e($card['description']) ?>
+                                <p class="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
+                                    <?= e($entry['count']) ?>
                                 </p>
-                                <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                                    Open Showcase
-                                    <span aria-hidden="true" class="transition-transform motion-safe:group-hover:translate-x-0.5">&rarr;</span>
+                            </div>
+
+                            <p class="text-sm leading-6 text-ink-soft dark:text-chalk-soft sm:col-span-5 lg:col-span-5">
+                                <?= e($entry['description']) ?>
+                            </p>
+
+                            <div class="flex items-center justify-between gap-4 sm:col-span-2 sm:justify-end lg:col-span-3">
+                                <?php if ($entry['cover'] !== null): ?>
+                                    <?php $isLogoThumb = str_contains(strtolower($entry['cover']['src']), 'heitech') || str_contains(strtolower($entry['cover']['src']), 'logo'); ?>
+                                    <div class="lazy-media-wrap hidden h-14 w-22 shrink-0 border border-rule lg:block dark:border-rule-dark <?= $isLogoThumb ? 'bg-white! dark:bg-white!' : '' ?>">
+                                        <?= render_media_skeleton() ?>
+                                        <img
+                                            src="<?= e($entry['cover']['src']) ?>"
+                                            alt=""
+                                            aria-hidden="true"
+                                            data-lazy-img
+                                            loading="lazy"
+                                            decoding="async"
+                                            class="h-full w-full transition-transform duration-500 motion-safe:group-hover:scale-105 <?= $isLogoThumb ? 'object-contain p-1' : 'object-cover' ?>">
+                                    </div>
+                                <?php endif; ?>
+                                <span class="font-mono text-sm text-ink transition-transform duration-200 motion-safe:group-hover:translate-x-1 group-hover:text-rust dark:text-chalk dark:group-hover:text-coral" aria-hidden="true">
+                                    &rarr;
                                 </span>
                             </div>
-                        </div>
-                    </a>
+                        </a>
+                    </li>
                 <?php endforeach; ?>
-            </div>
+            </ol>
         </div>
     </section>
 
-    <!-- Featured Projects Highlights -->
-    <section id="projects" aria-labelledby="featured-heading" class="scroll-mt-20 border-t border-slate-200/80 bg-white py-16 dark:border-slate-800/80 dark:bg-slate-950 sm:py-20">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div class="max-w-2xl">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Highlights</p>
-                    <h2 id="featured-heading" class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                        Featured Projects
+    <!-- Selected Projects Strip -->
+    <section id="projects" aria-labelledby="featured-heading" class="scroll-mt-20 border-t border-rule py-16 dark:border-rule-dark sm:py-24">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-4 border-b border-rule pb-6 dark:border-rule-dark sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-chalk-muted">Selected Work</p>
+                    <h2 id="featured-heading" class="mt-1.5 font-serif text-3xl font-medium tracking-tight text-ink dark:text-chalk sm:text-4xl">
+                        Recent Software Systems
                     </h2>
                 </div>
                 <a
                     href="projects.php"
-                    class="inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-indigo-400 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
-                    View all <?= e(count($projects)) ?> <?= count($projects) === 1 ? 'project' : 'projects' ?> &rarr;
+                    class="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                    <span>All <?= e(count($projects)) ?> <?= count($projects) === 1 ? 'project' : 'projects' ?></span>
+                    <span aria-hidden="true">&rarr;</span>
                 </a>
             </div>
 
             <?php if (empty($featuredProjects)): ?>
-                <div class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-10 text-center dark:border-slate-700 dark:bg-slate-900/60">
-                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No featured projects available yet.</p>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Add entries to <code class="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">data/project.json</code>.</p>
+                <div class="mt-10 border border-dashed border-rule p-10 text-center dark:border-rule-dark">
+                    <p class="text-sm font-medium text-ink dark:text-chalk">No featured projects available yet.</p>
+                    <p class="mt-1 font-mono text-xs text-ink-muted dark:text-chalk-muted">Add entries to data/project.json.</p>
                 </div>
             <?php else: ?>
-                <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-                    <?php foreach ($featuredProjects as $project): ?>
+                <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
+                    <?php foreach ($featuredProjects as $index => $project): ?>
                         <?php
+                        $plateNum = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
                         $title = (string) ($project['title'] ?? 'Untitled Project');
                         $cover = resolve_cover_image($project, $title);
                         $gallery = resolve_item_gallery($project, $title);
@@ -278,7 +298,7 @@ include __DIR__ . '/header.php';
                             $project['year'] ?? '',
                         ]));
                         ?>
-                        <article data-lazy-card class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-900/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 dark:hover:shadow-xl dark:hover:shadow-black/50">
+                        <article data-lazy-card class="group flex flex-col">
                             <?= render_card_skeleton('card', 'aspect-[16/10]') ?>
                             <div data-lazy-content class="flex flex-1 flex-col">
                                 <?php if ($cover !== null): ?>
@@ -290,7 +310,7 @@ include __DIR__ . '/header.php';
                                         data-gallery-title="<?= e($title) ?>"
                                         data-gallery-meta="<?= e($metaString) ?>"
                                         data-gallery-url="<?= e($primaryWebsiteUrl ?? '') ?>"
-                                        class="lazy-media-wrap relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-slate-200/80 bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-950 dark:focus-visible:outline-indigo-400">
+                                        class="lazy-media-wrap relative aspect-[16/10] w-full cursor-pointer border border-rule bg-paper-band text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-band dark:focus-visible:outline-coral">
                                         <?= render_media_skeleton() ?>
                                         <img
                                             src="<?= e($cover['src']) ?>"
@@ -298,49 +318,49 @@ include __DIR__ . '/header.php';
                                             data-lazy-img
                                             loading="lazy"
                                             decoding="async"
-                                            class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105">
+                                            class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
                                         <span class="sr-only">Preview showcase for <?= e($title) ?></span>
                                     </button>
                                 <?php endif; ?>
-                                <div class="flex flex-1 flex-col p-5">
-                                    <div class="flex items-center justify-between gap-2 text-xs">
-                                        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"><?= e($project['category'] ?? 'Project') ?></span>
-                                        <span class="text-slate-500 dark:text-slate-400"><?= e($project['year'] ?? '') ?></span>
-                                    </div>
-                                    <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100"><?= e($title) ?></h3>
-                                    <?php if (!empty($project['role'])): ?>
-                                        <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400"><?= e($project['role']) ?></p>
-                                    <?php endif; ?>
-                                    <p class="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                                        <?= e($project['description'] ?? ($project['tagline'] ?? '')) ?>
-                                    </p>
 
-                                    <?php if (!empty($tags) || $primaryWebsiteUrl !== null): ?>
-                                        <div class="mt-4 space-y-3 border-t border-slate-100 pt-3.5 dark:border-slate-800">
-                                            <?php if (!empty($tags)): ?>
-                                                <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
-                                                    <?php foreach ($tags as $tag): ?>
-                                                        <li class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"><?= e($tag) ?></li>
-                                                    <?php endforeach; ?>
-                                                </ul>
-                                            <?php endif; ?>
-
-                                            <?php if ($primaryWebsiteUrl !== null): ?>
-                                                <a
-                                                    href="<?= e($primaryWebsiteUrl) ?>"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    class="inline-flex items-center gap-1.5 rounded-md text-xs font-semibold text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-indigo-400 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-400">
-                                                    <span><?= $websiteUrl !== null ? 'Visit Website' : 'Live Demo' ?></span>
-                                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                                                    </svg>
-                                                    <span class="sr-only">for <?= e($title) ?> (opens in a new tab)</span>
-                                                </a>
-                                            <?php endif; ?>
-                                        </div>
-                                    <?php endif; ?>
+                                <div class="mt-4 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:text-chalk-muted">
+                                    <span><?= e($plateNum) ?> &middot; <?= e($project['category'] ?? 'Project') ?></span>
+                                    <span><?= e($project['year'] ?? '') ?></span>
                                 </div>
+
+                                <h3 class="mt-2 font-serif text-xl leading-snug font-medium text-ink dark:text-chalk">
+                                    <?= e($title) ?>
+                                </h3>
+
+                                <?php if (!empty($project['role'])): ?>
+                                    <p class="mt-1 text-xs font-medium text-rust dark:text-coral"><?= e($project['role']) ?></p>
+                                <?php endif; ?>
+
+                                <p class="mt-2.5 flex-1 text-sm leading-6 text-ink-soft dark:text-chalk-soft">
+                                    <?= e($project['description'] ?? ($project['tagline'] ?? '')) ?>
+                                </p>
+
+                                <?php if (!empty($tags) || $primaryWebsiteUrl !== null): ?>
+                                    <div class="mt-5 space-y-3 border-t border-rule pt-3.5 dark:border-rule-dark">
+                                        <?php if (!empty($tags)): ?>
+                                            <p class="font-mono text-[11px] leading-5 text-ink-muted dark:text-chalk-muted">
+                                                <?= e(implode(' · ', $tags)) ?>
+                                            </p>
+                                        <?php endif; ?>
+
+                                        <?php if ($primaryWebsiteUrl !== null): ?>
+                                            <a
+                                                href="<?= e($primaryWebsiteUrl) ?>"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:text-chalk dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                                                <span><?= $websiteUrl !== null ? 'Visit Website' : 'Live Demo' ?></span>
+                                                <span aria-hidden="true">&nearr;</span>
+                                                <span class="sr-only">for <?= e($title) ?> (opens in a new tab)</span>
+                                            </a>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         </article>
                     <?php endforeach; ?>
@@ -349,76 +369,74 @@ include __DIR__ . '/header.php';
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" aria-labelledby="contact-heading" class="scroll-mt-20 border-t border-slate-200/80 bg-slate-50 py-16 dark:border-slate-800/80 dark:bg-slate-900/60 sm:py-20 lg:py-24">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl border border-slate-200/80 bg-white p-8 shadow-md shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-800 dark:bg-slate-900 dark:shadow-lg dark:shadow-black/40 dark:ring-white/10 sm:p-10 lg:p-12">
-                <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-                    <div class="lg:col-span-6">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Let's Connect</p>
-                        <h2 id="contact-heading" class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                            Ready to collaborate on software or event photography?
-                        </h2>
-                        <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                            Whether you are looking for a detail-oriented software developer or an experienced photographer for formal, youth, or institutional events, feel free to reach out directly.
-                        </p>
+    <!-- Contact Colophon -->
+    <section id="contact" aria-labelledby="contact-heading" class="scroll-mt-20 border-t-2 border-ink bg-paper-band/55 py-16 dark:border-chalk/80 dark:bg-obsidian-band sm:py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+                <div class="lg:col-span-6">
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-rust dark:text-coral">Colophon &amp; Contact</p>
+                    <h2 id="contact-heading" class="mt-2 font-serif text-3xl font-medium tracking-tight text-ink dark:text-chalk sm:text-5xl">
+                        Say hello.
+                    </h2>
+                    <p class="mt-4 max-w-md text-base leading-7 text-ink-soft dark:text-chalk-soft">
+                        Available for software engineering collaborations, web system builds, and formal or institutional event photography across Malaysia and ASEAN.
+                    </p>
 
-                        <div class="mt-6 flex flex-wrap items-center gap-3 print:hidden">
-                            <a
-                                href="mailto:<?= e($contact['email']) ?>"
-                                class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400">
-                                Send an Email
-                            </a>
-                            <button
-                                id="copy-email-btn"
-                                type="button"
-                                data-copy-email="<?= e($contact['email']) ?>"
-                                class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:outline-indigo-400">
-                                Copy Email
-                            </button>
-                            <span id="copy-email-status" class="sr-only" aria-live="polite"></span>
+                    <div class="mt-8 flex flex-wrap items-center gap-3 print:hidden">
+                        <a
+                            href="mailto:<?= e($contact['email']) ?>"
+                            class="inline-flex min-h-11 items-center justify-center border border-ink bg-ink px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-paper transition-colors hover:border-rust hover:bg-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:border-chalk dark:bg-chalk dark:text-obsidian dark:hover:border-coral dark:hover:bg-coral dark:hover:text-chalk dark:focus-visible:outline-coral">
+                            Send Email
+                        </a>
+                        <button
+                            id="copy-email-btn"
+                            type="button"
+                            data-copy-email="<?= e($contact['email']) ?>"
+                            class="inline-flex min-h-11 cursor-pointer items-center justify-center border border-rule bg-paper-raised px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:border-rule-dark dark:bg-obsidian-raised dark:text-chalk dark:hover:border-chalk dark:focus-visible:outline-coral">
+                            Copy Address
+                        </button>
+                        <span id="copy-email-status" class="sr-only" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <dl class="divide-y divide-rule border-y border-rule dark:divide-rule-dark dark:border-rule-dark">
+                        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:items-baseline">
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-ink-muted dark:text-chalk-muted">Email</dt>
+                            <dd class="text-sm font-medium text-ink dark:text-chalk sm:col-span-2">
+                                <a href="mailto:<?= e($contact['email']) ?>" class="break-all underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                                    <?= e($contact['email']) ?>
+                                </a>
+                            </dd>
                         </div>
-                    </div>
-
-                    <div class="lg:col-span-6">
-                        <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-950/60 dark:shadow-black/30">
-                                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</dt>
-                                <dd class="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-100">
-                                    <a href="mailto:<?= e($contact['email']) ?>" class="break-all rounded-xs hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">
-                                        <?= e($contact['email']) ?>
-                                    </a>
-                                </dd>
-                            </div>
-                            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-950/60 dark:shadow-black/30">
-                                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</dt>
-                                <dd class="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-100">
-                                    <a href="<?= e($contact['phone_href']) ?>" class="rounded-xs hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">
-                                        <?= e($contact['phone_display']) ?>
-                                    </a>
-                                </dd>
-                            </div>
-                            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-950/60 dark:shadow-black/30">
-                                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">LinkedIn</dt>
-                                <dd class="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-100">
-                                    <a
-                                        href="<?= e($contact['linkedin_url']) ?>"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="rounded-xs hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-400 dark:focus-visible:outline-indigo-400">
-                                        linkedin.com/in/<?= e($contact['linkedin_handle']) ?>
-                                        <span class="sr-only">(opens in a new tab)</span>
-                                    </a>
-                                </dd>
-                            </div>
-                            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 shadow-sm shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-950/60 dark:shadow-black/30">
-                                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</dt>
-                                <dd class="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-100">
-                                    <?= e($contact['location']) ?>
-                                </dd>
-                            </div>
-                        </dl>
-                    </div>
+                        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:items-baseline">
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-ink-muted dark:text-chalk-muted">Phone</dt>
+                            <dd class="font-mono text-sm text-ink dark:text-chalk sm:col-span-2">
+                                <a href="<?= e($contact['phone_href']) ?>" class="underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                                    <?= e($contact['phone_display']) ?>
+                                </a>
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:items-baseline">
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-ink-muted dark:text-chalk-muted">LinkedIn</dt>
+                            <dd class="text-sm font-medium text-ink dark:text-chalk sm:col-span-2">
+                                <a
+                                    href="<?= e($contact['linkedin_url']) ?>"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="underline decoration-rule underline-offset-4 transition-colors hover:text-rust hover:decoration-rust focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust dark:decoration-rule-dark dark:hover:text-coral dark:hover:decoration-coral dark:focus-visible:outline-coral">
+                                    linkedin.com/in/<?= e($contact['linkedin_handle']) ?> &nearr;
+                                    <span class="sr-only">(opens in a new tab)</span>
+                                </a>
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:items-baseline">
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-ink-muted dark:text-chalk-muted">Location</dt>
+                            <dd class="text-sm text-ink dark:text-chalk sm:col-span-2">
+                                <?= e($contact['location']) ?>
+                            </dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
         </div>

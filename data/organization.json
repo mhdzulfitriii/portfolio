@@ -1,86 +1,180 @@
 [
-    {
-        "id": "abim-media",
-        "organization": "Angkatan Belia Islam Malaysia (ABIM) Negeri Selangor",
-        "short_name": "ABIM NEGERI SELANGOR",
-        "type": "NGO / Persatuan",
-        "position": "Media & Publicity Bureau",
-        "start_date": "2025",
-        "end_date": "2027",
-        "is_current": true,
-        "place": "Malaysia",
-        "summary": "Served in the national secretariat leadership of Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), supporting organizational administration, national programmes, and student movement initiatives.",
-        "image": "asset/organizations/abim.jpeg",
-        "image_alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-        "gallery": [
-            {
-                "src": "asset/organizations/abim.jpeg",
-                "alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-                "caption": "Penolong Setiausaha 1, Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), 2024–2025."
-            }
-        ]
-    },
-    {
-        "id": "pkpim-penolong-setiausaha-1",
-        "organization": "Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)",
-        "short_name": "PKPIM",
-        "type": "NGO / Persatuan",
-        "position": "Penolong Setiausaha 1",
-        "start_date": "2024",
-        "end_date": "2025",
-        "is_current": false,
-        "place": "Malaysia",
-        "summary": "Served in the national secretariat leadership of Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), supporting organizational administration, national programmes, and student movement initiatives.",
-        "image": "asset/organizations/pkpim.jpeg",
-        "image_alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-        "gallery": [
-            {
-                "src": "asset/organizations/pkpim.jpeg",
-                "alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-                "caption": "Penolong Setiausaha 1, Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), 2024–2025."
-            }
-        ]
-    },
-    {
-        "id": "pkpim-media",
-        "organization": "Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)",
-        "short_name": "PKPIM",
-        "type": "NGO / Persatuan",
-        "position": "Media Officer",
-        "start_date": "2023",
-        "end_date": "2024",
-        "is_current": false,
-        "place": "Malaysia",
-        "summary": "Served in the national secretariat leadership of Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), supporting organizational administration, national programmes, and student movement initiatives.",
-        "image": "asset/organizations/pkpim.jpeg",
-        "image_alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-        "gallery": [
-            {
-                "src": "asset/organizations/pkpim.jpeg",
-                "alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-                "caption": "Penolong Setiausaha 1, Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), 2024–2025."
-            }
-        ]
-    },
-    {
-        "id": "pepias",
-        "organization": "Persatuan Pelajar Islam Selangor Darul Ehsan (PEPIAS)",
-        "short_name": "PEPIAS",
-        "type": "NGO / Persatuan",
-        "position": "Treasurer",
-        "start_date": "2023",
-        "end_date": "2024",
-        "is_current": false,
-        "place": "Malaysia",
-        "summary": "Served in the national secretariat leadership of Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), supporting organizational administration, national programmes, and student movement initiatives.",
-        "image": "asset/organizations/pkpim.svg",
-        "image_alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-        "gallery": [
-            {
-                "src": "asset/organizations/pkpim.svg",
-                "alt": "Showcase cover for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) — Penolong Setiausaha 1 (2024–2025)",
-                "caption": "Penolong Setiausaha 1, Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), 2024–2025."
-            }
-        ]
-    }
+  {
+    "id": "abim-media",
+    "organization": "Angkatan Belia Islam Malaysia (ABIM) Negeri Selangor",
+    "short_name": "ABIM NEGERI SELANGOR",
+    "type": "NGO / Persatuan",
+    "position": "Media & Publicity Bureau",
+    "start_date": "2025",
+    "end_date": "2027",
+    "is_current": true,
+    "place": "Selangor, Malaysia",
+    "summary": "Serving in the Media & Publicity Bureau of Angkatan Belia Islam Malaysia (ABIM) Negeri Selangor, supporting visual communications, event coverage, and public outreach initiatives across Selangor.",
+    "image": "asset/organizations/banner-abim-selangor.png",
+    "image_alt": "Editorial banner with official ABIM Negeri Selangor logo for Media & Publicity Bureau (2025–2027)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-abim-selangor.png",
+        "alt": "Editorial banner with official ABIM Negeri Selangor logo for Media & Publicity Bureau (2025–2027)",
+        "caption": "Media & Publicity Bureau, Angkatan Belia Islam Malaysia (ABIM) Negeri Selangor (2025–2027)."
+      },
+      {
+        "src": "asset/organizations/abim.jpeg",
+        "alt": "Official emblem of ABIM Negeri Selangor",
+        "caption": "Official emblem of Angkatan Belia Islam Malaysia (ABIM) Negeri Selangor."
+      }
+    ]
+  },
+  {
+    "id": "pkpim-penolong-setiausaha-1",
+    "organization": "Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)",
+    "short_name": "PKPIM",
+    "type": "NGO / Persatuan",
+    "position": "Assistant Secretary General",
+    "start_date": "2024",
+    "end_date": "2025",
+    "is_current": false,
+    "place": "Malaysia",
+    "summary": "Served in the national secretariat leadership of Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) as Penolong Setiausaha Agung 1, supporting organizational administration, national programmes, and student movement initiatives.",
+    "image": "asset/organizations/banner-pkpim-psu1.png",
+    "image_alt": "Editorial banner with official PKPIM crest for Penolong Setiausaha Agung 1 (2024–2025)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-pkpim-psu1.png",
+        "alt": "Editorial banner with official PKPIM crest for Penolong Setiausaha Agung 1 (2024–2025)",
+        "caption": "Penolong Setiausaha Agung 1, Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), 2024–2025."
+      },
+      {
+        "src": "asset/organizations/pkpim.jpeg",
+        "alt": "Official crest of Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)",
+        "caption": "Official crest of Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)."
+      }
+    ]
+  },
+  {
+    "id": "pkpim-media",
+    "organization": "Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)",
+    "short_name": "PKPIM",
+    "type": "NGO / Persatuan",
+    "position": "Media Officer",
+    "start_date": "2023",
+    "end_date": "2024",
+    "is_current": false,
+    "place": "Malaysia",
+    "summary": "Served as Media Officer for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), documenting national assemblies, student dialogues, and organizational publicity across digital platforms.",
+    "image": "asset/organizations/banner-pkpim-media.png",
+    "image_alt": "Editorial banner with official PKPIM crest for Media Officer (2023–2024)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-pkpim-media.png",
+        "alt": "Editorial banner with official PKPIM crest for Media Officer (2023–2024)",
+        "caption": "Media Officer, Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM), 2023–2024."
+      }
+    ]
+  },
+  {
+    "id": "pepias",
+    "organization": "Persatuan Pelajar Islam Selangor Darul Ehsan (PEPIAS)",
+    "short_name": "PEPIAS",
+    "type": "NGO / Persatuan",
+    "position": "Bendahari (Treasurer)",
+    "start_date": "2023",
+    "end_date": "2024",
+    "is_current": false,
+    "place": "Selangor, Malaysia",
+    "summary": "Served as Treasurer (Bendahari) for Persatuan Pelajar Islam Selangor Darul Ehsan (PEPIAS), overseeing state-level student organization financial records, programme budgeting, and accountability.",
+    "image": "asset/organizations/banner-pepias.png",
+    "image_alt": "Editorial typographic banner for PEPIAS Bendahari (2023–2024)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-pepias.png",
+        "alt": "Editorial typographic banner for PEPIAS Bendahari (2023–2024)",
+        "caption": "Bendahari (Treasurer), Persatuan Pelajar Islam Selangor Darul Ehsan (PEPIAS), 2023–2024."
+      }
+    ]
+  },
+  {
+    "id": "mpp-psmza-nydp",
+    "organization": "Majlis Perwakilan Pelajar, Politeknik Sultan Mizan Zainal Abidin (PSMZA)",
+    "short_name": "MPP PSMZA",
+    "type": "Student Council",
+    "position": "Vice President",
+    "start_date": "2023",
+    "end_date": "2023",
+    "is_current": false,
+    "place": "Terengganu, Malaysia",
+    "summary": "Elected as Vice President (Naib Yang Di-Pertua) of the Student Representative Council at Politeknik Sultan Mizan Zainal Abidin (PSMZA), representing student welfare and coordinating campus-wide leadership initiatives.",
+    "image": "asset/organizations/banner-mpp-psmza.png",
+    "image_alt": "Editorial banner for Naib Yang Di-Pertua, Majlis Perwakilan Pelajar PSMZA (2023)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-mpp-psmza.png",
+        "alt": "Editorial banner for Naib Yang Di-Pertua, Majlis Perwakilan Pelajar PSMZA (2023)",
+        "caption": "Naib Yang Di-Pertua, Majlis Perwakilan Pelajar, Politeknik Sultan Mizan Zainal Abidin (2023)."
+      }
+    ]
+  },
+  {
+    "id": "ava-multimedia-vp",
+    "organization": "AVA Multimedia Club, Politeknik Sultan Mizan Zainal Abidin (PSMZA)",
+    "short_name": "AVA Multimedia Club",
+    "type": "Campus Club",
+    "position": "Vice President",
+    "start_date": "2023",
+    "end_date": "2023",
+    "is_current": false,
+    "place": "Terengganu, Malaysia",
+    "summary": "Served as Vice President (Naib Presiden) of the AVA Multimedia Club at PSMZA, leading campus multimedia production, event photography, and creative student projects.",
+    "image": "asset/organizations/banner-ava-vp.png",
+    "image_alt": "Editorial banner for Naib Presiden, AVA Multimedia Club PSMZA (2023)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-ava-vp.png",
+        "alt": "Editorial banner for Naib Presiden, AVA Multimedia Club PSMZA (2023)",
+        "caption": "Naib Presiden, AVA Multimedia Club, Politeknik Sultan Mizan Zainal Abidin (2023)."
+      }
+    ]
+  },
+  {
+    "id": "ava-multimedia-sec",
+    "organization": "AVA Multimedia Club, Politeknik Sultan Mizan Zainal Abidin (PSMZA)",
+    "short_name": "AVA Multimedia Club",
+    "type": "Campus Club",
+    "position": "Secretary",
+    "start_date": "2022",
+    "end_date": "2022",
+    "is_current": false,
+    "place": "Terengganu, Malaysia",
+    "summary": "Served as Secretary (Setiausaha) of the AVA Multimedia Club at PSMZA, managing club administration, documentation, and event coordination.",
+    "image": "asset/organizations/banner-ava-sec.png",
+    "image_alt": "Editorial banner for Setiausaha, AVA Multimedia Club PSMZA (2022)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-ava-sec.png",
+        "alt": "Editorial banner for Setiausaha, AVA Multimedia Club PSMZA (2022)",
+        "caption": "Setiausaha, AVA Multimedia Club, Politeknik Sultan Mizan Zainal Abidin (2022)."
+      }
+    ]
+  },
+  {
+    "id": "kelab-jtmk-promosi",
+    "organization": "Kelab Pelajar Teknologi Maklumat dan Komunikasi (JTMK), PSMZA",
+    "short_name": "Kelab Pelajar JTMK",
+    "type": "Campus Club",
+    "position": "AJK Promosi",
+    "start_date": "2022",
+    "end_date": "2022",
+    "is_current": false,
+    "place": "Terengganu, Malaysia",
+    "summary": "Served as Publicity Committee Member (AJK Promosi) for the Information and Communication Technology Student Club at PSMZA, managing promotional materials and departmental event outreach.",
+    "image": "asset/organizations/banner-jtmk-club.png",
+    "image_alt": "Editorial banner for AJK Promosi, Kelab Pelajar Teknologi Maklumat dan Komunikasi PSMZA (2022)",
+    "gallery": [
+      {
+        "src": "asset/organizations/banner-jtmk-club.png",
+        "alt": "Editorial banner for AJK Promosi, Kelab Pelajar Teknologi Maklumat dan Komunikasi PSMZA (2022)",
+        "caption": "AJK Promosi, Kelab Pelajar Teknologi Maklumat dan Komunikasi (JTMK), PSMZA (2022)."
+      }
+    ]
+  }
 ]
