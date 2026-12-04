@@ -2,8 +2,8 @@
   {
     "id": "iderc-sso",
     "title": "IDE RESEARCH CENTRE : SINGLE SIGN-ON",
-    "tagline": "Centralized OAuth identity provider, SSO launcher, and encrypted credential vault for IDE Research Centre.",
-    "description": "Built a centralized Single Sign-On (SSO) identity provider for IDE Research Centre using Laravel and OAuth, enabling staff to authenticate once and launch connected platforms (Program IDERC, Demokrasi, and IDE Office) alongside an encrypted password vault and expiring one-time credential links.",
+    "tagline": "Centralized OAuth identity provider, app launcher, and encrypted credential vault for IDE Research Centre.",
+    "description": "Designed and built a centralized Single Sign-On (SSO) identity provider in Laravel and OAuth for IDE Research Centre. Staff authenticate once to launch connected internal systems — Program IDERC, Demokrasi, and IDE Office — with centralized user access management, an encrypted password vault, and expiring one-time credential links.",
     "category": "Web App",
     "role": "Freelance Project",
     "year": "2025",
@@ -14,18 +14,18 @@
       "Laravel"
     ],
     "image": "asset/projects/iderc/sso.png",
-    "image_alt": "Dashboard of the IDE Research Centre Single Sign-On portal showing connected systems, password vault, and one-time credential links",
+    "image_alt": "IDE Research Centre Single Sign-On dashboard displaying connected SSO applications, encrypted password vault, and one-time credential links",
     "gallery": [
       {
         "src": "asset/projects/iderc/sso.png",
-        "alt": "Dashboard of the IDE Research Centre Single Sign-On portal showing connected systems, password vault, and one-time credential links",
-        "caption": "Centralized SSO dashboard for IDE Research Centre with connected application launchers, access management, password vault, and one-time links."
+        "alt": "IDE Research Centre Single Sign-On dashboard displaying connected SSO applications, encrypted password vault, and one-time credential links",
+        "caption": "Centralized SSO dashboard for IDE Research Centre with single-click launches to Program IDERC, Demokrasi, and IDE Office alongside an encrypted Password Vault and One-Time Vault."
       }
     ],
     "highlights": [
-      "Unified SSO authentication across connected IDE Research Centre platforms (Program IDERC, Demokrasi, and IDE Office)",
-      "Admin controls for managing users, registered client systems, access permissions, and administrator roles",
-      "Built-in encrypted Password Vault and expiring One-Time Vault links for secure credential sharing"
+      "Unified OAuth Single Sign-On across Program IDERC, Demokrasi, and IDE Office from one authenticated workspace",
+      "Role-aware administration for managing users, registered client applications, access permissions, and system status",
+      "Built-in encrypted Password Vault and time-limited One-Time Vault links for secure team credential sharing"
     ],
     "website_url": "https://sso.iderc.my",
     "live_url": null,
@@ -37,8 +37,8 @@
   {
     "id": "iderc-program",
     "title": "IDE RESEARCH CENTRE : PROGRAM MANAGEMENT SYSTEM",
-    "tagline": "Centralized participant portal for programme registration, attendance, e-certificates, and materials.",
-    "description": "Developed the IDE Research Centre Program Management System in Laravel to unify participant registration, attendance tracking, digital e-certificates (e-sijil), and programme materials in a single self-service portal with instant MyKad/IC record lookup.",
+    "tagline": "Unified participant portal for event registration, attendance history, digital e-certificates, and materials.",
+    "description": "Built a Laravel-based Program Management System and self-service participant portal for IDE Research Centre. Consolidates programme registration, attendance records, downloadable e-certificates (e-sijil), and digital materials in one place, allowing attendees to retrieve their participation history instantly using their MyKad number.",
     "category": "Web App",
     "role": "Freelance Project",
     "year": "2025",
@@ -48,18 +48,18 @@
       "Freelance"
     ],
     "image": "asset/projects/iderc/program.png",
-    "image_alt": "Participant portal homepage for the IDE Research Centre Program Management System featuring IC-based record lookup and digital e-certificate access",
+    "image_alt": "Program IDERC participant portal landing page highlighting centralized records, MyKad lookup, and digital e-certificate downloads",
     "gallery": [
       {
         "src": "asset/projects/iderc/program.png",
-        "alt": "Participant portal homepage for the IDE Research Centre Program Management System featuring IC-based record lookup and digital e-certificate access",
-        "caption": "Self-service participant portal unifying programme registration, attendance records, digital e-certificates, and materials."
+        "alt": "Program IDERC participant portal landing page highlighting centralized records, MyKad lookup, and digital e-certificate downloads",
+        "caption": "Self-service participant portal for IDE Research Centre uniting event registration, attendance tracking, digital e-certificates, and materials."
       }
     ],
     "highlights": [
-      "Consolidated programme registration, attendance history, e-certificates, and digital resources into one portal",
-      "Fast self-service participant lookup using National Registration Identity Card (MyKad) number",
-      "Integrated with IDE Research Centre SSO for streamlined staff administration"
+      "Centralizes participant registration, attendance logs, digital e-certificates (e-sijil), and downloadable event materials",
+      "Instant self-service participation lookup via MyKad (Kad Pengenalan) without requiring separate participant accounts",
+      "Connected directly with IDE Research Centre SSO for streamlined back-office event administration"
     ],
     "website_url": "https://program.iderc.my",
     "live_url": null,
@@ -71,8 +71,8 @@
   {
     "id": "iderc-finance",
     "title": "IDE RESEARCH CENTRE : FINANCE SYSTEM",
-    "tagline": "Internal finance, HR, and programme reporting suite (IDE Office) built with Laravel.",
-    "description": "Engineered IDE Office, an internal finance and operations web system for IDE Research Centre built with Laravel. Covers payment vouchers (Baucar Pembayaran), request forms (Borang Permohonan), PR/PV financial and programme reporting, staff/department payroll modules, and role-based permissions.",
+    "tagline": "Internal finance, requisition, HR payroll, and programme reporting platform (IDE Office) built with Laravel.",
+    "description": "Engineered IDE Office, an internal operations and financial management platform for IDE Research Centre using Laravel. Streamlines payment vouchers (Baucar Pembayaran), requisition forms (Borang Permohonan), PR/PV financial and tender reporting, staff and payroll records, and role-based access control.",
     "category": "Web App",
     "role": "Freelance Project",
     "year": "2025",
@@ -82,18 +82,18 @@
       "Freelance"
     ],
     "image": "asset/projects/iderc/office.png",
-    "image_alt": "Financial and programme reporting screen in IDE Office showing payment vouchers, request forms, HR modules, and PR/PV report filters",
+    "image_alt": "IDE Office financial and programme reporting dashboard displaying payment vouchers, request forms, HR payroll modules, and PR/PV search filters",
     "gallery": [
       {
         "src": "asset/projects/iderc/office.png",
-        "alt": "Financial and programme reporting screen in IDE Office showing payment vouchers, request forms, HR modules, and PR/PV report filters",
-        "caption": "IDE Office financial reporting interface supporting payment vouchers, requisition forms, HR payroll, and PR/PV transaction tracking."
+        "alt": "IDE Office financial and programme reporting dashboard displaying payment vouchers, request forms, HR payroll modules, and PR/PV search filters",
+        "caption": "IDE Office reporting workspace managing payment vouchers (PV), requisition forms (PR), HR staff payroll, and filterable project/tender financial reports."
       }
     ],
     "highlights": [
-      "Finance workflows for payment vouchers (PV), requisition forms (PR), and filterable project/tender financial reports",
-      "Integrated Human Resources modules covering staff records, departments, and payroll management",
-      "Granular role-based permission controls connected with IDE Research Centre SSO"
+      "End-to-end finance tracking for Payment Vouchers (PV), Request Forms (PR), and date-filtered project and tender reports",
+      "Integrated Human Resources modules covering staff profiles, departmental organization, and monthly payroll (Gaji)",
+      "Granular permission controls integrated with IDE Research Centre SSO for auditability"
     ],
     "website_url": "https://office.iderc.my",
     "live_url": null,
@@ -106,7 +106,7 @@
     "id": "customer-facing-blazor-systems",
     "title": "KPD ACCESS",
     "tagline": "Member self-service cooperative portal (MyAhli) for Koperasi Polis Diraja Malaysia (KPDRM).",
-    "description": "Contributed as Junior Software Developer at HeiTech Padu Berhad to KPD Access, a customer-facing .NET and Blazor web portal for Koperasi Polis Diraja Malaysia (KPDRM) members supporting MyAhli account access, financing services, education assistance, and dividend inquiries.",
+    "description": "Developed and tested customer-facing modules for KPD Access during my tenure as Junior Software Developer at HeiTech Padu Berhad. Built on .NET and Blazor, the portal serves Royal Malaysia Police cooperative (KPDRM) members with MyAhli account access, financing applications, education assistance, and dividend checks.",
     "category": "Web App",
     "role": "Junior Software Developer",
     "year": "2025",
@@ -117,18 +117,18 @@
       "System Testing"
     ],
     "image": "asset/projects/kpdrm/k1.png",
-    "image_alt": "KPD Access portal for Koperasi Polis Diraja Malaysia showing MyAhli member login, financing services, and dividend check options",
+    "image_alt": "KPD Access web portal for Koperasi Polis Diraja Malaysia showing MyAhli login, personal financing, consumer goods financing, and education assistance",
     "gallery": [
       {
         "src": "asset/projects/kpdrm/k1.png",
-        "alt": "KPD Access portal for Koperasi Polis Diraja Malaysia showing MyAhli member login, financing services, and dividend check options",
-        "caption": "KPD Access member portal built with .NET and Blazor for Koperasi Polis Diraja Malaysia (KPDRM)."
+        "alt": "KPD Access web portal for Koperasi Polis Diraja Malaysia showing MyAhli login, personal financing, consumer goods financing, and education assistance",
+        "caption": "KPD Access member self-service portal built with .NET and Blazor for Koperasi Polis Diraja Malaysia (KPDRM)."
       }
     ],
     "highlights": [
-      "Delivered functional, user-centric web features aligned with KPDRM cooperative business objectives",
-      "Tracked and resolved software defects systematically via OpenProject to sustain high reliability",
-      "Applied rigorous coding and system testing standards across release cycles"
+      "Implemented customer-facing .NET and Blazor web features tailored to KPDRM cooperative member workflows",
+      "Managed defect tracking, sprint tasks, and release verification systematically through OpenProject",
+      "Upheld strict coding and system testing standards to maintain reliability across production releases"
     ],
     "website_url": "https://access.kpd.com.my",
     "live_url": null,
@@ -140,8 +140,8 @@
   {
     "id": "smart-parking-web-app",
     "title": "Smart Parking Web Application",
-    "tagline": "Full-stack Laravel platform streamlining parking management workflows.",
-    "description": "Engineered a smart parking management web application during my internship at HeiTech Padu Berhad to centralize slot tracking and improve operational efficiency.",
+    "tagline": "Full-stack Laravel platform for centralized parking bay monitoring and operational management.",
+    "description": "Engineered a full-stack Laravel web application during my software engineering internship at HeiTech Padu Berhad to centralize parking bay tracking, streamline administrative workflows, and present real-time occupancy status to operators.",
     "category": "Web App",
     "role": "Software Developer Trainee",
     "year": "2024",
@@ -152,17 +152,17 @@
       "Smart Mobility"
     ],
     "image": "asset/projects/smart-parking.svg",
-    "image_alt": "Archive plate for the Smart Parking Web Application engineered with Laravel",
+    "image_alt": "Archive plate for the Smart Parking Web Application built with Laravel",
     "gallery": [
       {
         "src": "asset/projects/smart-parking.svg",
-        "alt": "Archive plate for the Smart Parking Web Application engineered with Laravel",
-        "caption": "Smart parking web platform built with Laravel to enhance parking management efficiency."
+        "alt": "Archive plate for the Smart Parking Web Application built with Laravel",
+        "caption": "Full-stack Laravel parking management platform engineered during internship at HeiTech Padu Berhad."
       }
     ],
     "highlights": [
-      "Engineered end-to-end parking management workflows using Laravel",
-      "Improved operational efficiency for real-time parking monitoring and administration"
+      "Architected end-to-end parking administration and bay monitoring workflows in Laravel and PHP",
+      "Paired web management dashboards with automated occupancy data to improve day-to-day operational visibility"
     ],
     "website_url": null,
     "live_url": null,
@@ -174,8 +174,8 @@
   {
     "id": "parking-occupancy-detection",
     "title": "Car Parking Occupancy Detection System",
-    "tagline": "Real-time computer vision system for automated parking bay occupancy detection.",
-    "description": "Developed and deployed an automated car parking occupancy detection pipeline using Python, OpenCV, and Ultralytics to deliver accurate real-time monitoring.",
+    "tagline": "Real-time computer vision pipeline for automated parking bay occupancy detection.",
+    "description": "Built and deployed an automated parking occupancy detection pipeline using Python, OpenCV, and Ultralytics during my internship at HeiTech Padu Berhad. Processes live camera feeds to classify bay availability continuously and improve monitoring accuracy.",
     "category": "Computer Vision",
     "role": "Software Developer Trainee",
     "year": "2024",
@@ -191,12 +191,12 @@
       {
         "src": "asset/projects/parking-vision.svg",
         "alt": "Archive plate for the Car Parking Occupancy Detection System built with Python, OpenCV, and Ultralytics",
-        "caption": "Automated car parking occupancy detection powered by Python, OpenCV, and Ultralytics."
+        "caption": "Real-time parking bay occupancy detection pipeline powered by Python, OpenCV, and Ultralytics."
       }
     ],
     "highlights": [
-      "Integrated Ultralytics object detection with OpenCV video processing pipelines",
-      "Improved real-time parking occupancy monitoring accuracy in live deployment"
+      "Combined Ultralytics object detection models with OpenCV video frame processing for continuous bay tracking",
+      "Delivered accurate live occupancy classification ready for integration with smart parking dashboards"
     ],
     "website_url": null,
     "live_url": null,
@@ -208,28 +208,30 @@
   {
     "id": "pkpim",
     "title": "MyPKPIM",
-    "tagline": "Centralized digital platform for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM).",
-    "description": "Developed the MyPKPIM web platform in Laravel for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) to centralize organizational operations, member profiling, and national programme administration.",
+    "tagline": "Digital membership, publication, and programme management platform for PKPIM Pusat.",
+    "description": "Developed MyPKPIM in Laravel for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM) Pusat to modernize national membership and organizational operations. Brings centralized member registration and status tracking, the Siswa Press editorial platform, and MyProgram / MyUsrah activity portals into one unified web ecosystem.",
     "category": "Web App",
     "role": "Freelance Project",
     "year": "2025",
     "tags": [
       "Laravel",
+      "Membership System",
       "Program Management System",
       "Freelance"
     ],
-    "image": "asset/projects/iderc/program.png",
-    "image_alt": "Interface preview for the MyPKPIM digital platform built with Laravel for PKPIM",
+    "image": "asset/projects/mypkpim/mypkpim.png",
+    "image_alt": "MyPKPIM homepage showcasing Sistem Pengurusan Organisasi PKPIMalaysia with Siswa Press, MyProgram, MyUsrah, and online membership registration",
     "gallery": [
       {
-        "src": "asset/projects/iderc/program.png",
-        "alt": "Interface preview for the MyPKPIM digital platform built with Laravel for PKPIM",
-        "caption": "MyPKPIM web platform built with Laravel for Persatuan Kebangsaan Pelajar Islam Malaysia (PKPIM)."
+        "src": "asset/projects/mypkpim/mypkpim.png",
+        "alt": "MyPKPIM homepage showcasing Sistem Pengurusan Organisasi PKPIMalaysia with Siswa Press, MyProgram, MyUsrah, and online membership registration",
+        "caption": "MyPKPIM web platform digitalizing national membership management, Siswa Press intellectual publishing, and MyProgram / MyUsrah participation."
       }
     ],
     "highlights": [
-      "Centralized digital hub for PKPIM national secretariat and programme administration",
-      "Designed for scalable multi-session event management and member coordination"
+      "Centralized online membership registration, record keeping, status monitoring, and automated member communications",
+      "Integrated Siswa Press editorial hub for independent student journalism and intellectual writing",
+      "Dedicated MyProgram and MyUsrah portals simplifying active event and study-circle participation nationwide"
     ],
     "website_url": "https://mypkpim.org",
     "live_url": null,
@@ -241,8 +243,8 @@
   {
     "id": "pmgk",
     "title": "PMGKebangsaan",
-    "tagline": "End-to-end national programme management dashboard for Perkampungan Menara Gading Kebangsaan (PMGK).",
-    "description": "Built the PMGKebangsaan system under the MyPKPIM ecosystem using Laravel to manage Perkampungan Menara Gading Kebangsaan sessions — including live participant and attendance analytics, barcode scanning, automated e-certificate (e-Sijil) issuance, facilitator/committee management, petty cash claims, and Google Sheets sync.",
+    "tagline": "Full-lifecycle event operations dashboard for Perkampungan Menara Gading Kebangsaan (PMGK).",
+    "description": "Built the PMGKebangsaan operational platform under the MyPKPIM ecosystem in Laravel to coordinate national Perkampungan Menara Gading Kebangsaan sessions. Provides live participant and attendance analytics, barcode check-in scanning, automated e-certificate (e-Sijil) issuance, committee and facilitator profiling, petty cash claims, and Google Sheets synchronization.",
     "category": "Web App",
     "role": "Freelance Project",
     "year": "2025",
@@ -252,18 +254,18 @@
       "Freelance"
     ],
     "image": "asset/projects/pmgk.png",
-    "image_alt": "MyPKPIM PMGKebangsaan dashboard showing session history, participant attendance metrics, evaluation scores, claims, and e-certificate status",
+    "image_alt": "PMGKebangsaan dashboard under MyPKPIM displaying session history, participant attendance metrics, evaluation scores, claims status, and e-certificate generation",
     "gallery": [
       {
         "src": "asset/projects/pmgk.png",
-        "alt": "MyPKPIM PMGKebangsaan dashboard showing session history, participant attendance metrics, evaluation scores, claims, and e-certificate status",
-        "caption": "PMGKebangsaan operational dashboard tracking participant demographics, attendance, evaluations, claims, and digital e-certificates."
+        "alt": "PMGKebangsaan dashboard under MyPKPIM displaying session history, participant attendance metrics, evaluation scores, claims status, and e-certificate generation",
+        "caption": "PMGKebangsaan operational workspace tracking participant demographics, barcode attendance, session evaluations, committee claims, and e-Sijil delivery."
       }
     ],
     "highlights": [
-      "Real-time participant, gender breakdown, grouping, attendance, and evaluation dashboards across PMGK sessions",
-      "Automated digital e-certificate (e-Sijil) configuration, generation, and email delivery",
-      "Operational modules for barcode scanning, committee/facilitator profiling, petty cash claims, allergy tracking, and Google Sheets sync"
+      "Live participant demographics, grouping, barcode attendance, and evaluation analytics across multi-year PMGK sessions",
+      "Automated digital e-certificate (e-Sijil) template configuration, batch generation, and email dispatch",
+      "Complete field operations modules including committee/facilitator profiling, petty cash claims, allergy records, and Google Sheets sync"
     ],
     "website_url": "https://pmgkebangsaan.mypkpim.org",
     "live_url": null,
@@ -275,8 +277,8 @@
   {
     "id": "news-scrap",
     "title": "The Edge Malaysia : News Scraper",
-    "tagline": "Automated Python news extraction pipeline using Playwright and Trafilatura.",
-    "description": "An automated Python tool designed to systematically scrape category-based news articles (specifically companies-news) from The Edge Malaysia. Built using Playwright to navigate dynamic 'Load More' pagination and Trafilatura for main body text and metadata extraction into structured JSON.",
+    "tagline": "Automated Python data-collection pipeline using Playwright and Trafilatura.",
+    "description": "Built an automated Python scraper targeting category-based corporate news (companies-news) from The Edge Malaysia. Uses Playwright to drive dynamic 'Load More' pagination reliably and Trafilatura to extract clean article body text, node IDs, source URLs, and publication timestamps into structured JSON datasets.",
     "category": "Web App",
     "role": "Personal Project",
     "year": "2025",
@@ -287,21 +289,91 @@
       "News Scraper"
     ],
     "image": "asset/projects/news.png",
-    "image_alt": "Structured JSON output from The Edge Malaysia News Scraper containing category, node_id, source_url, news_title, news_content, and publication date",
+    "image_alt": "Structured JSON dataset output from The Edge Malaysia News Scraper showing category, node_id, source_url, news_title, news_content, and publication dates",
     "gallery": [
       {
         "src": "asset/projects/news.png",
-        "alt": "Structured JSON output from The Edge Malaysia News Scraper containing category, node_id, source_url, news_title, news_content, and publication date",
-        "caption": "Structured JSON output extracted from The Edge Malaysia companies-news articles using Playwright and Trafilatura."
+        "alt": "Structured JSON dataset output from The Edge Malaysia News Scraper showing category, node_id, source_url, news_title, news_content, and publication dates",
+        "caption": "Clean JSON output extracted from The Edge Malaysia companies-news articles via Playwright and Trafilatura."
       }
     ],
     "highlights": [
-      "Automates dynamic 'Load More' pagination using Playwright to collect category-based articles",
-      "Extracts clean main body text, node IDs, source URLs, titles, and timestamps via Trafilatura into JSON"
+      "Drives dynamic JavaScript 'Load More' pagination automatically with Playwright to gather complete category feeds",
+      "Extracts noise-free main article text and structured metadata (node ID, URL, headline, timestamp) via Trafilatura"
     ],
     "website_url": null,
     "live_url": null,
     "repo_url": "https://github.com/mhdzulfitriii/news-scrap.git",
+    "case_study_url": null,
+    "featured": true,
+    "order": 1
+  },
+  {
+    "id": "utem-kasih",
+    "title": "UTeM Kasih",
+    "tagline": "C++ command-line student welfare and campus meal-credit spending tracker.",
+    "description": "Developed the UTeM Kasih System in C++ for UTeM Workshop 1 under the theme 'Memodenkan Kebajikan Pelajar melalui Teknologi'. Provides a structured terminal interface for managing student welfare credit spending across campus cafeterias — complete with paginated transaction tables, status tracking, merchant logs, and cumulative spending totals.",
+    "category": "Command Line",
+    "role": "UTeM Workshop Project",
+    "year": "2025",
+    "tags": [
+      "C++",
+      "Command Line",
+      "Workshop 1"
+    ],
+    "image": "asset/projects/utem-kasih/image.png",
+    "image_alt": "UTeM Kasih C++ terminal interface displaying paginated student cafeteria credit payment records, transaction status, and total spending",
+    "gallery": [
+      {
+        "src": "asset/projects/utem-kasih/image.png",
+        "alt": "UTeM Kasih C++ terminal interface displaying paginated student cafeteria credit payment records, transaction status, and total spending",
+        "caption": "UTeM Kasih C++ spending management screen displaying paginated campus cafeteria credit payments, timestamps, status indicators, and running RM totals."
+      }
+    ],
+    "highlights": [
+      "Tracks student welfare credit spending across campus cafeterias (timestamps, merchant, location, status, and RM totals)",
+      "Keyboard-driven paginated terminal tables ([Q]/[E] page navigation) with detailed per-transaction inspection",
+      "Built in C++ for UTeM Workshop 1 with clean tabular formatting and color-coded status feedback"
+    ],
+    "website_url": null,
+    "live_url": null,
+    "repo_url": null,
+    "case_study_url": null,
+    "featured": true,
+    "order": 1
+  },
+  {
+    "id": "bizsync",
+    "title": "BizSync",
+    "tagline": "Centralized multi-outlet F&B Franchise OS with real-time POS, KDS, HQ inventory sync, and AI forecasting.",
+    "description": "Designed and built BizSync, a centralized multi-branch F&B franchise management platform unifying counter Point of Sale (POS), live Kitchen Display Screens (KDS) via Reverb WebSockets, HQ stock replenishment and discrepancy checks, Passkeys & 2FA security, and AI-assisted branch health forecasting.",
+    "category": "Web App",
+    "role": "UTeM Workshop Project",
+    "year": "2025",
+    "tags": [
+      "Laravel",
+      "Reverb WebSocket",
+      "POS & KDS",
+      "Passkeys & 2FA",
+      "AI Forecasting"
+    ],
+    "image": "asset/projects/bizsync/image.png",
+    "image_alt": "BizSync F&B Franchise OS landing page and Operations Hub preview showing real-time POS and KDS sync, HQ inventory flow, and AI forecasting modules",
+    "gallery": [
+      {
+        "src": "asset/projects/bizsync/image.png",
+        "alt": "BizSync F&B Franchise OS landing page and Operations Hub preview showing real-time POS and KDS sync, HQ inventory flow, and AI forecasting modules",
+        "caption": "BizSync F&B Franchise OS uniting real-time POS-to-Kitchen Display WebSocket sync, HQ stock replenishment tracking, Passkeys/2FA, and AI branch forecasting."
+      }
+    ],
+    "highlights": [
+      "Real-time Point of Sale to Kitchen Display Screen (KDS) order broadcasting powered by Laravel Reverb WebSockets",
+      "End-to-end HQ procurement, branch stock replenishment, and dispatch-to-receipt discrepancy verification",
+      "Secured with Passkeys & 2FA alongside an AI forecasting and risk intelligence dashboard with Power BI telemetry"
+    ],
+    "website_url": null,
+    "live_url": null,
+    "repo_url": null,
     "case_study_url": null,
     "featured": true,
     "order": 1
